@@ -174,6 +174,16 @@
         return k > m ? k : m;
       }, all[all.length - 1].date.slice(0, 7));
 
+      /* 最後一場排定的比賽之後，再多留幾個月可以翻。
+         不留的話：12 月底只排到 12/20，右邊的箭頭就是灏的，
+         看不到 1 月——但 1 月有棋士生日，也有人只是想先看下個月。
+         往前不动：MIN 是真的沒資料了。 */
+      var AHEAD = 3;
+      var edge = new Date(Number(today.slice(0, 4)),
+                          Number(today.slice(5, 7)) - 1 + AHEAD, 1);
+      var edgeKey = edge.getFullYear() + '-' + S.pad(edge.getMonth() + 1);
+      if (edgeKey > MAX) MAX = edgeKey;
+
       function ym(c) { return c.y + '-' + S.pad(c.m + 1); }
 
       function cell(y, m, d) {
