@@ -338,12 +338,21 @@
         bEl.innerHTML =
           (past.length
             ? '<button type="button" id="homeBirthdayMore" aria-expanded="' +
-              (showPast ? 'true' : 'false') + '" style="display:block;width:100%;' +
-              'padding:9px 20px;border:0;border-bottom:1px solid var(--line);background:none;' +
-              'text-align:left;font:inherit;font-size:.82rem;color:var(--ink-4);cursor:pointer">' +
+              (showPast ? 'true' : 'false') + '" style="display:flex;align-items:center;' +
+              'gap:8px;width:100%;padding:9px 16px 9px 20px;border:0;' +
+              'border-bottom:1px solid var(--line);background:none;' +
+              'text-align:left;font:inherit;font-size:.82rem;color:var(--ink-3);cursor:pointer">' +
               (showPast
-                ? '收起已過的 ' + past.length + ' 位 ▴'
-                : '本月已過 ' + past.length + ' 位 ▾') +
+                ? '收起已過的 ' + past.length + ' 位'
+                : '本月已過 ' + past.length + ' 位') +
+              /* 箭頭用畫的，不用 ▾ ▴ 這種字——
+                 那兩個字在很多電腦上會被畫成很小、很淡的一點。 */
+              '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" ' +
+              'stroke="currentColor" stroke-width="3" stroke-linecap="round" ' +
+              'stroke-linejoin="round" aria-hidden="true" style="margin-left:auto;' +
+              'flex:none;transition:transform .15s' +
+              (showPast ? ';transform:rotate(180deg)' : '') + '">' +
+              '<polyline points="6 9 12 15 18 9"></polyline></svg>' +
               '</button>'
             : '') +
           rows.map(function (p, i) { return row(p, i === rows.length - 1); }).join('');
