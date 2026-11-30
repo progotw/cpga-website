@@ -174,15 +174,11 @@
         return k > m ? k : m;
       }, all[all.length - 1].date.slice(0, 7));
 
-      /* 最後一場排定的比賽之後，再多留幾個月可以翻。
-         不留的話：12 月底只排到 12/20，右邊的箭頭就是灏的，
-         看不到 1 月——但 1 月有棋士生日，也有人只是想先看下個月。
-         往前不动：MIN 是真的沒資料了。 */
-      var AHEAD = 3;
-      var edge = new Date(Number(today.slice(0, 4)),
-                          Number(today.slice(5, 7)) - 1 + AHEAD, 1);
-      var edgeKey = edge.getFullYear() + '-' + S.pad(edge.getMonth() + 1);
-      if (edgeKey > MAX) MAX = edgeKey;
+      /* 有生日資料的月曆沒有盡頭：每個月都有人過生日，
+         翻到哪一月都有東西可看，所以兩邊的箭頭不再變成灰色。
+         （職業棋士專區那張小月曆沒傳生日，空月份真的是一片空白，
+         那種情況維持只在有比賽的月份之間翻。） */
+      var endless = !!(opts.birthdays && Object.keys(opts.birthdays).length);
 
       function ym(c) { return c.y + '-' + S.pad(c.m + 1); }
 
@@ -259,10 +255,10 @@
         box.innerHTML =
           '<div class="cal__bar">' +
             '<button type="button" class="cal__nav" data-step="-1"' +
-              (ym(cur) <= MIN ? ' disabled' : '') + '>&lsaquo;</button>' +
+              (!endless && ym(cur) <= MIN ? ' disabled' : '') + '>&lsaquo;</button>' +
             '<strong class="cal__title">' + y + ' 年 ' + (m + 1) + ' 月</strong>' +
             '<button type="button" class="cal__nav" data-step="1"' +
-              (ym(cur) >= MAX ? ' disabled' : '') + '>&rsaquo;</button>' +
+              (!endless && ym(cur) >= MAX ? ' disabled' : '') + '>&rsaquo;</button>' +
           '</div>' +
           '<div class="cal__grid cal__grid--head">' +
             WD.map(function (w) { return '<span>' + w + '</span>'; }).join('') +
