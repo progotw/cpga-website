@@ -333,17 +333,23 @@
 
       function draw() {
         var rows = (showPast ? past : []).concat(rest);
+        /* 按鈕是雙向的：展開之後要有路收回去。
+           所以展開後不把按鈕拿掉，只換字和箭頭。 */
         bEl.innerHTML =
-          (!showPast && past.length
-            ? '<button type="button" id="homeBirthdayMore" style="display:block;width:100%;' +
+          (past.length
+            ? '<button type="button" id="homeBirthdayMore" aria-expanded="' +
+              (showPast ? 'true' : 'false') + '" style="display:block;width:100%;' +
               'padding:9px 20px;border:0;border-bottom:1px solid var(--line);background:none;' +
               'text-align:left;font:inherit;font-size:.82rem;color:var(--ink-4);cursor:pointer">' +
-              '本月已過 ' + past.length + ' 位 ▾</button>'
+              (showPast
+                ? '收起已過的 ' + past.length + ' 位 ▴'
+                : '本月已過 ' + past.length + ' 位 ▾') +
+              '</button>'
             : '') +
           rows.map(function (p, i) { return row(p, i === rows.length - 1); }).join('');
 
         var more = document.getElementById('homeBirthdayMore');
-        if (more) more.addEventListener('click', function () { showPast = true; draw(); });
+        if (more) more.addEventListener('click', function () { showPast = !showPast; draw(); });
       }
 
       draw();
