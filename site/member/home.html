@@ -201,7 +201,9 @@
     document.getElementById('who').textContent =
       name + (isAdmin ? '　·　管理員' : '');
     document.getElementById('greeting').textContent =
-      asName ? asName + '　（管理員檢視）' : name + '，您好';
+      /* 棋士本人登入時稱「老師」；管理員不是棋士，維持「您好」。 */
+      asName ? asName + '　（管理員檢視）'
+             : name + (isAdmin ? '，您好' : '老師好');
     document.getElementById('subline').textContent =
       asName
         ? '以下是這位棋士登入後看到的內容，與他本人看到的是同一份資料。'
@@ -214,7 +216,10 @@
     loadEntries(pid, asName, isAdmin);
     loadMine(pid, asName || name);
     loadMyResults(pid);
-    loadQishiLink(pid, isAdmin, asName);
+    /* 第四個參數：棋士本人的名字，用來寫成「…老師的 AI 分析」。
+       （沒設姓名、或是管理員自己的帳號時就空起來） */
+    loadQishiLink(pid, isAdmin, asName,
+                  isAdmin ? '' : (me.profile.display_name || ''));
   });
 
   /* ---- 棋士研究室（海峰棋院的個人 AI 分析）----
@@ -229,7 +234,7 @@
      管理員讀得到全部（2026-11-23 海峰同意），所以一定要指定 player_id，
      不然管理員會一次查出 89 列、maybeSingle() 直接報錯。
      棋士自己查也帶著這個條件，多一層保險沒有壞處。 */
-  function loadQishiLink(playerId, isAdmin, asName) {
+  function loadQishiLink(playerId, isAdmin, asName, selfName) {
     var box = document.getElementById('qishiLink');
     if (!box) return;
     if (!playerId) return;          /* 管理員還沒選人，沒有對象可查 */
@@ -258,8 +263,9 @@
          「查看並報名」長得一模一樣，散在成績卡底下根本看不到——
          這是整個棋士專區最有價值的一個連結。 */
       a.className = 'btn btn-accent btn-block';
-      a.textContent = (asName ? asName + ' 的 AI 分析（棋士研究室）↗'
-                              : '我的 AI 分析（棋士研究室）↗');
+      var who = asName || selfName;
+      a.textContent = (who ? who + '老師的 AI 分析（棋士研究室）↗'
+                           : '我的 AI 分析（棋士研究室）↗');
       var hint = document.createElement('p');
       hint.className = 'muted mb-0 mt-1';
       hint.style.fontSize = '.8rem';
