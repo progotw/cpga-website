@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated": "2026-11-30T04:33:22+08:00",
+  "generated": "2026-11-30T12:46:31+08:00",
   "source": "海峰棋院公開行事曆",
   "range": {
     "from": "2026-11-30",
     "to": "2027-01-28"
   },
-  "count": 15,
+  "count": 19,
   "events": [
     {
       "date": "2026-11-30",
@@ -144,28 +144,6 @@
     {
       "date": "2026-12-08",
       "weekday": 1,
-      "title": "20屆棋王複賽6",
-      "name": "棋王",
-      "round": "20屆 複賽6",
-      "series": "棋王循環圈",
-      "series_slot": 0,
-      "sessions": [
-        "11:00"
-      ],
-      "time": "11:00",
-      "time_inferred": true,
-      "end_time": null,
-      "all_day": true,
-      "end_date": "2026-12-09",
-      "location": "",
-      "link": "https://www.google.com/calendar/event?eid=NzBuc21tNGV2ZG5zZnB2ZmkzNjliN3Q5cmggNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
-      "calendars": [
-        "海峰棋院公開行事曆"
-      ]
-    },
-    {
-      "date": "2026-12-08",
-      "weekday": 1,
       "title": "第19屆棋王挑戰賽第4局",
       "name": "棋王",
       "round": "第19屆 挑戰賽第4局",
@@ -181,6 +159,28 @@
       "end_date": "2026-12-09",
       "location": "",
       "link": "https://www.google.com/calendar/event?eid=NGdsdWw4aGJlZGkxZjNtYnRzYzA1bzQ2MGUgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
+      "calendars": [
+        "海峰棋院公開行事曆"
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "weekday": 1,
+      "title": "20屆棋王複賽6",
+      "name": "棋王",
+      "round": "20屆 複賽6",
+      "series": "棋王循環圈",
+      "series_slot": 0,
+      "sessions": [
+        "11:00"
+      ],
+      "time": "11:00",
+      "time_inferred": true,
+      "end_time": null,
+      "all_day": true,
+      "end_date": "2026-12-09",
+      "location": "",
+      "link": "https://www.google.com/calendar/event?eid=NzBuc21tNGV2ZG5zZnB2ZmkzNjliN3Q5cmggNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
       "calendars": [
         "海峰棋院公開行事曆"
       ]
@@ -334,6 +334,95 @@
       "end_date": "2026-12-26",
       "location": "",
       "link": "https://www.google.com/calendar/event?eid=MGVnZHNmM2Q3dHI5bGgzbGVpZDkyNjB0Y2wgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
+      "calendars": [
+        "海峰棋院公開行事曆"
+      ]
+    },
+    {
+      "date": "2027-01-09",
+      "weekday": 5,
+      "title": "臺灣日本精銳交流日 第1~2輪 (上下午)",
+      "name": "臺灣日本精銳交流日",
+      "round": "第1~2輪",
+      "series": "臺灣日本精銳交流日",
+      "series_slot": 5,
+      "sessions": [
+        "10:00",
+        "14:00"
+      ],
+      "time": "10:00",
+      "time_inferred": true,
+      "end_time": null,
+      "all_day": true,
+      "end_date": "2027-01-10",
+      "location": "",
+      "link": "https://www.google.com/calendar/event?eid=MTcyNTZqbmlvZWxqcjI2MmczOWNvZ2FxcXIgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
+      "calendars": [
+        "海峰棋院公開行事曆"
+      ]
+    },
+    {
+      "date": "2027-01-10",
+      "weekday": 6,
+      "title": "臺灣日本精銳交流日 第3~4輪 (上下午)",
+      "name": "臺灣日本精銳交流日",
+      "round": "第3~4輪",
+      "series": "臺灣日本精銳交流日",
+      "series_slot": 5,
+      "sessions": [
+        "10:00",
+        "14:00"
+      ],
+      "time": "10:00",
+      "time_inferred": true,
+      "end_time": null,
+      "all_day": true,
+      "end_date": "2027-01-11",
+      "location": "",
+      "link": "https://www.google.com/calendar/event?eid=NDZ2a2lyOGxvcmpoc2NsMjM2NDhwaGIxOHMgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
+      "calendars": [
+        "海峰棋院公開行事曆"
+      ]
+    },
+    {
+      "date": "2027-01-11",
+      "weekday": 0,
+      "title": "臺灣日本精銳交流日 第5~6輪 (上下午)",
+      "name": "臺灣日本精銳交流日",
+      "round": "第5~6輪",
+      "series": "臺灣日本精銳交流日",
+      "series_slot": 5,
+      "sessions": [
+        "10:00",
+        "14:00"
+      ],
+      "time": "10:00",
+      "time_inferred": true,
+      "end_time": null,
+      "all_day": true,
+      "end_date": "2027-01-12",
+      "location": "",
+      "link": "https://www.google.com/calendar/event?eid=NmJlOXZnM2c3ZDd0dnZmdm5scHFzNTBsa3AgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
+      "calendars": [
+        "海峰棋院公開行事曆"
+      ]
+    },
+    {
+      "date": "2027-01-15",
+      "weekday": 4,
+      "title": "年度頒獎典禮(大直典華繁華似錦)",
+      "name": "年度頒獎典禮(大直典華繁華似錦)",
+      "round": "",
+      "series": "年度頒獎典禮(大直典華繁華似錦)",
+      "series_slot": 7,
+      "sessions": [],
+      "time": null,
+      "time_inferred": false,
+      "end_time": null,
+      "all_day": true,
+      "end_date": "2027-01-16",
+      "location": "",
+      "link": "https://www.google.com/calendar/event?eid=NXNjaGo2YWo1YzU5cHJhYjJwOTAxYmtoYXUgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
       "calendars": [
         "海峰棋院公開行事曆"
       ]

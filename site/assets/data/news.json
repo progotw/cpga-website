@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-11-29T20:33:22+00:00",
+ "generated": "2026-11-30T04:46:31+00:00",
  "source": "海峰棋院 最新消息",
  "source_url": "https://www.haifong.org/news",
  "count": 120,
@@ -57,6 +57,15 @@
    "cat": "match",
    "title": "中環碁聖賽：盧奕銓2比0勝林君諺 奪生涯首座八大頭銜",
    "url": "https://www.haifong.org/news/content/6E0F888792394160070A79C0DCD05F3E",
+   "local": true
+  },
+  {
+   "id": "D71D2F3B7E2D43EDC281DAFC43DF8528",
+   "date": "2026-11-20",
+   "catLabel": "比賽訊息",
+   "cat": "match",
+   "title": "第14屆中環碁聖賽【本、決賽】結果",
+   "url": "https://www.haifong.org/news/content/D71D2F3B7E2D43EDC281DAFC43DF8528",
    "local": true
   },
   {
@@ -390,6 +399,15 @@
    "cat": "match",
    "title": "首屆玄樂盃決賽　許皓鋐、賴均輔10/22起五番棋爭冠",
    "url": "https://www.haifong.org/news/content/B2F9FE535264EF51E27593BCBB9BCDBA",
+   "local": true
+  },
+  {
+   "id": "ECCF2C407FDCDC86B604DA94CBB51B6E",
+   "date": "2026-10-13",
+   "catLabel": "比賽訊息",
+   "cat": "match",
+   "title": "第二十屆棋王賽 【初賽】 結果",
+   "url": "https://www.haifong.org/news/content/ECCF2C407FDCDC86B604DA94CBB51B6E",
    "local": true
   },
   {
@@ -1065,24 +1083,6 @@
    "cat": "match",
    "title": "第7屆快棋爭霸戰【決賽】棋譜 ＆ 結果",
    "url": "https://www.haifong.org/news/content/4B3EADC1BCBA466A93B50D55D6DBBCE3",
-   "local": true
-  },
-  {
-   "id": "6A323B0B88411D85BC17254ED637A587",
-   "date": "2026-06-24",
-   "catLabel": "公告",
-   "cat": "notice",
-   "title": "【2026年 社會組 職業棋士甄選名單及注意事項】",
-   "url": "https://www.haifong.org/news/content/6A323B0B88411D85BC17254ED637A587",
-   "local": true
-  },
-  {
-   "id": "8B15BFFC66518AB88A3EAFED8211BF87",
-   "date": "2026-06-22",
-   "catLabel": "比賽訊息",
-   "cat": "match",
-   "title": "第7屆名人賽決賽落幕！許皓鋐4：0戰勝王元均 第四度奪得名人!",
-   "url": "https://www.haifong.org/news/content/8B15BFFC66518AB88A3EAFED8211BF87",
    "local": true
   }
  ]
