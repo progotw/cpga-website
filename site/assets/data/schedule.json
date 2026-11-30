@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated": "2026-11-30T12:46:31+08:00",
+  "generated": "2026-11-30T16:24:57+08:00",
   "source": "海峰棋院公開行事曆",
   "range": {
     "from": "2026-11-30",
     "to": "2027-01-28"
   },
-  "count": 19,
+  "count": 18,
   "events": [
     {
       "date": "2026-11-30",
@@ -93,28 +93,6 @@
       "end_date": "2026-12-03",
       "location": "",
       "link": "https://www.google.com/calendar/event?eid=MmZoYWN1MTUya3FrZXJlc3NnazIxb2drcGYgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
-      "calendars": [
-        "海峰棋院公開行事曆"
-      ]
-    },
-    {
-      "date": "2026-12-03",
-      "weekday": 3,
-      "title": "玄樂盃決賽第5局",
-      "name": "玄樂盃",
-      "round": "決賽第5局",
-      "series": "玄樂杯",
-      "series_slot": 1,
-      "sessions": [
-        "11:00"
-      ],
-      "time": "11:00",
-      "time_inferred": true,
-      "end_time": null,
-      "all_day": true,
-      "end_date": "2026-12-04",
-      "location": "",
-      "link": "https://www.google.com/calendar/event?eid=MWZsMjUyajE5dTNrMnNlbGNzamlkdGMzYmQgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
       "calendars": [
         "海峰棋院公開行事曆"
       ]
@@ -364,9 +342,9 @@
     {
       "date": "2027-01-10",
       "weekday": 6,
-      "title": "臺灣日本精銳交流日 第3~4輪 (上下午)",
+      "title": "臺灣日本精銳交流日 第3~4輪 (上下午)(應昌期圍棋教育基金會)",
       "name": "臺灣日本精銳交流日",
-      "round": "第3~4輪",
+      "round": "第3~4輪 (應昌期圍棋教育基金會)",
       "series": "臺灣日本精銳交流日",
       "series_slot": 5,
       "sessions": [
