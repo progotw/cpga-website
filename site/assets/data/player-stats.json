@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-11-30T16:25:20+08:00",
+ "generated": "2026-11-30T23:27:32+08:00",
  "generated_label": "(11/30更新)",
  "source": "海峰棋院 成績系統（公開對局紀錄）",
  "note": "國內＝台灣職業賽、國際＝世界賽；last_year 為前一年全部對局。players 的鍵是海峰棋士頁網址上的棋士編號。",
@@ -179,11 +179,11 @@
   "CFE91E4CC316BDAA23077D2D414DA825": {
    "name": "林立祥",
    "domestic": {
-    "games": 30,
-    "win": 19,
+    "games": 31,
+    "win": 20,
     "loss": 11,
-    "rate": 63.3,
-    "text": "19勝11負　勝率63.3%"
+    "rate": 64.5,
+    "text": "20勝11負　勝率64.5%"
    },
    "international": {
     "games": 0,
@@ -203,11 +203,11 @@
   "498745583367139F2AD618F39303A6C4": {
    "name": "許皓鋐",
    "domestic": {
-    "games": 36,
-    "win": 29,
+    "games": 37,
+    "win": 30,
     "loss": 7,
-    "rate": 80.6,
-    "text": "29勝7負　勝率80.6%"
+    "rate": 81.1,
+    "text": "30勝7負　勝率81.1%"
    },
    "international": {
     "games": 17,
@@ -227,11 +227,11 @@
   "E81B48D148D947DCA3E3ECFF3CA72E20": {
    "name": "賴均輔",
    "domestic": {
-    "games": 63,
+    "games": 64,
     "win": 46,
-    "loss": 17,
-    "rate": 73.0,
-    "text": "46勝17負　勝率73%"
+    "loss": 18,
+    "rate": 71.9,
+    "text": "46勝18負　勝率71.9%"
    },
    "international": {
     "games": 6,
@@ -803,11 +803,11 @@
   "C52F5EFDF989D8CE3BA53AB7A2355F45": {
    "name": "楊子萱",
    "domestic": {
-    "games": 31,
+    "games": 32,
     "win": 19,
-    "loss": 12,
-    "rate": 61.3,
-    "text": "19勝12負　勝率61.3%"
+    "loss": 13,
+    "rate": 59.4,
+    "text": "19勝13負　勝率59.4%"
    },
    "international": {
     "games": 25,

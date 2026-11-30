@@ -1,10 +1,19 @@
 {
  "schema_version": 1,
- "generated": "2026-11-30T08:24:57+00:00",
+ "generated": "2026-11-30T15:27:13+00:00",
  "source": "海峰棋院 最新消息",
  "source_url": "https://www.haifong.org/news",
  "count": 120,
  "items": [
+  {
+   "id": "26561922FEF6519A192BDAE567C5EA60",
+   "date": "2026-11-30",
+   "catLabel": "比賽訊息",
+   "cat": "match",
+   "title": "中環國手賽挑戰賽第二局 許皓鋐勝賴均輔 雙方戰成1比1平手",
+   "url": "https://www.haifong.org/news/content/26561922FEF6519A192BDAE567C5EA60",
+   "local": true
+  },
   {
    "id": "B91D72B264179C6D1BA59229CEDFC5CA",
    "date": "2026-11-26",
@@ -39,15 +48,6 @@
    "cat": "match",
    "title": "棋王賽挑戰賽第二局 許皓鋐再下一城 2:0聽牌衛冕",
    "url": "https://www.haifong.org/news/content/103D522AED4555B25B8FF4001836C6F0",
-   "local": true
-  },
-  {
-   "id": "26561922FEF6519A192BDAE567C5EA60",
-   "date": "2026-11-23",
-   "catLabel": "比賽訊息",
-   "cat": "match",
-   "title": "中環國手賽挑戰賽首局 賴均輔勝許皓鋐 聽牌國手",
-   "url": "https://www.haifong.org/news/content/26561922FEF6519A192BDAE567C5EA60",
    "local": true
   },
   {
