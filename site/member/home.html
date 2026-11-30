@@ -54,7 +54,7 @@
       <!-- 棋士研究室：海峰棋院提供的個人 AI 分析。
            網址本身就是鑰匙，官網不存這份清單（只在 Supabase，限本人讀），
            也不載入對方的任何程式——只放一個連結。 -->
-      <div id="qishiLink" class="mt-2" hidden></div>
+      <div id="qishiLink" class="mt-3" hidden></div>
     </div>
   </div>
 
@@ -254,7 +254,10 @@
       a.href = url;
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
-      a.className = 'btn btn-ghost btn-sm';
+      /* 實心的主色按鈕、整列寬。原本的空心小按鈕跟旁邊的
+         「查看並報名」長得一模一樣，散在成績卡底下根本看不到——
+         這是整個棋士專區最有價值的一個連結。 */
+      a.className = 'btn btn-accent btn-block';
       a.textContent = (asName ? asName + ' 的 AI 分析（棋士研究室）↗'
                               : '我的 AI 分析（棋士研究室）↗');
       var hint = document.createElement('p');
