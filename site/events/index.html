@@ -135,6 +135,7 @@
 <div id="site-footer"></div>
 <script src="../assets/js/cms.js"></script>
 <script src="../assets/js/schedule.js"></script>
+<script src="../assets/js/players.js"></script>
 <script src="../assets/js/content.js"></script>
 <script src="../assets/js/site.js" defer></script>
 <script>
@@ -160,8 +161,28 @@
       });
 
     /* 月曆用「全部」賽事而不是 rows——rows 只留今天之後的，
-       往回翻月份時會變成空白。表格維持只列未來的場次。 */
-    S.calendar(document.getElementById('schedCal'), data.events || [], { size: 'lg' });
+       往回翻月份時會變成空白。表格維持只列未來的場次。
+
+       棋士生日只畫在月曆格子裡（蛋糕＋姓名），
+       下面的賽程表不動——生日不是比賽，混在場次裡會讓人誤會。
+       名錄讀不到時月曆照樣畫，只是沒有蛋糕。 */
+    var cal = document.getElementById('schedCal');
+    function drawCal(birthdays) {
+      S.calendar(cal, data.events || [], { size: 'lg', birthdays: birthdays });
+    }
+    if (window.CPGA_PLAYERS) {
+      window.CPGA_PLAYERS.load().then(function (pd) {
+        var bd = {};
+        (pd.players || []).forEach(function (p) {
+          if (p && typeof p.birthday === 'string' && /^\d{2}-\d{2}$/.test(p.birthday)) {
+            (bd[p.birthday] = bd[p.birthday] || []).push({ id: p.id, name: p.name });
+          }
+        });
+        drawCal(bd);
+      }).catch(function () { drawCal(null); });
+    } else {
+      drawCal(null);
+    }
 
     document.getElementById('schedBody').innerHTML = rows.length
       ? rows.map(function (e) {

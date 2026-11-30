@@ -835,6 +835,15 @@ body.member-area { background: var(--paper-2); }
   display: block; margin-top: 4px; padding: 3px 6px; border-radius: 4px;
   font-size: .74rem; line-height: 1.35; font-weight: 500;
 }
+/* 棋士生日。刻意不給底色：有底色的那幾種是「這天有比賽」，
+   生日不是賽程，不該跟它們長得一樣。 */
+.cal--lg .cal__bd {
+  display: flex; align-items: center; gap: 4px; margin-top: 3px;
+  padding: 0 2px; font-size: .72rem; line-height: 1.3; color: var(--ink-3);
+  overflow: hidden; white-space: nowrap;
+}
+.cal--lg .cal__bd-i { flex: none; font-size: .82rem; line-height: 1; }
+.cal--lg .cal__bd-n { overflow: hidden; text-overflow: ellipsis; }
 
 @media (max-width: 720px) {
   .cal--lg .cal__d { min-height: 54px; padding: 4px 2px; }
@@ -844,6 +853,10 @@ body.member-area { background: var(--paper-2); }
   .cal--lg .cal__ev {
     font-size: 0; padding: 0; height: 5px; margin-top: 3px; border-radius: 2px;
   }
+  /* 手機上一格只有四十幾 px，姓名塞不下。只留蛋糕，
+     是誰過生日看首頁的本月壽星，或長按蛋糕。 */
+  .cal--lg .cal__bd { gap: 0; justify-content: center; }
+  .cal--lg .cal__bd-n { display: none; }
   .cal--lg .cal__title { font-size: 1.2rem; }
 }
 

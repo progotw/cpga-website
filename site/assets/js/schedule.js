@@ -129,7 +129,11 @@
                   省略 = 小格、只標色點（職業棋士專區那張卡片，版面窄）
        opts.list  是否在月曆下方列出當月賽事。小格版需要——只看得出哪天
                   有事，看不出是什麼賽；大格版格子裡已經有名稱，再列一次
-                  是重複。 */
+                  是重複。
+       opts.birthdays  { 'MM-DD': [{ id, name }] }。格子裡多一行蛋糕與姓名。
+                  生日不是賽事：不計入「這天有比賽」的底色與色點，
+                  也不會出現在月曆下方的清單與賽程表裡。
+                  每年都過，所以 key 是月-日，沒有年份。 */
     calendar: function (box, events, opts) {
       opts = opts || {};
       var S = this;
@@ -175,6 +179,9 @@
       function cell(y, m, d) {
         var k = y + '-' + S.pad(m + 1) + '-' + S.pad(d);
         var evs = byDate[k] || [];
+        /* 生日每年都過，所以不比年份，只比月-日 */
+        var bds = (opts.birthdays || {})[S.pad(m + 1) + '-' + S.pad(d)] || [];
+        /* cls 只看 evs：生日不是賽事，不能把沒比賽的那天標成有比賽 */
         var cls = 'cal__d' + (evs.length && !lg ? ' cal__d--on' : '') +
           (k === today ? ' cal__d--today' : '');
 
@@ -184,6 +191,13 @@
             evs.map(function (e) {
               return '<span class="cal__ev ' + S.slotClass(e.series_slot) + '">' +
                 esc(S.fullTitle(e)) + '</span>';
+            }).join('') +
+            bds.map(function (p) {
+              /* 手機上格子只有四十幾 px，姓名會被 CSS 收起來只剩蛋糕，
+                 所以 title 裡把話說完整（滑鼠停著或長按都看得到）。 */
+              return '<span class="cal__bd" title="' + esc(p.name) + ' 生日">' +
+                '<span class="cal__bd-i" aria-hidden="true">🎂</span>' +
+                '<span class="cal__bd-n">' + esc(p.name) + '</span></span>';
             }).join('') + '</span>';
         }
 
