@@ -302,12 +302,18 @@
       if (!list.length) return;
 
       /* 一個月可能有十幾位，整串列出來會比旁邊的近期賽程長一倍。
-         預設只顯示今天和之後的，已經過的收起來。
-         月底時「之後的」可能是空的，那就乾脆整個月都攤開，
-         否則卡片裡只剩一個按鈕，看起來像壞掉。 */
+         預設只顯示今天和之後的，已經過的收起來。 */
       var past = list.filter(function (p) { return p.birthday.slice(3, 5) < dd; });
       var rest = list.filter(function (p) { return p.birthday.slice(3, 5) >= dd; });
-      var showPast = !rest.length;
+
+      /* 月底時「今天之後」會是空的。不能讓卡片只剩一個按鈕，
+         但整個月攤開也太長（11/30 那天是 18 列）。
+         所以只露出最近過生日的兩位，其餘一樣收起來。 */
+      if (!rest.length && past.length) {
+        rest = past.slice(-2);
+        past = past.slice(0, -2);
+      }
+      var showPast = false;
 
       function row(p, last) {
         var isToday = p.birthday.slice(3, 5) === dd;
