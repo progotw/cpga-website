@@ -323,10 +323,14 @@
           (isToday ? ';background:var(--good-tint)' : '') + '">' +
           '<span class="muted" style="font-size:.82rem;font-variant-numeric:tabular-nums;' +
             'white-space:nowrap">' + esc(p.birthday.replace('-', '/')) + '</span>' +
-          '<strong style="color:var(--ink);font-size:.95rem">' + esc(p.name) + '</strong>' +
+          /* 姓名兩字和三字都有，不給寬度的話後面的段位會差一個字。
+             固定 3em（最長就是三字），段位就會排成一直行。 */
+          '<strong style="color:var(--ink);font-size:.95rem;' +
+            'display:inline-block;min-width:3em">' + esc(p.name) + '</strong>' +
           '<span class="muted" style="font-size:.82rem">' + esc(p.rank) + '</span>' +
           (isToday
-            ? '<span class="tag" style="margin-left:auto;background:var(--good);color:#fff">今天</span>'
+            ? '<span style="font-size:1rem;line-height:1" aria-hidden="true">🎂</span>' +
+              '<span class="tag" style="margin-left:auto;background:var(--good);color:#fff">今天</span>'
             : '') +
           '</a>';
       }
