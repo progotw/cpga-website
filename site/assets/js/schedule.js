@@ -202,18 +202,7 @@
               /* 手機上格子只有四十幾 px，姓名會被 CSS 收起來只剩蛋糕，
                  所以 title 裡把話說完整（滑鼠停著或長按都看得到）。 */
               return '<span class="cal__bd" title="' + esc(p.name) + ' 生日">' +
-                /* 蛋糕用畫的：emoji 在 Windows 上是一團深棕色，
-                   格子裡縮成十幾 px 之後更看不出是什麼。 */
-                '<span class="cal__bd-i" aria-hidden="true">' +
-                '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" ' +
-                'stroke="currentColor" stroke-width="1.9" stroke-linecap="round" ' +
-                'stroke-linejoin="round">' +
-                '<path d="M3.5 20.5h17"></path>' +
-                '<path d="M5.2 20.5v-6.1c0-1 .8-1.8 1.8-1.8h10c1 0 1.8.8 1.8 1.8v6.1"></path>' +
-                '<path d="M5.2 16.4h13.6"></path>' +
-                '<path d="M12 12.6V9.9"></path>' +
-                '<path d="M12 9.9c1-.8 1-2.1 0-2.9-1 .8-1 2.1 0 2.9Z" fill="currentColor"></path>' +
-                '</svg></span>' +
+                '<span class="cal__bd-i" aria-hidden="true">🎉</span>' +
                 '<span class="cal__bd-n">' + esc(p.name) + '</span></span>';
             }).join('') + '</span>';
         }

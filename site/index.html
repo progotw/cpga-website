@@ -329,19 +329,8 @@
             'display:inline-block;min-width:3em">' + esc(p.name) + '</strong>' +
           '<span class="muted" style="font-size:.82rem">' + esc(p.rank) + '</span>' +
           (isToday
-            /* 蛋糕用畫的，不用 🎂 這個字。
-               emoji 長什麼樣子是電腦決定的，Windows 上會被畫成
-               一團深棕色，跟網站其他地方的線條圖示完全不搭。 */
-            ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" ' +
-              'stroke="var(--good)" stroke-width="1.8" stroke-linecap="round" ' +
-              'stroke-linejoin="round" aria-hidden="true" style="flex:none">' +
-              '<path d="M3.5 20.5h17"></path>' +
-              '<path d="M5.2 20.5v-6.1c0-1 .8-1.8 1.8-1.8h10c1 0 1.8.8 1.8 1.8v6.1"></path>' +
-              '<path d="M5.2 16.4h13.6"></path>' +
-              '<path d="M12 12.6V9.9"></path>' +
-              '<path d="M12 9.9c1-.8 1-2.1 0-2.9-1 .8-1 2.1 0 2.9Z" ' +
-              'fill="var(--good)"></path>' +
-              '</svg>' +
+            /* 秘書處指定用 🎉 。 */
+            ? '<span style="font-size:.95rem;line-height:1" aria-hidden="true">🎉</span>' +
               '<span class="tag" style="margin-left:auto;background:var(--good);color:#fff">今天</span>'
             : '') +
           '</a>';
