@@ -89,7 +89,7 @@
 <section class="section section--paper2">
   <div class="wrap">
     <div class="grid grid-aside" style="grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:44px">
-      <div>
+      <div id="homeNewsCol">
         <div class="section-head section-head--row">
           <div>
             <span class="eyebrow">News</span>
@@ -101,7 +101,7 @@
         <div class="news-list" id="homeNews"></div>
       </div>
 
-      <aside>
+      <aside id="homeAside">
         <div class="section-head"><span class="eyebrow">Schedule</span><h2 style="font-size:1.4rem">近期賽程</h2></div>
         <div class="card" style="padding:0;overflow:hidden">
           <div id="homeSchedule"></div>
@@ -218,9 +218,44 @@
   var tabsEl = document.getElementById('homeTabs');
   var news = [];
 
-  function renderNews(cat) {
-    var rows = news.filter(function (n) { return cat === 'all' || n.cat === cat; }).slice(0, 7);
+  var NEWS_MIN = 4, NEWS_MAX = 18;   /* 最少四則，最多十八則 */
+  var curCat = 'all';
+
+  function pick(cat) {
+    return news.filter(function (n) { return cat === 'all' || n.cat === cat; });
+  }
+
+  function renderNews(cat, limit) {
+    curCat = cat;
+    var rows = pick(cat).slice(0, limit || NEWS_MIN);
     listEl.innerHTML = N.render(rows, { empty: '<p class="muted" style="padding:20px 0">此分類目前沒有消息。</p>' });
+  }
+
+  /* 左欄（最新消息）比右欄矮一大截時，下面會空一大塊。
+     右欄有多高每個月都不一樣（賽程幾場、壽星幾位），
+     所以不寫死要放幾則，直接量：不夠高就多放一則，
+     放到跟右欄差不多齊為止。
+     （窗寬 900 以下是上下排的單欄，沒有齊不齊的問題） */
+  function fillNews() {
+    if (window.innerWidth <= 900) return;
+    var left = document.getElementById('homeNewsCol');
+    var right = document.getElementById('homeAside');
+    if (!left || !right) return;
+    var avail = pick(curCat).length;
+    var n = NEWS_MIN;
+    renderNews(curCat, n);
+    while (n < NEWS_MAX && n < avail && left.offsetHeight < right.offsetHeight) {
+      n += 1;
+      renderNews(curCat, n);
+    }
+    /* 停下來的那一則通常會超過右欄一點。
+       比一下少一則是不是更接近，哪個接近就用哪個。 */
+    if (n > NEWS_MIN) {
+      var over = left.offsetHeight - right.offsetHeight;
+      renderNews(curCat, n - 1);
+      var under = right.offsetHeight - left.offsetHeight;
+      if (over < under) renderNews(curCat, n);
+    }
   }
 
   N.load().then(function (data) {
@@ -234,8 +269,10 @@
       this.querySelectorAll('.tab').forEach(function (t) { t.classList.remove('is-active'); });
       btn.classList.add('is-active');
       renderNews(btn.dataset.cat);
+      fillNews();
     });
     renderNews('all');
+    fillNews();
   }).catch(function () {
     listEl.innerHTML = '<p class="muted" style="padding:20px 0">消息載入失敗。</p>';
   });
@@ -269,6 +306,7 @@
         }).join('') +
         '<div style="padding:12px 20px;font-size:.78rem;color:var(--ink-4)">＊ 開賽時間為依慣例推定</div>'
       : '<div style="padding:20px" class="muted">近期無排定賽程。</div>';
+    fillNews();                 /* 右欄長高了，左欄跟著補 */
   }).catch(function () {
     schedEl.innerHTML = '<div style="padding:20px" class="muted">賽程資料載入失敗。</div>';
   });
@@ -364,6 +402,7 @@
 
         var more = document.getElementById('homeBirthdayMore');
         if (more) more.addEventListener('click', function () { showPast = !showPast; draw(); });
+        fillNews();                 /* 右欄長高了，左欄跟著補 */
       }
 
       draw();
