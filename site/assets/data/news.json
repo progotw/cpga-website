@@ -1,10 +1,37 @@
 {
  "schema_version": 1,
- "generated": "2026-12-01T02:08:17+00:00",
+ "generated": "2026-12-01T22:38:27+00:00",
  "source": "海峰棋院 最新消息",
  "source_url": "https://www.haifong.org/news",
  "count": 120,
  "items": [
+  {
+   "id": "D380ECD80FA00D80F1347B1D225A248C",
+   "date": "2026-12-01",
+   "catLabel": "比賽訊息",
+   "cat": "match",
+   "title": "第20屆棋王複賽 林君諺、吳彥諶、陳威廷、林士勛晉級敗部決賽",
+   "url": "https://www.haifong.org/news/content/D380ECD80FA00D80F1347B1D225A248C",
+   "local": true
+  },
+  {
+   "id": "103D522AED4555B25B8FF4001836C6F0",
+   "date": "2026-12-01",
+   "catLabel": "比賽訊息",
+   "cat": "match",
+   "title": "2026/12/1 棋王賽挑戰賽第三局 賴均輔半目戰勝許皓鋐 扳回一城",
+   "url": "https://www.haifong.org/news/content/103D522AED4555B25B8FF4001836C6F0",
+   "local": true
+  },
+  {
+   "id": "D78BBE46D379C7CE1BD8EE2C8F8FEC51",
+   "date": "2026-12-01",
+   "catLabel": "公告",
+   "cat": "notice",
+   "title": "【升段公告 - 陳威廷四段晉升職業五段】",
+   "url": "https://www.haifong.org/news/content/D78BBE46D379C7CE1BD8EE2C8F8FEC51",
+   "local": true
+  },
   {
    "id": "26561922FEF6519A192BDAE567C5EA60",
    "date": "2026-11-30",
@@ -30,24 +57,6 @@
    "cat": "media",
    "title": "圍棋》中環碁聖賽：盧奕銓2比0勝林君諺　奪職業生涯首座八大頭銜(風傳媒報導)",
    "url": "https://www.haifong.org/news/content/6E595149D7B5000B5908E44DB97B8419",
-   "local": true
-  },
-  {
-   "id": "D380ECD80FA00D80F1347B1D225A248C",
-   "date": "2026-11-24",
-   "catLabel": "比賽訊息",
-   "cat": "match",
-   "title": "棋王複賽第四日：盧奕銓、林彥丞全勝闖關 率先晉級循環圈",
-   "url": "https://www.haifong.org/news/content/D380ECD80FA00D80F1347B1D225A248C",
-   "local": true
-  },
-  {
-   "id": "103D522AED4555B25B8FF4001836C6F0",
-   "date": "2026-11-24",
-   "catLabel": "比賽訊息",
-   "cat": "match",
-   "title": "棋王賽挑戰賽第二局 許皓鋐再下一城 2:0聽牌衛冕",
-   "url": "https://www.haifong.org/news/content/103D522AED4555B25B8FF4001836C6F0",
    "local": true
   },
   {
@@ -1074,15 +1083,6 @@
    "cat": "match",
    "title": "終結三年冠軍荒 王元均 2：0 甜蜜復仇徐靖恩 奪快棋爭霸戰冠軍",
    "url": "https://www.haifong.org/news/content/3542090403889B1AE8E191C2D33FD66B",
-   "local": true
-  },
-  {
-   "id": "4B3EADC1BCBA466A93B50D55D6DBBCE3",
-   "date": "2026-06-24",
-   "catLabel": "比賽訊息",
-   "cat": "match",
-   "title": "第7屆快棋爭霸戰【決賽】棋譜 ＆ 結果",
-   "url": "https://www.haifong.org/news/content/4B3EADC1BCBA466A93B50D55D6DBBCE3",
    "local": true
   }
  ]

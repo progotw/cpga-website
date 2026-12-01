@@ -3024,7 +3024,7 @@
    "pending_opponent": false,
    "status": "drawn",
    "candidates": [],
-   "winner": null,
+   "winner": "林立祥",
    "source": "schedule-app"
   },
   {
@@ -3056,7 +3056,7 @@
    "pending_opponent": false,
    "status": "drawn",
    "candidates": [],
-   "winner": null,
+   "winner": "賴均輔",
    "source": "schedule-app"
   },
   {
@@ -3066,15 +3066,13 @@
    "event": "第20屆棋王賽",
    "round": "複賽 敗部準決賽",
    "players": [
+    "林立祥",
     "林君諺"
    ],
-   "pending_opponent": true,
+   "pending_opponent": false,
    "status": "drawn",
-   "candidates": [
-    "楊子萱",
-    "林立祥"
-   ],
-   "winner": null,
+   "candidates": [],
+   "winner": "林君諺",
    "source": "schedule-app"
   },
   {
@@ -3090,7 +3088,7 @@
    "pending_opponent": false,
    "status": "drawn",
    "candidates": [],
-   "winner": null,
+   "winner": "吳彥諶",
    "source": "schedule-app"
   },
   {
@@ -3106,7 +3104,7 @@
    "pending_opponent": false,
    "status": "drawn",
    "candidates": [],
-   "winner": null,
+   "winner": "陳威廷",
    "source": "schedule-app"
   },
   {
@@ -3122,7 +3120,7 @@
    "pending_opponent": false,
    "status": "drawn",
    "candidates": [],
-   "winner": null,
+   "winner": "林士勛",
    "source": "schedule-app"
   },
   {
@@ -3195,16 +3193,13 @@
    "time": "11:00",
    "event": "第20屆棋王賽",
    "round": "複賽 敗部決賽",
-   "players": [],
-   "pending_opponent": true,
-   "status": "scheduled",
-   "candidates": [
-    "楊子萱",
-    "林立祥",
+   "players": [
     "林君諺",
-    "林書陽",
     "吳彥諶"
    ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
    "winner": null,
    "source": "schedule-app"
   },
@@ -3214,15 +3209,13 @@
    "time": "11:00",
    "event": "第20屆棋王賽",
    "round": "複賽 敗部決賽",
-   "players": [],
-   "pending_opponent": true,
-   "status": "scheduled",
-   "candidates": [
+   "players": [
     "陳威廷",
-    "林新為",
-    "林士勛",
-    "徐靖恩"
+    "林士勛"
    ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
    "winner": null,
    "source": "schedule-app"
   },

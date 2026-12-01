@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-01T02:08:38+00:00",
+ "generated": "2026-12-01T22:38:51+00:00",
  "source": "海峰棋院 職業棋士名錄",
  "source_url": "https://www.haifong.org/profession",
  "count": 139,
@@ -1527,6 +1527,37 @@
    "birthday": "10-16"
   },
   {
+   "id": "A5C3900CB8FC98E0B62E558F008D3014",
+   "name": "陳威廷",
+   "rank": "五段",
+   "photo": "assets/img/players/A5C3900CB8FC98E0B62E558F008D3014.jpg",
+   "history": [],
+   "seasonLabel": "2026年度成績 (11/1更新)",
+   "season": [
+    {
+     "label": "台灣職業賽",
+     "value": "10勝9負　勝率52.6%"
+    },
+    {
+     "label": "世界賽",
+     "value": "0勝0負   勝率0%"
+    },
+    {
+     "label": "去年度總成績",
+     "value": "13勝13負　勝率50%"
+    }
+   ],
+   "body": "<p><strong>簡介</strong><br /><br />\n2000年01月30日生，出生於臺灣新北市。 <br /><br />\n2017年入段。2019加入中華職協新銳隊至今，2020年二段，2021年三段，2023年四段。</p><br />\n</p>",
+   "links": [
+    {
+     "label": "相關影片",
+     "url": "https://www.youtube.com/@haifongigo/search?query=%E9%99%B3%E5%A8%81%E5%BB%B7"
+    }
+   ],
+   "source": "https://www.haifong.org/profession/venue/A5C3900CB8FC98E0B62E558F008D3014",
+   "birthday": "01-30"
+  },
+  {
    "id": "3596D56FE306EA2C941FC3BDF88AF346",
    "name": "陳國興",
    "rank": "四段",
@@ -1758,37 +1789,6 @@
    "links": [],
    "source": "https://www.haifong.org/profession/venue/7CE0B44C8D68B4C450E08D17864AA4D9",
    "birthday": "12-09"
-  },
-  {
-   "id": "A5C3900CB8FC98E0B62E558F008D3014",
-   "name": "陳威廷",
-   "rank": "四段",
-   "photo": "assets/img/players/A5C3900CB8FC98E0B62E558F008D3014.jpg",
-   "history": [],
-   "seasonLabel": "2026年度成績 (11/1更新)",
-   "season": [
-    {
-     "label": "台灣職業賽",
-     "value": "10勝9負　勝率52.6%"
-    },
-    {
-     "label": "世界賽",
-     "value": "0勝0負   勝率0%"
-    },
-    {
-     "label": "去年度總成績",
-     "value": "13勝13負　勝率50%"
-    }
-   ],
-   "body": "<p><strong>簡介</strong><br /><br />\n2000年01月30日生，出生於臺灣新北市。 <br /><br />\n2017年入段。2019加入中華職協新銳隊至今，2020年二段，2021年三段，2023年四段。</p><br />\n</p>",
-   "links": [
-    {
-     "label": "相關影片",
-     "url": "https://www.youtube.com/@haifongigo/search?query=%E9%99%B3%E5%A8%81%E5%BB%B7"
-    }
-   ],
-   "source": "https://www.haifong.org/profession/venue/A5C3900CB8FC98E0B62E558F008D3014",
-   "birthday": "01-30"
   },
   {
    "id": "62EC6449700E8FB51C87B841DC69DFAC",

@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
- "generated": "2026-12-01T10:08:38+08:00",
- "generated_label": "(12/1更新)",
+ "generated": "2026-12-02T06:38:51+08:00",
+ "generated_label": "(12/2更新)",
  "source": "海峰棋院 成績系統（公開對局紀錄）",
  "note": "國內＝台灣職業賽、國際＝世界賽；last_year 為前一年全部對局。players 的鍵是海峰棋士頁網址上的棋士編號。",
  "year": 2026,
@@ -1112,6 +1112,30 @@
     "text": "22勝23負　勝率48.9%"
    }
   },
+  "A5C3900CB8FC98E0B62E558F008D3014": {
+   "name": "陳威廷",
+   "domestic": {
+    "games": 26,
+    "win": 15,
+    "loss": 11,
+    "rate": 57.7,
+    "text": "15勝11負　勝率57.7%"
+   },
+   "international": {
+    "games": 0,
+    "win": 0,
+    "loss": 0,
+    "rate": 0.0,
+    "text": "0勝0負　勝率0%"
+   },
+   "last_year": {
+    "games": 26,
+    "win": 13,
+    "loss": 13,
+    "rate": 50.0,
+    "text": "13勝13負　勝率50%"
+   }
+  },
   "3596D56FE306EA2C941FC3BDF88AF346": {
    "name": "陳國興",
    "domestic": {
@@ -1302,30 +1326,6 @@
     "loss": 7,
     "rate": 41.7,
     "text": "5勝7負　勝率41.7%"
-   }
-  },
-  "A5C3900CB8FC98E0B62E558F008D3014": {
-   "name": "陳威廷",
-   "domestic": {
-    "games": 26,
-    "win": 15,
-    "loss": 11,
-    "rate": 57.7,
-    "text": "15勝11負　勝率57.7%"
-   },
-   "international": {
-    "games": 0,
-    "win": 0,
-    "loss": 0,
-    "rate": 0.0,
-    "text": "0勝0負　勝率0%"
-   },
-   "last_year": {
-    "games": 26,
-    "win": 13,
-    "loss": 13,
-    "rate": 50.0,
-    "text": "13勝13負　勝率50%"
    }
   },
   "62EC6449700E8FB51C87B841DC69DFAC": {
