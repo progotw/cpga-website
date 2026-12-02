@@ -1,10 +1,28 @@
 {
  "schema_version": 1,
- "generated": "2026-12-01T22:38:27+00:00",
+ "generated": "2026-12-02T10:55:15+00:00",
  "source": "海峰棋院 最新消息",
  "source_url": "https://www.haifong.org/news",
  "count": 120,
  "items": [
+  {
+   "id": "E5AB28EA05EA8116B0072EEDEFA4A227",
+   "date": "2026-12-02",
+   "catLabel": "比賽訊息",
+   "cat": "match",
+   "title": "【盧奕銓、陳祈睿爭冠｜第2屆龍星賽決賽對陣出爐】",
+   "url": "https://www.haifong.org/news/content/E5AB28EA05EA8116B0072EEDEFA4A227",
+   "local": true
+  },
+  {
+   "id": "6D520DFA846225ABE78F14AC6BAFC4C3",
+   "date": "2026-12-02",
+   "catLabel": "公告",
+   "cat": "notice",
+   "title": "2026年國際業餘圍棋配對賽、世界大學生圍棋配對賽 台灣代表選拔賽 選手名單、時間表、規則公告",
+   "url": "https://www.haifong.org/news/content/6D520DFA846225ABE78F14AC6BAFC4C3",
+   "local": true
+  },
   {
    "id": "D380ECD80FA00D80F1347B1D225A248C",
    "date": "2026-12-01",
@@ -93,15 +111,6 @@
    "cat": "media",
    "title": "【精彩好棋專欄：第91篇 小將的衝擊(下)】",
    "url": "https://www.haifong.org/news/content/6A13F9BB511EE79D9D0002F4EFC3ECE0",
-   "local": true
-  },
-  {
-   "id": "E5AB28EA05EA8116B0072EEDEFA4A227",
-   "date": "2026-11-18",
-   "catLabel": "比賽訊息",
-   "cat": "match",
-   "title": "【盧奕銓新人王、周尹南六段晉級4強｜第2屆龍星賽8強戰報】",
-   "url": "https://www.haifong.org/news/content/E5AB28EA05EA8116B0072EEDEFA4A227",
    "local": true
   },
   {
@@ -1074,15 +1083,6 @@
    "cat": "match",
    "title": "徐靖恩七段Globis杯二連勝後惜敗韓國金昇珍，止步八強",
    "url": "https://www.haifong.org/news/content/FFAC5F635AA0F527094DD6D3C19272A1",
-   "local": true
-  },
-  {
-   "id": "3542090403889B1AE8E191C2D33FD66B",
-   "date": "2026-06-24",
-   "catLabel": "比賽訊息",
-   "cat": "match",
-   "title": "終結三年冠軍荒 王元均 2：0 甜蜜復仇徐靖恩 奪快棋爭霸戰冠軍",
-   "url": "https://www.haifong.org/news/content/3542090403889B1AE8E191C2D33FD66B",
    "local": true
   }
  ]

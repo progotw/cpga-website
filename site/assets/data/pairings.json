@@ -3136,7 +3136,7 @@
    "pending_opponent": false,
    "status": "drawn",
    "candidates": [],
-   "winner": null,
+   "winner": "盧奕銓",
    "source": "schedule-app"
   },
   {
@@ -3152,7 +3152,7 @@
    "pending_opponent": false,
    "status": "drawn",
    "candidates": [],
-   "winner": null,
+   "winner": "陳祈睿",
    "source": "schedule-app"
   },
   {
@@ -3225,15 +3225,13 @@
    "time": "",
    "event": "第2屆龍星賽",
    "round": "本賽 決賽第2局",
-   "players": [],
-   "pending_opponent": true,
-   "status": "scheduled",
-   "candidates": [
+   "players": [
     "盧奕銓",
-    "周尹南",
-    "陳祈睿",
-    "簡靖庭"
+    "陳祈睿"
    ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
    "winner": null,
    "source": "schedule-app"
   },
@@ -3243,15 +3241,13 @@
    "time": "",
    "event": "第2屆龍星賽",
    "round": "本賽 決賽第3局",
-   "players": [],
-   "pending_opponent": true,
-   "status": "scheduled",
-   "candidates": [
+   "players": [
     "盧奕銓",
-    "周尹南",
-    "陳祈睿",
-    "簡靖庭"
+    "陳祈睿"
    ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
    "winner": null,
    "source": "schedule-app"
   },
@@ -3261,15 +3257,13 @@
    "time": "13:00",
    "event": "第2屆龍星賽",
    "round": "本賽 決賽第1局",
-   "players": [],
-   "pending_opponent": true,
-   "status": "scheduled",
-   "candidates": [
+   "players": [
     "盧奕銓",
-    "周尹南",
-    "陳祈睿",
-    "簡靖庭"
+    "陳祈睿"
    ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
    "winner": null,
    "source": "schedule-app"
   },
