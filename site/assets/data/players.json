@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-01T22:38:51+00:00",
+ "generated": "2026-12-02T10:52:33+08:00",
  "source": "海峰棋院 職業棋士名錄",
  "source_url": "https://www.haifong.org/profession",
  "count": 139,
@@ -16,7 +16,7 @@
      "value": "冠軍數:50冠 (含世界賽1冠、國際賽1冠)"
     }
    ],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
@@ -56,7 +56,7 @@
      "value": "冠軍數:28 冠 (含非公式戰2)"
     }
    ],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
@@ -92,11 +92,11 @@
      "value": "冠軍數: 33 冠(含國際賽1冠)"
     }
    ],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
-     "value": "16勝15負　勝率51.6%"
+     "value": "16勝17負 勝率48.5%"
     },
     {
      "label": "世界賽",
@@ -128,15 +128,15 @@
      "value": "冠軍數: 23冠 (含非公式戰2)"
     }
    ],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
-     "value": "16勝11負　勝率59.3%"
+     "value": "16勝17負 勝率48.5%"
     },
     {
      "label": "世界賽",
-     "value": "0勝0負　勝率0%"
+     "value": "0勝1負　勝率0%"
     },
     {
      "label": "去年度總成績",
@@ -172,15 +172,15 @@
      "value": "冠軍數: 21冠"
     }
    ],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
-     "value": "46勝18負　勝率71.9%"
+     "value": "46勝21負 勝率68.7%"
     },
     {
      "label": "世界賽",
-     "value": "5勝5負   勝率50%"
+     "value": "5勝6負   勝率45.5%"
     },
     {
      "label": "去年度總成績",
@@ -212,11 +212,11 @@
      "value": "冠軍數: 5冠 (含非公式戰1)"
     }
    ],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
-     "value": "16勝10負　勝率61.5%"
+     "value": "19勝11負 勝率63.3%"
     },
     {
      "label": "世界賽",
@@ -256,15 +256,15 @@
      "value": "冠軍數: 9冠"
     }
    ],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
-     "value": "31勝21負　勝率59.6%"
+     "value": "36勝26負 勝率58.1%"
     },
     {
      "label": "世界賽",
-     "value": "2勝6負   勝率25%"
+     "value": "3勝7負   勝率30.0%"
     },
     {
      "label": "去年度總成績",
@@ -300,11 +300,11 @@
      "value": "冠軍數: 1冠"
     }
    ],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
-     "value": "18勝11負　勝率62.1%"
+     "value": "19勝11負 勝率63.3%"
     },
     {
      "label": "世界賽",
@@ -340,15 +340,15 @@
      "value": "冠軍數:  47冠(含國際賽1冠)"
     }
    ],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
-     "value": "24勝5負　勝率82.8%"
+     "value": "29勝7負 勝率80.6%"
     },
     {
      "label": "世界賽",
-     "value": "7勝8負　勝率46.7%"
+     "value": "8勝9負 勝率47.1%"
     },
     {
      "label": "去年度總成績",
@@ -376,15 +376,15 @@
      "value": "冠軍數: 7冠 (含國際賽1冠)"
     }
    ],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
-     "value": "40勝12負　勝率76.9%"
+     "value": "46勝17負 勝率73.0%"
     },
     {
      "label": "世界賽",
-     "value": "2勝3負   勝率40%"
+     "value": "2勝4負   勝率33.3%"
     },
     {
      "label": "去年度總成績",
@@ -412,15 +412,15 @@
      "value": "冠軍數: 3冠"
     }
    ],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
-     "value": "35勝16負　勝率68.6 %"
+     "value": "36勝18負 勝率66.7%"
     },
     {
      "label": "世界賽",
-     "value": "8勝2負　勝率80 %"
+     "value": "9勝4負　勝率69.2 %"
     },
     {
      "label": "去年度總成績",
@@ -448,15 +448,15 @@
      "value": "冠軍數: 5冠(含非公式戰1)"
     }
    ],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
-     "value": "17勝11負　勝率60.7%"
+     "value": "21勝13負 勝率61.8%"
     },
     {
      "label": "世界賽",
-     "value": "6勝2負　勝率75%"
+     "value": "7勝3負 勝率70.0%"
     },
     {
      "label": "去年度總成績",
@@ -484,7 +484,7 @@
      "value": "冠軍數: 8冠"
     }
    ],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
@@ -510,7 +510,7 @@
    "rank": "八段",
    "photo": "assets/img/players/EABAB380EA36DEDD2090DBE6D518E186.jpg",
    "history": [],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
@@ -541,15 +541,15 @@
      "value": "冠軍數: 1冠"
     }
    ],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
-     "value": "31勝16負　勝率66%"
+     "value": "36勝18負 勝率66.7%"
     },
     {
      "label": "世界賽",
-     "value": "6勝2負   勝率75%"
+     "value": "6勝3負 勝率66.7%"
     },
     {
      "label": "去年度總成績",
@@ -577,11 +577,11 @@
      "value": "冠軍數:3冠"
     }
    ],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
-     "value": "12勝12負　勝率50%"
+     "value": "12勝14負 勝率46.2%"
     },
     {
      "label": "世界賽",
@@ -608,7 +608,7 @@
      "value": "冠軍數:10冠"
     }
    ],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
@@ -639,7 +639,7 @@
      "value": "冠軍數:4冠"
     }
    ],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
@@ -679,7 +679,7 @@
      "value": "冠軍數:3冠"
     }
    ],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
@@ -719,11 +719,11 @@
      "value": "冠軍數:2冠 (含非公式戰1冠)"
     }
    ],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
-     "value": "20勝18負　勝率52.6%"
+     "value": "20勝19負　勝率51.3%"
     },
     {
      "label": "世界賽",
@@ -745,7 +745,7 @@
    "rank": "七段",
    "photo": "assets/img/players/A171DFC04906431680FC73EB858CC94A.jpg",
    "history": [],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
@@ -780,15 +780,15 @@
      "value": "冠軍數:2冠"
     }
    ],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
-     "value": "42勝12負　勝率77.8%"
+     "value": "42勝11負　勝率79.2%"
     },
     {
      "label": "世界賽",
-     "value": "5勝3負   勝率62.5%"
+     "value": "6勝4負   勝率60%"
     },
     {
      "label": "去年度總成績",
@@ -820,11 +820,11 @@
      "value": "冠軍數 : 3冠"
     }
    ],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
-     "value": "25勝13負　勝率65.8%"
+     "value": "28勝13負　勝率68.3%"
     },
     {
      "label": "世界賽",
@@ -851,7 +851,7 @@
    "rank": "七段",
    "photo": "assets/img/players/FD4F71FF30877A4D784D40B82F6ABA13.jpg",
    "history": [],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
@@ -882,7 +882,7 @@
      "value": "冠軍數:6冠"
     }
    ],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
@@ -913,7 +913,7 @@
      "value": "冠軍數:1冠"
     }
    ],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
@@ -944,7 +944,7 @@
      "value": "冠軍數:1冠"
     }
    ],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
@@ -970,11 +970,11 @@
    "rank": "六段",
    "photo": "assets/img/players/9D2A7763AEE6BD3CBC65C3383F7C0E29.jpg",
    "history": [],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
-     "value": "2勝1負　勝率66.7%"
+     "value": "2勝2負　勝率50%"
     },
     {
      "label": "世界賽",
@@ -1001,7 +1001,7 @@
      "value": "冠軍數:2冠"
     }
    ],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
@@ -1027,7 +1027,7 @@
    "rank": "六段",
    "photo": "assets/img/players/96D22F1BFCD9F6FC92CC958E167EC390.jpg",
    "history": [],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
@@ -1062,11 +1062,11 @@
    "rank": "六段",
    "photo": "assets/img/players/08D697DF2D668FC2B0F8A6B67498CBBD.jpg",
    "history": [],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
-     "value": "7勝9負　勝率43.8%"
+     "value": "7勝10負　勝率41.2%"
     },
     {
      "label": "世界賽",
@@ -1093,7 +1093,7 @@
      "value": "冠軍數:2冠"
     }
    ],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
@@ -1119,11 +1119,11 @@
    "rank": "六段",
    "photo": "assets/img/players/AED46C721B4BC83AA23815E70632D976.jpg",
    "history": [],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
-     "value": "4勝8負　勝率33.3%"
+     "value": "4勝9負　勝率30.8%"
     },
     {
      "label": "世界賽",
@@ -1181,11 +1181,11 @@
    "rank": "六段",
    "photo": "assets/img/players/B26F65E303FB09F01C3DAF55AC233885.jpg",
    "history": [],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
-     "value": "12勝8負　勝率60%"
+     "value": "13勝8負　勝率61.9%"
     },
     {
      "label": "世界賽",
@@ -1212,11 +1212,11 @@
    "rank": "六段",
    "photo": "assets/img/players/AE4B5AB0DFEB900CDE0CBD2979FAFEA0.jpg",
    "history": [],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
-     "value": "16勝11負　勝率59.3%"
+     "value": "17勝10負　勝率63%"
     },
     {
      "label": "世界賽",
@@ -1227,7 +1227,7 @@
      "value": "32勝22負　勝率59.3%"
     }
    ],
-   "body": "<p><strong>簡介</strong><br /><br />\n2001年9月18日生，出生於臺灣新北市。 <br /><br />\n2014年加入中華職協圍棋道場，2017年入段，2017加入中華職協新銳隊(~2018)，2018年二段，2019年三段，2021重返中華職協新銳隊，2022年四段，2024年五段</p><br />\n<br />\n<p><strong>主要棋戰履歷 <br /><br />\n2017年 </strong><br /><br />\n第22期LG盃朝鮮日報棋王戰國際統合賽 打入決賽 <br /><br />\n105學年各級學校圍棋運動錦標賽-國中男子個人組 冠軍 </p><br />\n<br />\n<p><strong>2016年 </strong><br /><br />\n第33屆世界青少年圍棋錦標賽 青年組亞軍 </p><br />\n<br />\n<p><strong>2013年 </strong><br /><br />\n第8屆榮三盃全國學生棋王賽 小學組冠軍</p><br />\n</p>",
+   "body": "<p><strong>簡介</strong><br /><br />\n2001年9月18日生，出生於臺灣新北市。 <br /><br />\n2014年加入中華職協圍棋道場，2017年入段，2017加入中華職協新銳隊(~2018)，2018年二段，2019年三段，2021重返中華職協新銳隊，2022年四段，2024年五段，2026年六段</p><br />\n<br />\n<p><strong>主要棋戰履歷 <br /><br />\n2017年 </strong><br /><br />\n第22期LG盃朝鮮日報棋王戰國際統合賽 打入決賽 <br /><br />\n105學年各級學校圍棋運動錦標賽-國中男子個人組 冠軍 </p><br />\n<br />\n<p><strong>2016年 </strong><br /><br />\n第33屆世界青少年圍棋錦標賽 青年組亞軍 </p><br />\n<br />\n<p><strong>2013年 </strong><br /><br />\n第8屆榮三盃全國學生棋王賽 小學組冠軍</p><br />\n</p>",
    "links": [
     {
      "label": "相關影片",
@@ -1248,7 +1248,7 @@
      "value": "冠軍數:1冠"
     }
    ],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
@@ -1279,7 +1279,7 @@
      "value": "冠軍數:4冠"
     }
    ],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
@@ -1305,7 +1305,7 @@
    "rank": "五段",
    "photo": "assets/img/players/98406AFBE07BEF7B4CA1DD035F6AD998.jpg",
    "history": [],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
@@ -1331,7 +1331,7 @@
    "rank": "五段",
    "photo": "assets/img/players/CF3E0D31C9F118003D870534329B32D9.jpg",
    "history": [],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
@@ -1357,7 +1357,7 @@
    "rank": "五段",
    "photo": "assets/img/players/ACAC693DCD98F923A2FA353ECD593F74.jpg",
    "history": [],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
@@ -1383,7 +1383,7 @@
    "rank": "五段",
    "photo": "assets/img/players/339499576DF93AC3D85F41B3F4AC97B8.jpg",
    "history": [],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
@@ -1409,11 +1409,11 @@
    "rank": "五段",
    "photo": "assets/img/players/011C328596ED1AB76CFCF3203696B1DD.jpg",
    "history": [],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
-     "value": "14勝14負　勝率50%"
+     "value": "13勝13負　勝率50%"
     },
     {
      "label": "世界賽",
@@ -1435,11 +1435,11 @@
    "rank": "五段",
    "photo": "assets/img/players/177AC3E5D8241171ADC3F4BA4AD04108.jpg",
    "history": [],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
-     "value": "17勝17負　勝率50%"
+     "value": "17勝16負　勝率51.5%"
     },
     {
      "label": "世界賽",
@@ -1466,7 +1466,7 @@
    "rank": "五段",
    "photo": "assets/img/players/4CE8E505BBEEC3B5C043C1C50291CDD9.jpg",
    "history": [],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
@@ -1501,11 +1501,11 @@
      "value": "冠軍數:9冠"
     }
    ],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
-     "value": "18勝14負　勝率56.3%"
+     "value": "19勝14負　勝率57.6%"
     },
     {
      "label": "世界賽",
@@ -1547,7 +1547,7 @@
      "value": "13勝13負　勝率50%"
     }
    ],
-   "body": "<p><strong>簡介</strong><br /><br />\n2000年01月30日生，出生於臺灣新北市。 <br /><br />\n2017年入段。2019加入中華職協新銳隊至今，2020年二段，2021年三段，2023年四段。</p><br />\n</p>",
+   "body": "<p><strong>簡介</strong><br /><br />\n2000年01月30日生，出生於臺灣新北市。 <br /><br />\n2017年入段。2019加入中華職協新銳隊至今，2020年二段，2021年三段，2023年四段，2026年五段。</p><br />\n</p>",
    "links": [
     {
      "label": "相關影片",
@@ -4012,7 +4012,7 @@
    "rank": "初段",
    "photo": "assets/img/players/CDF2A5819244A0A6FF8FB6E06DAAF205.jpg",
    "history": [],
-   "seasonLabel": "2026年度成績 (10/1更新)",
+   "seasonLabel": "2026年度成績 (11/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
@@ -4034,7 +4034,7 @@
    "rank": "初段",
    "photo": "assets/img/players/AD9C93B9FA23345BBB7EA4037B249B0D.jpg",
    "history": [],
-   "seasonLabel": "2026年度成績 (10/1更新)",
+   "seasonLabel": "2026年度成績 (11/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
