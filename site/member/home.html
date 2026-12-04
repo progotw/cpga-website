@@ -28,6 +28,10 @@
     <p class="muted mb-0" style="font-size:.94rem" id="subline"></p>
   </div>
 
+  <!-- 有進行中、而且本人還沒投的表決時才出現。
+       放在最上面是故意的：表決有截止日，錯過就沒了。 -->
+  <div id="voteBanner" class="mt-3" hidden></div>
+
   <!-- 版面順序就是使用頻率：每天會看的個人資料擺最上面，設定類的擺最後。
        每一列都是左右兩欄平均分配，不要全部疊在同一側。 -->
 
@@ -125,6 +129,15 @@
       <a class="btn btn-ghost btn-sm btn-block" href="teaching.html">前往填寫 →</a>
     </div>
 
+    <div class="card" style="border-left:4px solid var(--accent)">
+      <h3 style="font-size:1.05rem">棋士表決</h3>
+      <p class="muted" style="font-size:.9rem">
+        棋士內部的表決與意見徵詢。匿名投票、一人一票，
+        票數截止後公開。
+      </p>
+      <a class="btn btn-ghost btn-sm btn-block" href="vote.html">前往投票 →</a>
+    </div>
+
     <div class="card">
       <h3 style="font-size:1.05rem">意見與申訴</h3>
       <p class="muted" style="font-size:.9rem">
@@ -220,7 +233,49 @@
        （沒設姓名、或是管理員自己的帳號時就空起來） */
     loadQishiLink(pid, isAdmin, asName,
                   isAdmin ? '' : (me.profile.display_name || ''));
+    loadVote(me.profile.player_id || '');
   });
+
+  /* ---- 進行中的表決 ----
+     只在「有進行中的表決、而且這位棋士還沒投」時顯示。
+     已經投過的人不該每天登入都被催一次。
+     管理員沒有棋士編號，不能投票，所以也不出現。 */
+  function loadVote(playerId) {
+    var box = document.getElementById('voteBanner');
+    if (!box || !playerId) return;
+    var now = new Date().toISOString();
+
+    A.client.from('polls').select('id, title, closes_at')
+      .lte('opens_at', now).gte('closes_at', now)
+      .order('closes_at', { ascending: true })
+      .then(function (res) {
+        var polls = (res.data || []);
+        if (res.error || !polls.length) return;
+        return A.client.from('poll_voters').select('poll_id').then(function (v) {
+          var done = {};
+          (v.data || []).forEach(function (r) { done[r.poll_id] = true; });
+          var todo = polls.filter(function (p) { return !done[p.id]; });
+          if (!todo.length) return;
+
+          var p = todo[0];
+          var d = new Date(p.closes_at);
+          var left = Math.ceil((d - new Date()) / 86400000);
+          box.innerHTML =
+            '<div class="card" style="border-left:4px solid var(--accent)">' +
+            '<p class="mb-0" style="font-size:.8rem;letter-spacing:.06em;color:var(--ink-3)">' +
+            '待投票</p>' +
+            '<h3 style="font-size:1.1rem;margin:4px 0 2px">' + esc(p.title) + '</h3>' +
+            '<p class="muted" style="font-size:.86rem">截止 ' +
+            (d.getMonth() + 1) + '月' + d.getDate() + '日' +
+            (left > 0 ? '　·　還剩 ' + left + ' 天' : '') +
+            (todo.length > 1 ? '　·　另有 ' + (todo.length - 1) +
+              ' 案待投' : '') + '</p>' +
+            '<a class="btn btn-accent btn-block" href="vote.html">前往投票 →</a>' +
+            '</div>';
+          box.hidden = false;
+        });
+      }).catch(function () {});
+  }
 
   /* ---- 棋士研究室（海峰棋院的個人 AI 分析）----
 

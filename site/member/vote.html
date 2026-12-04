@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>棋士表決｜職業棋士專區</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23ffffff'/><circle cx='12.5' cy='16' r='8.2' fill='none' stroke='%23111111' stroke-width='2.6'/><circle cx='20.5' cy='16' r='7.8' fill='%233f3b39'/></svg>">
+</head>
+<body style="background:var(--paper-2)">
+
+<div class="admin-bar">
+  <div class="admin-bar__inner">
+    <a class="admin-bar__title" href="home.html">← 職業棋士專區</a>
+    <span class="admin-bar__who" id="who"></span>
+    <a class="admin-bar__link" href="#" id="logout">登出</a>
+  </div>
+</div>
+
+<main class="admin-wrap" style="max-width:760px">
+  <div class="section-head">
+    <h1 style="font-size:1.5rem;margin-bottom:4px">棋士表決</h1>
+    <p class="muted mb-0" style="font-size:.92rem">
+      只有職業棋士本人能投，一人一票。
+    </p>
+  </div>
+
+  <div class="callout mt-2">
+    <p class="mb-0" style="font-size:.9rem">
+      <strong>這是匿名投票。</strong>
+      系統記錄的是「您投過了」，不會記錄您投了哪一項，
+      秘書處看得到投票率、看不到任何人的選擇。票數要到截止後才公開，
+      在那之前誰都看不到——包括秘書處。送出後不能更改。
+    </p>
+  </div>
+
+  <div id="notice" class="mt-2"></div>
+  <div id="list" class="mt-3">
+    <p class="muted" style="font-size:.9rem">載入中…</p>
+  </div>
+
+  <div class="admin-actions mt-3">
+    <a class="btn btn-ghost" href="home.html">返回</a>
+  </div>
+</main>
+
+<script src="../assets/js/sb-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.1/dist/umd/supabase.js"></script>
+<script src="../assets/js/auth.js"></script>
+<script>
+(function () {
+  var A = window.CPGA_AUTH;
+  var me = null, myPid = '', isAdmin = false;
+  var listEl = document.getElementById('list');
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function say(kind, html) {
+    document.getElementById('notice').innerHTML =
+      '<div class="callout' + (kind === 'error' ? ' callout--accent' : '') +
+      '"><p class="mb-0" style="font-size:.92rem">' + html + '</p></div>';
+  }
+
+  /* 日期一律寫成「12月8日（二）17:00」。
+     表決常常只開幾天，寫 2026-12-08 看不出剩幾天。 */
+  var WD = ['日', '一', '二', '三', '四', '五', '六'];
+  function when(iso) {
+    var d = new Date(iso);
+    if (isNaN(d)) return '';
+    return (d.getMonth() + 1) + '月' + d.getDate() + '日（' + WD[d.getDay()] + '）' +
+      ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+  }
+  function daysLeft(iso) {
+    var ms = new Date(iso) - new Date();
+    if (ms <= 0) return '';
+    var h = Math.floor(ms / 3600000);
+    if (h < 24) return '剩不到一天';
+    return '剩 ' + Math.floor(h / 24) + ' 天';
+  }
+
+  document.getElementById('logout').addEventListener('click', function (e) {
+    e.preventDefault();
+    A.signOut('player');
+  });
+
+  A.require('player').then(function (user) {
+    me = user;
+    isAdmin = me.profile.role === 'admin';
+    myPid = me.profile.player_id || '';
+    document.getElementById('who').textContent =
+      (me.profile.display_name || me.user.email) + (isAdmin ? '　·　管理員' : '');
+    return load();
+  }).catch(function (err) {
+    listEl.innerHTML = '';
+    say('error', '載入失敗：' + esc(A.message(err)));
+  });
+
+  function load() {
+    return A.client.from('polls').select('*')
+      .order('closes_at', { ascending: false })
+      .then(function (res) {
+        if (res.error) throw res.error;
+        var polls = res.data || [];
+        if (!polls.length) {
+          listEl.innerHTML =
+            '<div class="card"><p class="muted mb-0" style="font-size:.92rem">' +
+            '目前沒有進行中的表決。有表決時會在這裡出現，也會寄信通知。</p></div>';
+          return;
+        }
+        /* 我投過哪幾個。這張表只記「投過」，沒有記內容，
+           所以讀回來也看不出自己投了什麼（本人也一樣）。 */
+        return A.client.from('poll_voters').select('poll_id')
+          .then(function (v) {
+            var done = {};
+            (v.data || []).forEach(function (r) { done[r.poll_id] = true; });
+            listEl.innerHTML = '';
+            polls.forEach(function (p) { card(p, !!done[p.id]); });
+          });
+      });
+  }
+
+  function card(p, voted) {
+    var now = new Date();
+    var open = new Date(p.opens_at) <= now && now <= new Date(p.closes_at);
+    var closed = now > new Date(p.closes_at);
+
+    var box = document.createElement('div');
+    box.className = 'card mt-2';
+    if (open && !voted && myPid) box.style.borderLeft = '4px solid var(--accent)';
+
+    var head =
+      '<h3 style="font-size:1.1rem;margin-bottom:4px">' + esc(p.title) + '</h3>' +
+      '<p class="muted" style="font-size:.84rem">' +
+        (closed ? '已於 ' + when(p.closes_at) + ' 截止'
+                : '截止 ' + when(p.closes_at) +
+                  (daysLeft(p.closes_at) ? '　·　' + daysLeft(p.closes_at) : '')) +
+      '</p>' +
+      (p.body ? '<p style="font-size:.94rem;white-space:pre-wrap">' + esc(p.body) + '</p>' : '');
+
+    var body = document.createElement('div');
+    box.innerHTML = head;
+    box.appendChild(body);
+    listEl.appendChild(box);
+
+    if (closed) { showResult(p, body); return; }
+
+    if (!open) {
+      body.innerHTML = '<p class="muted mb-0" style="font-size:.9rem">尚未開始（' +
+        when(p.opens_at) + ' 開放）。</p>';
+      return;
+    }
+
+    if (!myPid) {
+      /* 管理員沒有棋士編號，所以不能投票。這裡改成給他要的東西：
+         投票率，還有誰還沒投（催票名單）。 */
+      body.innerHTML = '<p class="muted mb-0" style="font-size:.9rem">' +
+        '管理員不能投票。</p><div class="mt-2" id="t_' + p.id + '"></div>';
+      turnout(p.id, document.getElementById('t_' + p.id));
+      if (isAdmin) pending(p.id, body);
+      return;
+    }
+
+    if (voted) {
+      body.innerHTML =
+        '<p class="mb-0" style="font-size:.95rem;color:var(--good)"><strong>✓ 您已投票</strong></p>' +
+        '<p class="muted" style="font-size:.86rem">票數會在截止後公開。</p>' +
+        '<div id="t_' + p.id + '"></div>';
+      turnout(p.id, document.getElementById('t_' + p.id));
+      return;
+    }
+
+    /* 投票單。選項用 radio，送出前再確認一次——送出後不能改。 */
+    var opts = Array.isArray(p.options) ? p.options : [];
+    var name = 'o_' + p.id;
+    body.innerHTML =
+      '<div class="field" style="margin-bottom:10px">' +
+      opts.map(function (o, i) {
+        return '<label style="display:flex;align-items:center;gap:10px;padding:11px 14px;' +
+          'border:1px solid var(--line);border-radius:6px;margin-bottom:8px;cursor:pointer">' +
+          '<input type="radio" name="' + name + '" value="' + esc(o) + '" ' +
+          'style="flex:none;width:17px;height:17px">' +
+          '<span style="font-size:.97rem">' + esc(o) + '</span></label>';
+      }).join('') +
+      '</div>' +
+      '<button class="btn btn-accent btn-block" type="button">送出我的票</button>' +
+      '<p class="muted mt-1 mb-0" style="font-size:.82rem">送出後不能更改。</p>';
+
+    body.querySelector('button').addEventListener('click', function () {
+      var btn = this;
+      var picked = body.querySelector('input[name="' + name + '"]:checked');
+      if (!picked) { say('error', '請先選一個選項。'); return; }
+      if (!window.confirm('確定送出「' + picked.value + '」？送出後不能更改。')) return;
+
+      btn.disabled = true;
+      btn.textContent = '送出中…';
+      A.client.rpc('cast_vote', { p_poll: p.id, p_choice: picked.value })
+        .then(function (res) {
+          if (res.error) throw res.error;
+          if (res.data !== 'ok') {
+            /* 函式用回傳訊息表達「不能投」的各種原因，不是丟錯誤 */
+            say('error', esc(res.data));
+            btn.disabled = false;
+            btn.textContent = '送出我的票';
+            return;
+          }
+          say('', '已送出，謝謝您。');
+          return load();
+        })
+        .catch(function (err) {
+          say('error', '送出失敗：' + esc(A.message(err)));
+          btn.disabled = false;
+          btn.textContent = '送出我的票';
+        });
+    });
+  }
+
+  function turnout(id, el) {
+    if (!el) return;
+    A.client.rpc('poll_turnout', { p_poll: id }).then(function (res) {
+      var r = res.data && res.data[0];
+      if (!r) return;
+      var pct = r.eligible ? Math.round(r.voted / r.eligible * 100) : 0;
+      el.innerHTML =
+        '<p class="muted mb-0" style="font-size:.86rem">目前投票率　<strong>' +
+        r.voted + ' / ' + r.eligible + '</strong>（' + pct + '%）</p>' +
+        '<div style="height:6px;border-radius:3px;background:var(--line);margin-top:6px">' +
+        '<div style="height:6px;border-radius:3px;background:var(--good);width:' +
+        pct + '%"></div></div>';
+    }).catch(function () {});
+  }
+
+  function pending(id, parent) {
+    A.client.rpc('poll_pending', { p_poll: id }).then(function (res) {
+      var rows = res.data || [];
+      var el = document.createElement('div');
+      el.className = 'mt-2';
+      el.innerHTML = rows.length
+        ? '<p class="muted mb-0" style="font-size:.86rem">還沒投票的 ' + rows.length +
+          ' 位：' + rows.map(function (r) { return esc(r.display_name || r.player_id); })
+          .join('、') + '</p>'
+        : '<p class="muted mb-0" style="font-size:.86rem">有帳號的棋士都投完了。</p>';
+      parent.appendChild(el);
+    }).catch(function () {});
+  }
+
+  function showResult(p, body) {
+    A.client.rpc('poll_counts', { p_poll: p.id }).then(function (res) {
+      var rows = res.data || [];
+      var total = rows.reduce(function (a, r) { return a + r.votes; }, 0);
+      if (!rows.length) {
+        body.innerHTML = '<p class="muted mb-0" style="font-size:.9rem">沒有結果可顯示。</p>';
+        return;
+      }
+      body.innerHTML =
+        rows.map(function (r) {
+          var pct = total ? Math.round(r.votes / total * 100) : 0;
+          return '<div style="margin-bottom:10px">' +
+            '<div style="display:flex;justify-content:space-between;font-size:.94rem">' +
+            '<span>' + esc(r.choice) + '</span>' +
+            '<span class="muted">' + r.votes + ' 票（' + pct + '%）</span></div>' +
+            '<div style="height:8px;border-radius:4px;background:var(--line);margin-top:4px">' +
+            '<div style="height:8px;border-radius:4px;background:var(--navy);width:' +
+            pct + '%"></div></div></div>';
+        }).join('') +
+        '<p class="muted mb-0" style="font-size:.86rem">共 ' + total + ' 票</p>';
+    }).catch(function () {});
+  }
+})();
+</script>
+</body>
+</html>
