@@ -10,6 +10,20 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23ffffff'/><circle cx='12.5' cy='16' r='8.2' fill='none' stroke='%23111111' stroke-width='2.6'/><circle cx='20.5' cy='16' r='7.8' fill='%233f3b39'/></svg>">
+<style>
+  /* 候選人一百多位，整頁攤開會很長。清單自己捲動，
+     上面的「已選 n / 7」和下面的送出鍵就不會被推到看不見的地方。 */
+  .vote-scroll { max-height: 54vh; overflow-y: auto; border: 1px solid var(--line);
+                 border-radius: 6px; padding: 6px; }
+  .vote-opt { display: flex; align-items: center; gap: 10px; padding: 9px 12px;
+              border-radius: 5px; cursor: pointer; }
+  .vote-opt:hover { background: var(--paper-2); }
+  .vote-opt input { flex: none; width: 17px; height: 17px; }
+  .vote-opt--off { opacity: .4; }
+  .vote-rank { color: var(--ink-3); font-size: .84rem; }
+  .vote-bar { position: sticky; top: 0; z-index: 1; background: var(--paper);
+              padding: 8px 2px; border-bottom: 1px solid var(--line); }
+</style>
 </head>
 <body style="background:var(--paper-2)">
 
@@ -32,7 +46,7 @@
   <div class="callout mt-2">
     <p class="mb-0" style="font-size:.9rem">
       <strong>這是匿名投票。</strong>
-      系統記錄的是「您投過了」，不會記錄您投了哪一項，
+      系統記錄的是「您投過了」，不會記錄您投了誰，
       秘書處看得到投票率、看不到任何人的選擇。票數要到截止後才公開，
       在那之前誰都看不到——包括秘書處。送出後不能更改。
     </p>
@@ -64,9 +78,14 @@
   }
 
   function say(kind, html) {
-    document.getElementById('notice').innerHTML =
+    var n = document.getElementById('notice');
+    n.innerHTML =
       '<div class="callout' + (kind === 'error' ? ' callout--accent' : '') +
       '"><p class="mb-0" style="font-size:.92rem">' + html + '</p></div>';
+    var r = n.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > window.innerHeight) {
+      n.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
   }
 
   /* 日期一律寫成「12月8日（二）17:00」。
@@ -112,31 +131,42 @@
         if (!polls.length) {
           listEl.innerHTML =
             '<div class="card"><p class="muted mb-0" style="font-size:.92rem">' +
-            '目前沒有進行中的表決。有表決時會在這裡出現，也會寄信通知。</p></div>';
+            '目前沒有進行中的表決。有表決時會在這裡出現。</p></div>';
           return;
         }
-        /* 我投過哪幾個。這張表只記「投過」，沒有記內容，
-           所以讀回來也看不出自己投了什麼（本人也一樣）。 */
-        return A.client.from('poll_voters').select('poll_id')
-          .then(function (v) {
-            var done = {};
-            (v.data || []).forEach(function (r) { done[r.poll_id] = true; });
-            listEl.innerHTML = '';
-            polls.forEach(function (p) { card(p, !!done[p.id]); });
+        /* 三件事一起拿：候選名單、我投過哪幾個。
+           poll_voters 只記「投過」沒記內容，所以讀回來也看不出自己投了誰。 */
+        return Promise.all([
+          A.client.from('poll_candidates')
+            .select('poll_id, player_id, name, rank, sort')
+            .order('sort', { ascending: true }),
+          A.client.from('poll_voters').select('poll_id')
+        ]).then(function (r) {
+          var cand = {};
+          (r[0].data || []).forEach(function (c) {
+            (cand[c.poll_id] = cand[c.poll_id] || []).push(c);
           });
+          var done = {};
+          (r[1].data || []).forEach(function (v) { done[v.poll_id] = true; });
+
+          listEl.innerHTML = '';
+          polls.forEach(function (p) { card(p, !!done[p.id], cand[p.id] || []); });
+        });
       });
   }
 
-  function card(p, voted) {
+  function card(p, voted, cands) {
     var now = new Date();
     var open = new Date(p.opens_at) <= now && now <= new Date(p.closes_at);
     var closed = now > new Date(p.closes_at);
+    var maxPick = p.max_picks || 1;
+    var minPick = p.min_picks || 1;
 
     var box = document.createElement('div');
     box.className = 'card mt-2';
     if (open && !voted && myPid) box.style.borderLeft = '4px solid var(--accent)';
 
-    var head =
+    box.innerHTML =
       '<h3 style="font-size:1.1rem;margin-bottom:4px">' + esc(p.title) + '</h3>' +
       '<p class="muted" style="font-size:.84rem">' +
         (closed ? '已於 ' + when(p.closes_at) + ' 截止'
@@ -146,7 +176,6 @@
       (p.body ? '<p style="font-size:.94rem;white-space:pre-wrap">' + esc(p.body) + '</p>' : '');
 
     var body = document.createElement('div');
-    box.innerHTML = head;
     box.appendChild(body);
     listEl.appendChild(box);
 
@@ -159,10 +188,10 @@
     }
 
     if (!myPid) {
-      /* 管理員沒有棋士編號，所以不能投票。這裡改成給他要的東西：
+      /* 管理員沒有棋士編號，所以不能投票。改成給他要的東西：
          投票率，還有誰還沒投（催票名單）。 */
-      body.innerHTML = '<p class="muted mb-0" style="font-size:.9rem">' +
-        '管理員不能投票。</p><div class="mt-2" id="t_' + p.id + '"></div>';
+      body.innerHTML = '<p class="muted mb-0" style="font-size:.9rem">管理員不能投票。</p>' +
+        '<div class="mt-2" id="t_' + p.id + '"></div>';
       turnout(p.id, document.getElementById('t_' + p.id));
       if (isAdmin) pending(p.id, body);
       return;
@@ -177,31 +206,120 @@
       return;
     }
 
-    /* 投票單。選項用 radio，送出前再確認一次——送出後不能改。 */
-    var opts = Array.isArray(p.options) ? p.options : [];
-    var name = 'o_' + p.id;
+    /* 有年齡限制的表決，先問資格。不先問的話，
+       沒資格的人會把票選完、按下送出，才被退回來。 */
+    body.innerHTML = '<p class="muted mb-0" style="font-size:.9rem">確認資格中…</p>';
+    var ask = p.min_age
+      ? A.client.rpc('poll_age_ok', { p_poll: p.id, p_player: myPid })
+          .then(function (r) { return r.data !== false; })
+      : Promise.resolve(true);
+
+    ask.then(function (ok) {
+      if (!ok) {
+        body.innerHTML =
+          '<p class="mb-0" style="font-size:.94rem">這次投票限' + p.min_age +
+          '歲以上（以 ' + String(p.age_cutoff || '').slice(0, 10) + ' 計算），' +
+          '您目前沒有投票資格。</p>' +
+          '<p class="muted mb-0" style="font-size:.86rem">如果您認為有誤，請洽秘書處。</p>';
+        return;
+      }
+      ballot(p, body, cands, minPick, maxPick);
+    }).catch(function () { ballot(p, body, cands, minPick, maxPick); });
+  }
+
+  function ballot(p, body, cands, minPick, maxPick) {
+    var multi = maxPick > 1;
+    var rows = cands.length
+      ? cands.map(function (c) { return { v: c.player_id, label: c.name, sub: c.rank }; })
+      : (Array.isArray(p.options) ? p.options : []).map(function (o) {
+          return { v: o, label: o, sub: '' };
+        });
+
+    if (!rows.length) {
+      body.innerHTML = '<p class="muted mb-0" style="font-size:.9rem">這張票還沒有選項。</p>';
+      return;
+    }
+
+    var picked = {};
+    var id = 'v' + p.id.replace(/-/g, '');
+
     body.innerHTML =
-      '<div class="field" style="margin-bottom:10px">' +
-      opts.map(function (o, i) {
-        return '<label style="display:flex;align-items:center;gap:10px;padding:11px 14px;' +
-          'border:1px solid var(--line);border-radius:6px;margin-bottom:8px;cursor:pointer">' +
-          '<input type="radio" name="' + name + '" value="' + esc(o) + '" ' +
-          'style="flex:none;width:17px;height:17px">' +
-          '<span style="font-size:.97rem">' + esc(o) + '</span></label>';
+      (multi
+        ? '<div class="vote-bar"><strong id="' + id + 'n" style="font-size:.95rem">已選 0 / ' +
+          maxPick + ' 位</strong>' +
+          '<p class="muted mb-0" style="font-size:.84rem">最多選 ' + maxPick +
+          ' 位，至少 ' + minPick + ' 位。</p></div>' +
+          (rows.length > 20
+            ? '<input type="text" id="' + id + 'q" placeholder="輸入姓名篩選" ' +
+              'style="width:100%;margin:8px 0;padding:8px 12px;border:1px solid var(--line);' +
+              'border-radius:5px;font:inherit;font-size:.92rem">'
+            : '')
+        : '') +
+      '<div class="vote-scroll' + (multi ? '' : ' vote-scroll--one') + '" id="' + id + 'L">' +
+      rows.map(function (r, i) {
+        return '<label class="vote-opt" data-name="' + esc(r.label) + '">' +
+          '<input type="' + (multi ? 'checkbox' : 'radio') + '" name="' + id +
+          '" value="' + esc(r.v) + '">' +
+          '<span style="font-size:.97rem">' + esc(r.label) + '</span>' +
+          (r.sub ? '<span class="vote-rank">' + esc(r.sub) + '</span>' : '') +
+          '</label>';
       }).join('') +
       '</div>' +
-      '<button class="btn btn-accent btn-block" type="button">送出我的票</button>' +
+      '<button class="btn btn-accent btn-block mt-2" type="button">送出我的票</button>' +
       '<p class="muted mt-1 mb-0" style="font-size:.82rem">送出後不能更改。</p>';
+
+    var listBox = document.getElementById(id + 'L');
+    var nEl = document.getElementById(id + 'n');
+    var qEl = document.getElementById(id + 'q');
+
+    if (qEl) {
+      qEl.addEventListener('input', function () {
+        var q = this.value.trim();
+        listBox.querySelectorAll('.vote-opt').forEach(function (el) {
+          el.style.display = (!q || el.dataset.name.indexOf(q) >= 0) ? '' : 'none';
+        });
+      });
+    }
+
+    listBox.addEventListener('change', function (e) {
+      var box = e.target;
+      if (!box || box.type !== 'checkbox') return;
+      if (box.checked) picked[box.value] = true; else delete picked[box.value];
+      var n = Object.keys(picked).length;
+      nEl.textContent = '已選 ' + n + ' / ' + maxPick + ' 位';
+
+      /* 選滿了就把沒選到的鎖起來——比選完才跳「超過了」好。 */
+      listBox.querySelectorAll('input[type=checkbox]').forEach(function (b) {
+        var off = (n >= maxPick) && !b.checked;
+        b.disabled = off;
+        b.closest('.vote-opt').classList.toggle('vote-opt--off', off);
+      });
+    });
 
     body.querySelector('button').addEventListener('click', function () {
       var btn = this;
-      var picked = body.querySelector('input[name="' + name + '"]:checked');
-      if (!picked) { say('error', '請先選一個選項。'); return; }
-      if (!window.confirm('確定送出「' + picked.value + '」？送出後不能更改。')) return;
+      var chosen = multi
+        ? Object.keys(picked)
+        : (function () {
+            var r = listBox.querySelector('input:checked');
+            return r ? [r.value] : [];
+          })();
+
+      if (chosen.length < minPick) {
+        say('error', '至少要選 ' + minPick + ' 位。');
+        return;
+      }
+
+      var names = chosen.map(function (v) {
+        var r = rows.filter(function (x) { return x.v === v; })[0];
+        return r ? r.label : v;
+      });
+      if (!window.confirm('確定送出？\n\n' + names.join('、') +
+          '\n\n共 ' + names.length + ' 位。送出後不能更改。')) return;
 
       btn.disabled = true;
       btn.textContent = '送出中…';
-      A.client.rpc('cast_vote', { p_poll: p.id, p_choice: picked.value })
+      A.client.rpc('cast_votes', { p_poll: p.id, p_choices: chosen })
         .then(function (res) {
           if (res.error) throw res.error;
           if (res.data !== 'ok') {
@@ -246,7 +364,7 @@
         ? '<p class="muted mb-0" style="font-size:.86rem">還沒投票的 ' + rows.length +
           ' 位：' + rows.map(function (r) { return esc(r.display_name || r.player_id); })
           .join('、') + '</p>'
-        : '<p class="muted mb-0" style="font-size:.86rem">有帳號的棋士都投完了。</p>';
+        : '<p class="muted mb-0" style="font-size:.86rem">有資格的棋士都投完了。</p>';
       parent.appendChild(el);
     }).catch(function () {});
   }
@@ -254,23 +372,31 @@
   function showResult(p, body) {
     A.client.rpc('poll_counts', { p_poll: p.id }).then(function (res) {
       var rows = res.data || [];
-      var total = rows.reduce(function (a, r) { return a + r.votes; }, 0);
       if (!rows.length) {
         body.innerHTML = '<p class="muted mb-0" style="font-size:.9rem">沒有結果可顯示。</p>';
         return;
       }
+      /* 選舉是算「幾個人投給他」，不是百分比；
+         長條的比例用最高票當滿格，看得出差距。 */
+      var top = Math.max.apply(null, rows.map(function (r) { return r.votes; })) || 1;
+      var elected = (p.max_picks || 1) > 1 ? (p.max_picks || 1) : 0;
       body.innerHTML =
-        rows.map(function (r) {
-          var pct = total ? Math.round(r.votes / total * 100) : 0;
-          return '<div style="margin-bottom:10px">' +
+        '<div class="vote-scroll">' +
+        rows.map(function (r, i) {
+          var inTop = elected && i < elected && r.votes > 0;
+          return '<div style="padding:7px 10px' +
+            (inTop ? ';background:var(--good-tint);border-radius:5px' : '') + '">' +
             '<div style="display:flex;justify-content:space-between;font-size:.94rem">' +
-            '<span>' + esc(r.choice) + '</span>' +
-            '<span class="muted">' + r.votes + ' 票（' + pct + '%）</span></div>' +
-            '<div style="height:8px;border-radius:4px;background:var(--line);margin-top:4px">' +
-            '<div style="height:8px;border-radius:4px;background:var(--navy);width:' +
-            pct + '%"></div></div></div>';
-        }).join('') +
-        '<p class="muted mb-0" style="font-size:.86rem">共 ' + total + ' 票</p>';
+            '<span>' + (elected ? (i + 1) + '.　' : '') + esc(r.choice) + '</span>' +
+            '<span class="muted">' + r.votes + ' 票</span></div>' +
+            '<div style="height:6px;border-radius:3px;background:var(--line);margin-top:4px">' +
+            '<div style="height:6px;border-radius:3px;background:var(--navy);width:' +
+            Math.round(r.votes / top * 100) + '%"></div></div></div>';
+        }).join('') + '</div>' +
+        (elected
+          ? '<p class="muted mt-1 mb-0" style="font-size:.84rem">' +
+            '前 ' + elected + ' 位以淺綠色標示。同票時請依會議規則處理。</p>'
+          : '');
     }).catch(function () {});
   }
 })();
