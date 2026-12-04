@@ -2,7 +2,7 @@
  "_說明": "各輪對戰組合，抓自海峰的抽籤結果公告，供職業棋士專區顯示個人賽程。players 只列得以辨識的棋士；pending_opponent 為 true 表示對手尚未產生。",
  "schema_version": 1,
  "source": "海峰棋院 抽籤結果公告",
- "count": 240,
+ "count": 236,
  "pairings": [
   {
    "date": "2026-08-13",
@@ -1524,22 +1524,6 @@
    "source": "announcement"
   },
   {
-   "id": "xuanle__2:xf_g1",
-   "date": "2026-10-22",
-   "time": "11:00",
-   "event": "第1屆玄樂盃",
-   "round": "決賽 第1局",
-   "players": [
-    "許皓鋐",
-    "賴均輔"
-   ],
-   "pending_opponent": false,
-   "status": "drawn",
-   "candidates": [],
-   "winner": "許皓鋐",
-   "source": "schedule-app"
-  },
-  {
    "date": "2026-10-27",
    "time": "10:00",
    "event": "第2屆新韓銀行「世界棋仙戰」台灣代表選拔抽籤結果公告",
@@ -1634,22 +1618,6 @@
    ],
    "pending_opponent": false,
    "source": "announcement"
-  },
-  {
-   "id": "xuanle__2:xf_g2",
-   "date": "2026-10-29",
-   "time": "11:00",
-   "event": "第1屆玄樂盃",
-   "round": "決賽 第2局",
-   "players": [
-    "許皓鋐",
-    "賴均輔"
-   ],
-   "pending_opponent": false,
-   "status": "drawn",
-   "candidates": [],
-   "winner": "許皓鋐",
-   "source": "schedule-app"
   },
   {
    "id": "qiwang19__1:ch_g1",
@@ -1921,22 +1889,6 @@
    "status": "drawn",
    "candidates": [],
    "winner": "盧鈺樺",
-   "source": "schedule-app"
-  },
-  {
-   "id": "xuanle__2:xf_g3",
-   "date": "2026-11-05",
-   "time": "11:00",
-   "event": "第1屆玄樂盃",
-   "round": "決賽 第3局",
-   "players": [
-    "許皓鋐",
-    "賴均輔"
-   ],
-   "pending_opponent": false,
-   "status": "drawn",
-   "candidates": [],
-   "winner": "賴均輔",
    "source": "schedule-app"
   },
   {
@@ -2993,22 +2945,6 @@
    "status": "drawn",
    "candidates": [],
    "winner": "簡靖庭",
-   "source": "schedule-app"
-  },
-  {
-   "id": "xuanle__2:xf_g4",
-   "date": "2026-11-26",
-   "time": "11:00",
-   "event": "第1屆玄樂盃",
-   "round": "決賽 第4局",
-   "players": [
-    "許皓鋐",
-    "賴均輔"
-   ],
-   "pending_opponent": false,
-   "status": "drawn",
-   "candidates": [],
-   "winner": "許皓鋐",
    "source": "schedule-app"
   },
   {

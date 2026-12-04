@@ -1,10 +1,19 @@
 {
  "schema_version": 1,
- "generated": "2026-12-04T07:07:58+00:00",
+ "generated": "2026-12-04T20:52:28+00:00",
  "source": "海峰棋院 最新消息",
  "source_url": "https://www.haifong.org/news",
  "count": 120,
  "items": [
+  {
+   "id": "957CE0309803112670A973B80F3F5920",
+   "date": "2026-12-03",
+   "catLabel": "公告",
+   "cat": "notice",
+   "title": "吳清源杯戰報：李嘉馨三段負方若曦七段，止步世界24強",
+   "url": "https://www.haifong.org/news/content/957CE0309803112670A973B80F3F5920",
+   "local": true
+  },
   {
    "id": "E5AB28EA05EA8116B0072EEDEFA4A227",
    "date": "2026-12-02",
@@ -1074,15 +1083,6 @@
    "cat": "match",
    "title": "【院生組 職棋甄選 - 第一日成績 】",
    "url": "https://www.haifong.org/news/content/196DB987F1EBC050DA769BCD9E22573C",
-   "local": true
-  },
-  {
-   "id": "FFAC5F635AA0F527094DD6D3C19272A1",
-   "date": "2026-06-29",
-   "catLabel": "比賽訊息",
-   "cat": "match",
-   "title": "徐靖恩七段Globis杯二連勝後惜敗韓國金昇珍，止步八強",
-   "url": "https://www.haifong.org/news/content/FFAC5F635AA0F527094DD6D3C19272A1",
    "local": true
   }
  ]
