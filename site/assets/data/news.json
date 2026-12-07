@@ -1,10 +1,19 @@
 {
  "schema_version": 1,
- "generated": "2026-12-06T20:33:19+00:00",
+ "generated": "2026-12-07T15:19:59+00:00",
  "source": "海峰棋院 最新消息",
  "source_url": "https://www.haifong.org/news",
  "count": 120,
  "items": [
+  {
+   "id": "26561922FEF6519A192BDAE567C5EA60",
+   "date": "2026-12-07",
+   "catLabel": "比賽訊息",
+   "cat": "match",
+   "title": "許皓鋐八連霸國手賽 差兩冠追平歷史紀錄",
+   "url": "https://www.haifong.org/news/content/26561922FEF6519A192BDAE567C5EA60",
+   "local": true
+  },
   {
    "id": "957CE0309803112670A973B80F3F5920",
    "date": "2026-12-03",
@@ -57,15 +66,6 @@
    "cat": "notice",
    "title": "【升段公告 - 陳威廷四段晉升職業五段】",
    "url": "https://www.haifong.org/news/content/D78BBE46D379C7CE1BD8EE2C8F8FEC51",
-   "local": true
-  },
-  {
-   "id": "26561922FEF6519A192BDAE567C5EA60",
-   "date": "2026-11-30",
-   "catLabel": "比賽訊息",
-   "cat": "match",
-   "title": "中環國手賽挑戰賽第二局 許皓鋐勝賴均輔 雙方戰成1比1平手",
-   "url": "https://www.haifong.org/news/content/26561922FEF6519A192BDAE567C5EA60",
    "local": true
   },
   {

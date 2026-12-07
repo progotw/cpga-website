@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-07T04:33:43+08:00",
+ "generated": "2026-12-07T23:20:24+08:00",
  "generated_label": "(12/7更新)",
  "source": "海峰棋院 成績系統（公開對局紀錄）",
  "note": "國內＝台灣職業賽、國際＝世界賽；last_year 為前一年全部對局。players 的鍵是海峰棋士頁網址上的棋士編號。",
@@ -203,11 +203,11 @@
   "498745583367139F2AD618F39303A6C4": {
    "name": "許皓鋐",
    "domestic": {
-    "games": 38,
-    "win": 30,
+    "games": 39,
+    "win": 31,
     "loss": 8,
-    "rate": 78.9,
-    "text": "30勝8負　勝率78.9%"
+    "rate": 79.5,
+    "text": "31勝8負　勝率79.5%"
    },
    "international": {
     "games": 17,
@@ -227,11 +227,11 @@
   "E81B48D148D947DCA3E3ECFF3CA72E20": {
    "name": "賴均輔",
    "domestic": {
-    "games": 65,
+    "games": 66,
     "win": 47,
-    "loss": 18,
-    "rate": 72.3,
-    "text": "47勝18負　勝率72.3%"
+    "loss": 19,
+    "rate": 71.2,
+    "text": "47勝19負　勝率71.2%"
    },
    "international": {
     "games": 6,
