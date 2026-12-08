@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-08T10:02:30+08:00",
+ "generated": "2026-12-08T23:30:15+08:00",
  "generated_label": "(12/8更新)",
  "source": "海峰棋院 成績系統（公開對局紀錄）",
  "note": "國內＝台灣職業賽、國際＝世界賽；last_year 為前一年全部對局。players 的鍵是海峰棋士頁網址上的棋士編號。",
@@ -155,11 +155,11 @@
   "D354DB8D0B2F277236D9E6B5FBC5D228": {
    "name": "林君諺",
    "domestic": {
-    "games": 63,
+    "games": 64,
     "win": 37,
-    "loss": 26,
-    "rate": 58.7,
-    "text": "37勝26負　勝率58.7%"
+    "loss": 27,
+    "rate": 57.8,
+    "text": "37勝27負　勝率57.8%"
    },
    "international": {
     "games": 10,
@@ -203,11 +203,11 @@
   "498745583367139F2AD618F39303A6C4": {
    "name": "許皓鋐",
    "domestic": {
-    "games": 39,
-    "win": 31,
+    "games": 40,
+    "win": 32,
     "loss": 8,
-    "rate": 79.5,
-    "text": "31勝8負　勝率79.5%"
+    "rate": 80.0,
+    "text": "32勝8負　勝率80%"
    },
    "international": {
     "games": 17,
@@ -227,11 +227,11 @@
   "E81B48D148D947DCA3E3ECFF3CA72E20": {
    "name": "賴均輔",
    "domestic": {
-    "games": 66,
+    "games": 67,
     "win": 47,
-    "loss": 19,
-    "rate": 71.2,
-    "text": "47勝19負　勝率71.2%"
+    "loss": 20,
+    "rate": 70.1,
+    "text": "47勝20負　勝率70.1%"
    },
    "international": {
     "games": 6,
@@ -275,11 +275,11 @@
   "39DB6A531FEBD95C2829A32DA88CCCE0": {
    "name": "林士勛",
    "domestic": {
-    "games": 35,
-    "win": 22,
+    "games": 36,
+    "win": 23,
     "loss": 13,
-    "rate": 62.9,
-    "text": "22勝13負　勝率62.9%"
+    "rate": 63.9,
+    "text": "23勝13負　勝率63.9%"
    },
    "international": {
     "games": 10,
@@ -1115,11 +1115,11 @@
   "A5C3900CB8FC98E0B62E558F008D3014": {
    "name": "陳威廷",
    "domestic": {
-    "games": 27,
+    "games": 28,
     "win": 16,
-    "loss": 11,
-    "rate": 59.3,
-    "text": "16勝11負　勝率59.3%"
+    "loss": 12,
+    "rate": 57.1,
+    "text": "16勝12負　勝率57.1%"
    },
    "international": {
     "games": 0,
@@ -2171,11 +2171,11 @@
   "06F4746CEB171C0D5428EDA5CFE69315": {
    "name": "吳彥諶",
    "domestic": {
-    "games": 44,
-    "win": 25,
+    "games": 45,
+    "win": 26,
     "loss": 19,
-    "rate": 56.8,
-    "text": "25勝19負　勝率56.8%"
+    "rate": 57.8,
+    "text": "26勝19負　勝率57.8%"
    },
    "international": {
     "games": 3,

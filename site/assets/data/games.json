@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-08T02:02:11+00:00",
+ "generated": "2026-12-08T15:29:50+00:00",
  "source": "海峰棋院 賽事",
  "source_url": "https://www.haifong.org",
  "count": 80,
@@ -329,9 +329,9 @@
    "category": "職業賽",
    "name": "棋王賽",
    "period": "2026.09.15~2008.09.04",
-   "champLabel": "2025冠軍",
+   "champLabel": "2026冠軍",
    "champion": "許皓鋐",
-   "note": "四連霸",
+   "note": "五連霸",
    "url": "https://www.haifong.org/game/classes/AF702E6E9FED2AF72DB9109146E2EB41",
    "active": true
   },

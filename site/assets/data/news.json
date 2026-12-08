@@ -1,16 +1,34 @@
 {
  "schema_version": 1,
- "generated": "2026-12-08T02:02:11+00:00",
+ "generated": "2026-12-08T15:29:50+00:00",
  "source": "海峰棋院 最新消息",
  "source_url": "https://www.haifong.org/news",
  "count": 120,
  "items": [
   {
+   "id": "D380ECD80FA00D80F1347B1D225A248C",
+   "date": "2026-12-08",
+   "catLabel": "比賽訊息",
+   "cat": "match",
+   "title": "2026/12/8 棋王複賽落幕：吳彥諶、林士勛敗部突圍 20屆循環圈名單出爐",
+   "url": "https://www.haifong.org/news/content/D380ECD80FA00D80F1347B1D225A248C",
+   "local": true
+  },
+  {
+   "id": "103D522AED4555B25B8FF4001836C6F0",
+   "date": "2026-12-08",
+   "catLabel": "比賽訊息",
+   "cat": "match",
+   "title": "許皓鋐五連霸棋王 50冠一步之遙",
+   "url": "https://www.haifong.org/news/content/103D522AED4555B25B8FF4001836C6F0",
+   "local": true
+  },
+  {
    "id": "26561922FEF6519A192BDAE567C5EA60",
    "date": "2026-12-07",
    "catLabel": "比賽訊息",
    "cat": "match",
-   "title": "許皓鋐八連霸國手賽 差兩冠追平歷史紀錄",
+   "title": "許皓鋐八連霸中環國手賽 差兩冠追平歷史紀錄",
    "url": "https://www.haifong.org/news/content/26561922FEF6519A192BDAE567C5EA60",
    "local": true
   },
@@ -39,24 +57,6 @@
    "cat": "notice",
    "title": "2026年國際業餘圍棋配對賽、世界大學生圍棋配對賽 台灣代表選拔賽 選手名單、時間表、規則公告",
    "url": "https://www.haifong.org/news/content/6D520DFA846225ABE78F14AC6BAFC4C3",
-   "local": true
-  },
-  {
-   "id": "D380ECD80FA00D80F1347B1D225A248C",
-   "date": "2026-12-01",
-   "catLabel": "比賽訊息",
-   "cat": "match",
-   "title": "第20屆棋王複賽 林君諺、吳彥諶、陳威廷、林士勛晉級敗部決賽",
-   "url": "https://www.haifong.org/news/content/D380ECD80FA00D80F1347B1D225A248C",
-   "local": true
-  },
-  {
-   "id": "103D522AED4555B25B8FF4001836C6F0",
-   "date": "2026-12-01",
-   "catLabel": "比賽訊息",
-   "cat": "match",
-   "title": "2026/12/1 棋王賽挑戰賽第三局 賴均輔半目戰勝許皓鋐 扳回一城",
-   "url": "https://www.haifong.org/news/content/103D522AED4555B25B8FF4001836C6F0",
    "local": true
   },
   {
@@ -100,7 +100,7 @@
    "date": "2026-11-20",
    "catLabel": "比賽訊息",
    "cat": "match",
-   "title": "第14屆中環碁聖賽【本、決賽】結果",
+   "title": "第14屆中環碁聖賽【本、決賽】棋譜 & 結果",
    "url": "https://www.haifong.org/news/content/D71D2F3B7E2D43EDC281DAFC43DF8528",
    "local": true
   },

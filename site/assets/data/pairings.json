@@ -2,7 +2,7 @@
  "_說明": "各輪對戰組合，抓自海峰的抽籤結果公告，供職業棋士專區顯示個人賽程。players 只列得以辨識的棋士；pending_opponent 為 true 表示對手尚未產生。",
  "schema_version": 1,
  "source": "海峰棋院 抽籤結果公告",
- "count": 236,
+ "count": 235,
  "pairings": [
   {
    "date": "2026-08-13",
@@ -3120,7 +3120,7 @@
    "pending_opponent": false,
    "status": "drawn",
    "candidates": [],
-   "winner": null,
+   "winner": "許皓鋐",
    "source": "schedule-app"
   },
   {
@@ -3136,7 +3136,7 @@
    "pending_opponent": false,
    "status": "drawn",
    "candidates": [],
-   "winner": null,
+   "winner": "吳彥諶",
    "source": "schedule-app"
   },
   {
@@ -3152,7 +3152,7 @@
    "pending_opponent": false,
    "status": "drawn",
    "candidates": [],
-   "winner": null,
+   "winner": "林士勛",
    "source": "schedule-app"
   },
   {
@@ -3196,22 +3196,6 @@
    "players": [
     "盧奕銓",
     "陳祈睿"
-   ],
-   "pending_opponent": false,
-   "status": "drawn",
-   "candidates": [],
-   "winner": null,
-   "source": "schedule-app"
-  },
-  {
-   "id": "qiwang19__1:ch_g5",
-   "date": "2026-12-10",
-   "time": "11:00",
-   "event": "第19屆棋王賽",
-   "round": "挑戰賽 第5局",
-   "players": [
-    "許皓鋐",
-    "賴均輔"
    ],
    "pending_opponent": false,
    "status": "drawn",
