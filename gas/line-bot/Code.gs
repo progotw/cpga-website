@@ -227,10 +227,23 @@ function attachPairings(matches, pairings) {
   });
 }
 
+// 日曆偶爾回 429（太多人抓）或 5xx，等一下再試通常就好了。
+function fetchWithRetry_(url, tries) {
+  var wait = 2000, res = null;
+  for (var i = 0; i < (tries || 3); i++) {
+    if (i) { Utilities.sleep(wait); wait *= 3; }
+    res = UrlFetchApp.fetch(url, { muteHttpExceptions: true });
+    var code = res.getResponseCode();
+    if (code === 200) return res;
+    if (code !== 429 && code < 500) return res;   // 真的錯了，再試也沒用
+  }
+  return res;
+}
+
 function loadMatches(from, to) {
   var url = 'https://calendar.google.com/calendar/ical/' +
     encodeURIComponent(CALENDAR_ID) + '/public/basic.ics';
-  var res = UrlFetchApp.fetch(url, { muteHttpExceptions: true });
+  var res = fetchWithRetry_(url);
   if (res.getResponseCode() !== 200) throw new Error('讀不到日曆：' + res.getResponseCode());
   var all = parseIcs(res.getContentText('UTF-8')).filter(function (m) {
     return m.date >= from && m.date <= to;
