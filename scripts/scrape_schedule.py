@@ -91,12 +91,25 @@ def sessions_of(title):
     return ampm_sessions(m.group(1)) if m else None
 
 
+# 公證人、記譜員：秘書處會寫在行程標題裡給 LINE 賽程小幫手讀，例如
+#   「龍星賽決賽(13:00)公證人:陳首廉 記譜：吳若水」（2026-12-08 起）
+# 官網只要賽事名稱，這段要拿掉，不然賽程表上的輪次會變成一長串人名。
+# 規則跟 supabase/functions/line-bot/index.ts 的 STAFF 相同，兩邊要一起改。
+STAFF = re.compile(r'(公證人?|記譜員?)\s*[:：]?\s*((?:(?!公證|記譜)[^\s:：,，;；/／|()（）])+)')
+
+
+def strip_staff(title):
+    t = STAFF.sub('', title)
+    t = re.sub(r'[\s/／|，,、;；\-]+$', '', t)
+    return re.sub(r'\s{2,}', ' ', t).strip()
+
+
 def clean_title(title):
-    """去掉「(上午)」「(13:00)」這類註記，讓賽事名與輪次不會夾雜它。
+    """去掉「(上午)」「(13:00)」與公證人、記譜員這類註記，讓賽事名與輪次不會夾雜它。
 
     沒有去掉的話輪次會變成「決賽(13:00)」，畫面上時間會出現兩次。
     """
-    return re.sub(r'\s{2,}', ' ', CLOCK.sub('', AMPM.sub('', title))).strip()
+    return re.sub(r'\s{2,}', ' ', CLOCK.sub('', AMPM.sub('', strip_staff(title)))).strip()
 
 
 def split_title(title):
