@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-07T15:20:24+00:00",
+ "generated": "2026-12-08T02:02:30+00:00",
  "source": "海峰棋院 職業棋士名錄",
  "source_url": "https://www.haifong.org/profession",
  "count": 139,
@@ -974,7 +974,7 @@
    "season": [
     {
      "label": "台灣職業賽",
-     "value": "2勝2負　勝率50%"
+     "value": "2勝3負　勝率40%"
     },
     {
      "label": "世界賽",
@@ -1031,7 +1031,7 @@
    "season": [
     {
      "label": "台灣職業賽",
-     "value": "10勝9負　勝率52.6%"
+     "value": "11勝10負 勝率52.4%"
     },
     {
      "label": "世界賽",
@@ -1066,7 +1066,7 @@
    "season": [
     {
      "label": "台灣職業賽",
-     "value": "7勝10負　勝率41.2%"
+     "value": "11勝11負　勝率50%"
     },
     {
      "label": "世界賽",
