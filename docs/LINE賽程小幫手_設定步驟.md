@@ -28,80 +28,55 @@
 
 ## 一次性設定（照順序做）
 
-> 金鑰、密碼一律由秘書處本人貼，Claude 不經手。
+> 金鑰、密碼、Google 授權一律由秘書處本人按，Claude 不經手。
+> 這是**獨立的新 Apps Script 專案**，跟原本的股票機器人無關，不會動到它。
 
-### 1. 建立 LINE 官方帳號（已經有的跳過）
+### 1. LINE 官方帳號與 Messaging API
 
-到 https://entry.line.biz/ → 「建立帳號」→ 用協會的 LINE 帳號登入 → 照表單填。
-方案選**免費（輕用量）**即可，原因見最後一節。
+1. 到 https://entry.line.biz/ 建立協會的官方帳號（方案選**免費**）
+2. 到 https://manager.line.biz/ → 點進帳號 → 右上「**設定**」→ 左側「**Messaging API**」→「**啟用 Messaging API**」
+3. 同一頁左側「**帳號設定**」→ **允許加入群組或多人聊天室** 打開
+4. 左側「**回應設定**」→ **聊天** 關閉、**自動回應訊息** 關閉、**Webhook** 打開
 
-### 2. 開啟 Messaging API
+### 2. 建立 Apps Script 專案
 
-1. 到 https://manager.line.biz/ 點進剛剛的官方帳號
-2. 右上角「**設定**」（齒輪）→ 左側「**Messaging API**」→「**啟用 Messaging API**」
-3. 服務提供者填「中華職業圍棋協會」→ 確定
+1. https://script.google.com/ →「**新專案**」→ 專案名稱改成「CPGA LINE 賽程小幫手」
+2. `Code.gs` 貼上程式庫 `gas/line-bot/Code.gs` 全文（Claude 幫忙貼）
+3. 左側齒輪「**專案設定**」→ 勾「**在編輯器中顯示 appsscript.json**」→ 回編輯器把 `appsscript.json` 換成 `gas/line-bot/appsscript.json`
+4. 存檔
 
-### 3. 讓機器人可以進群組、不要亂回話
+### 3. 放金鑰
 
-同一個「設定」頁：
+1. https://developers.line.biz/console/ → 協會的 channel →「**Messaging API**」分頁最下面 → **Channel access token** 按「Issue」→ 複製
+2. Apps Script 左側齒輪「**專案設定**」→ 最下面「**指令碼屬性**」→ 新增：
+   - 屬性 `LINE_CHANNEL_ACCESS_TOKEN`，值＝剛剛複製的那串（**秘書處本人貼**）
+3. `LINE_GROUP_ID` **不用填**，機器人第一次進群組會自己記下來
 
-- 左側「**帳號設定**」→「功能切換」→ **允許加入群組或多人聊天室** 打開
-- 左側「**回應設定**」→ **聊天** 關閉、**自動回應訊息** 關閉、**Webhook** 打開
+### 4. 部署成網頁應用程式（Webhook）
 
-### 4. 拿兩把金鑰（先不要關掉這頁）
+1. 右上「**部署**」→「**新增部署作業**」→ 類型選「**網頁應用程式**」
+2. 執行身分：**我**；誰可以存取：**所有人**
+3. 按「部署」→ 第一次會要求 Google 授權（秘書處本人按「允許」）
+4. 複製「**網頁應用程式網址**」（`https://script.google.com/macros/s/…/exec`）
+5. 回 LINE Developers →「Messaging API」分頁 →「**Webhook URL**」貼上 → Update →「**Use webhook**」打開
+   （按 Verify 有時會顯示錯誤，這是 Apps Script 的轉址造成的，實際可以用）
 
-到 https://developers.line.biz/console/ → 點服務提供者 → 點官方帳號那個 channel：
+> 之後改了程式，要「部署 → 管理部署作業 → 鉛筆 → 版本選『新版本』→ 部署」，
+> 網址不變。只按存檔的話 LINE 還是會用舊版。
 
-| 名稱 | 在哪一頁 | 怎麼拿 |
-|---|---|---|
-| Channel secret | 「**Basic settings**」分頁，往下捲 | 旁邊的複製圖示 |
-| Channel access token | 「**Messaging API**」分頁，最下面 | 按綠色「**Issue**」再複製 |
+### 5. 開每天早上的提醒
 
-### 5. 部署機器人程式（Supabase）
+編輯器上方函式選單選 **setupTrigger** → 按「**執行**」→ 執行記錄出現「已建立：每天 7:00～8:00 執行 dailyJob」就好。
+（Apps Script 的「每天 7 點」實際是 7:00～8:00 之間的某個時間。）
 
-1. Supabase 左側「**Edge Functions**」→ 右上「**Deploy a new function**」→「**Via Editor**」
-2. 函式名稱填 `line-bot`
-3. 程式內容：`supabase/functions/line-bot/index.ts` 全文（Claude 幫忙貼）
-4. 按 **Deploy**（秘書處按）
-5. 部署好後，點進 `line-bot` →「**Details**」→ 把 **Enforce JWT verification（Verify JWT）關掉** → Save
+### 6. 拉進群組、試一下
 
-### 6. 把金鑰放進 Supabase
-
-左側「**Edge Functions**」→「**Secrets**」→ 一筆一筆新增：
-
-| Name | Value 從哪裡複製 |
-|---|---|
-| `LINE_CHANNEL_SECRET` | 第 4 步的 Channel secret |
-| `LINE_CHANNEL_ACCESS_TOKEN` | 第 4 步的 Channel access token |
-| `LINE_CRON_SECRET` | 自己隨便打一長串英數字（20 字以上），**記下來**第 9 步要用 |
-
-### 7. 把網址填回 LINE
-
-回到第 4 步的 LINE Developers 頁面 →「**Messaging API**」分頁 →「**Webhook URL**」→ Edit，貼上：
-
-```
-https://tagnpbazcpdjeobjigwx.supabase.co/functions/v1/line-bot
-```
-
-按 **Update** → 按 **Verify**（出現 Success 就對了）→ 下面「**Use webhook**」打開。
-
-### 8. 把機器人拉進群組，拿群組代號
-
-1. 用手機 LINE 掃第 4 步「Messaging API」分頁上的 QR code，加官方帳號好友
+1. 用手機掃 LINE Developers「Messaging API」分頁上的 QR code，加官方帳號好友
 2. 到那個 11 人的群組 → 邀請 → 選這個官方帳號
-3. 機器人一進群組會自己說話，最後一行是「本群組代號」，**C 開頭的一長串**
-4. 回到第 6 步，再新增一筆 Secret：`LINE_GROUP_ID` ＝ 那一串
+3. 機器人會自我介紹，並說「已記下本群組」
+4. 在群組打「**今天**」或「**本週**」，應該馬上回覆
 
-### 9. 開啟每天早上的排程
-
-Supabase「**SQL Editor**」→ 貼上 `supabase/schema_line_bot.sql`（Claude 幫忙貼）
-→ 把裡面的 `你的亂碼` 換成第 6 步自己打的 `LINE_CRON_SECRET`（引號留著）
-→ 按 **Run**（秘書處按）→ 最下面出現一列 `cpga-line-bot`、`30 23 * * *` 就完成
-→ 跑完把 SQL Editor 清空。
-
-### 10. 試一下
-
-在群組裡打「**今天**」或「**本週**」，機器人應該馬上回覆。
+想先看看明天早上會發什麼：函式選單選 **preview** → 執行 → 看執行記錄（不會真的發）。
 
 ---
 
@@ -126,11 +101,8 @@ LINE 的規定：**推播到群組，群組有幾人就算幾則**。11 人的�
 
 ## 查「今天早上到底有沒有發」
 
-Supabase「SQL Editor」執行：
+Apps Script 左側「**執行項目**」（像清單的圖示）→ 找今天早上的 `dailyJob`：
 
-```sql
-select created, status_code, content as 結果
-from net._http_response order by created desc limit 5;
-```
-
-`"sent":true` 是發了；`"sent":false` 後面會寫原因（今天沒有比賽／額度不足）。
+- 「已發送」＝發了
+- 「沒有比賽，不發」或「額度不足，今天不發」＝照規則沒發
+- 紅色「失敗」＝出錯，點進去看原因
