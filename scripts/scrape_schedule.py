@@ -73,9 +73,9 @@ CLOCK = re.compile(r'[（(]?\s*([01]?\d|2[0-3])\s*[:：]\s*([0-5]\d)\s*[）)]?')
 
 
 def clock_of(title):
-    """標題寫明時間（13:00）時回傳 ['13:00']，否則 None。"""
-    m = CLOCK.search(title)
-    return ['%02d:%s' % (int(m.group(1)), m.group(2))] if m else None
+    """標題寫明的時間，依出現順序回傳 ['10:30', …]，一個都沒有就 None。"""
+    got = ['%02d:%s' % (int(h), mi) for h, mi in CLOCK.findall(title)]
+    return got or None
 
 
 def sessions_of(title):
@@ -83,12 +83,31 @@ def sessions_of(title):
 
     寫明的時間優先：「(下午)」會被當成 14:00，但小編若寫的是「(13:00)」，
     就照 13:00，不要被時段註記蓋掉。
+
+    兩者混寫也認得：「(上午10:30、下午)」是上午改 10:30、下午照慣例 14:00，
+    不是只有 10:30 一場——寫明的時間只蓋掉它所屬的那個時段。
     """
     exact = clock_of(title)
-    if exact:
+    # 時段要全部掃：「上午10:30、下午」中間隔著時間，上午與下午是兩次比對，
+    # 只取第一個會漏掉下午那場。
+    slots = []
+    for m in AMPM.finditer(title):
+        for t in ampm_sessions(m.group(1)) or []:
+            if t not in slots:
+                slots.append(t)
+    slots.sort()
+    if not slots:
         return exact
-    m = AMPM.search(title)
-    return ampm_sessions(m.group(1)) if m else None
+    if not exact:
+        return slots
+    # 時段與寫明時間並存：12 點前的算上午，12 點後的算下午，各自取代慣例時間。
+    am = [t for t in exact if t < '12:00']
+    pm = [t for t in exact if t >= '12:00']
+    out = []
+    for slot in slots:
+        pool = am if slot < '12:00' else pm
+        out.append(pool.pop(0) if pool else slot)
+    return out
 
 
 # 公證人、記譜員：秘書處會寫在行程標題裡給 LINE 賽程小幫手讀，例如
@@ -108,8 +127,14 @@ def clean_title(title):
     """去掉「(上午)」「(13:00)」與公證人、記譜員這類註記，讓賽事名與輪次不會夾雜它。
 
     沒有去掉的話輪次會變成「決賽(13:00)」，畫面上時間會出現兩次。
+
+    「(上午10:30、下午)」這種混寫，拿掉時段與時間後會剩下分隔符號，
+    結尾的要掃乾淨，不然輪次會變成「1、2輪、」。
     """
-    return re.sub(r'\s{2,}', ' ', CLOCK.sub('', AMPM.sub('', strip_staff(title)))).strip()
+    t = CLOCK.sub('', AMPM.sub('', strip_staff(title)))
+    t = re.sub(r'[（(]\s*[、,，/／\s]*\s*[）)]', '', t)   # 只剩符號的空括號
+    t = re.sub(r'[\s/／|，,、;；\-]+$', '', t)
+    return re.sub(r'\s{2,}', ' ', t).strip()
 
 
 def split_title(title):
@@ -165,13 +190,16 @@ def infer_times(events):
         if (e['end'].date() - e['start'].date()).days > 1:
             continue
         exact = clock_of(e['summary'])
-        hint = exact or sessions_of(e['summary'])
+        # sessions_of 已經會把寫明的時間蓋到對應時段上，不要在這裡先搶答——
+        # 「(上午10:30、下午)」只取 exact 會漏掉下午那場。
+        hint = sessions_of(e['summary'])
         if not hint and is_pro_series(e['summary']):
             hint = [DEFAULT_TIME]
         if hint:
             e['session_hint'] = hint
-            # 標題寫明的時間不是推定的，不該跟著「時間多為推定」那句話
-            e['session_exact'] = bool(exact)
+            # 標題寫明的時間不是推定的，不該跟著「時間多為推定」那句話。
+            # 只有一半寫明（上午 10:30、下午沒寫）時仍算推定，不要講得太篤定。
+            e['session_exact'] = bool(exact) and len(exact) >= len(hint)
     return events
 
 

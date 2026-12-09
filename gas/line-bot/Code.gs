@@ -54,18 +54,40 @@ var CLOCK = /[（(]?\s*([01]?\d|2[0-3])\s*[:：]\s*([0-5]\d)\s*[）)]?/;
    同一職務多人用頓號：「記譜：吳若水、王小明」。 */
 var STAFF_SRC = '(公證人?|記譜員?)\\s*[:：]?\\s*((?:(?!公證|記譜)[^\\s:：,，;；/／|()（）])+)';
 
+function ampmSlots_(word) {
+  var key = word.replace(/[^一-鿿]/g, '');
+  if (key === '上下午' || key === '上午下午') return ['10:00', '14:00'];
+  if (key === '上午' || key === '早上') return ['10:00'];
+  if (key === '下午') return ['14:00'];
+  return [];
+}
+
+/* 「(上午10:30、下午)」是上午改 10:30、下午照慣例 14:00，不是只有 10:30 一場。
+   時段要全部掃——中間夾著時間時，上午與下午是兩次比對，只取第一個會漏掉下午。 */
 function sessionsOf(title, multiDay) {
   if (multiDay) return [];
-  var c = title.match(CLOCK);
-  if (c) return [('0' + c[1]).slice(-2) + ':' + c[2]];
-  var m = title.match(AMPM);
-  if (m) {
-    var key = m[1].replace(/[^\u4e00-\u9fff]/g, '');
-    if (key === '上下午' || key === '上午下午') return ['10:00', '14:00'];
-    if (key === '上午' || key === '早上') return ['10:00'];
-    if (key === '下午') return ['14:00'];
+  var exact = [], c, re = new RegExp(CLOCK.source, 'g');
+  while ((c = re.exec(title))) exact.push(('0' + c[1]).slice(-2) + ':' + c[2]);
+
+  var slots = [], m, ra = new RegExp(AMPM.source, 'g');
+  while ((m = ra.exec(title))) {
+    ampmSlots_(m[1]).forEach(function (t) { if (slots.indexOf(t) < 0) slots.push(t); });
   }
-  return SERIES.some(function (r) { return r.test(title); }) ? [DEFAULT_TIME] : [];
+  slots.sort();
+
+  if (!slots.length) {
+    if (exact.length) return exact;
+    return SERIES.some(function (r) { return r.test(title); }) ? [DEFAULT_TIME] : [];
+  }
+  if (!exact.length) return slots;
+
+  // 寫明的時間只蓋掉它所屬的那個時段：12 點前算上午，12 點後算下午。
+  var am = exact.filter(function (t) { return t < '12:00'; });
+  var pm = exact.filter(function (t) { return t >= '12:00'; });
+  return slots.map(function (s) {
+    var pool = s < '12:00' ? am : pm;
+    return pool.length ? pool.shift() : s;
+  });
 }
 
 function stripStaff(title) {
@@ -74,9 +96,13 @@ function stripStaff(title) {
     .replace(/\s{2,}/g, ' ').trim();
 }
 
+/* 「(上午10:30、下午)」拿掉時段與時間後會剩下分隔符號，
+   結尾的要掃乾淨，不然輪次會變成「1、2輪、」。 */
 function cleanTitle(title) {
   return stripStaff(title).replace(new RegExp(AMPM.source, 'g'), '')
     .replace(new RegExp(CLOCK.source, 'g'), '')
+    .replace(/[（(]\s*[、,，/／\s]*\s*[）)]/g, '')
+    .replace(/[\s/／|，,、;；\-]+$/, '')
     .replace(/\s{2,}/g, ' ').trim();
 }
 
