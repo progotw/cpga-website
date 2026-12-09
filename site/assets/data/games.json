@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-09T07:09:18+00:00",
+ "generated": "2026-12-09T17:55:02+00:00",
  "source": "海峰棋院 賽事",
  "source_url": "https://www.haifong.org",
  "count": 80,
@@ -429,8 +429,8 @@
    "category": "職業賽",
    "name": "龍星賽",
    "period": "2026.11.11~2025.12.29",
-   "champLabel": "2025冠軍",
-   "champion": "陳首廉",
+   "champLabel": "2026冠軍",
+   "champion": "陳祈睿",
    "note": "",
    "url": "https://www.haifong.org/game/classes/F383ED878704891477874E7B7A07C4EC",
    "active": true

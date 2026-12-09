@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
- "generated": "2026-12-09T15:09:41+08:00",
- "generated_label": "(12/9更新)",
+ "generated": "2026-12-10T01:55:28+08:00",
+ "generated_label": "(12/10更新)",
  "source": "海峰棋院 成績系統（公開對局紀錄）",
  "note": "國內＝台灣職業賽、國際＝世界賽；last_year 為前一年全部對局。players 的鍵是海峰棋士頁網址上的棋士編號。",
  "year": 2026,
@@ -251,11 +251,11 @@
   "E0105F37B8050597F275972467EA648E": {
    "name": "陳祈睿",
    "domestic": {
-    "games": 55,
-    "win": 37,
-    "loss": 18,
-    "rate": 67.3,
-    "text": "37勝18負　勝率67.3%"
+    "games": 58,
+    "win": 39,
+    "loss": 19,
+    "rate": 67.2,
+    "text": "39勝19負　勝率67.2%"
    },
    "international": {
     "games": 13,
@@ -515,11 +515,11 @@
   "E9DF0E8E3BA4B7CB4D5A44BC0598CF01": {
    "name": "盧奕銓",
    "domestic": {
-    "games": 63,
-    "win": 52,
-    "loss": 11,
-    "rate": 82.5,
-    "text": "52勝11負　勝率82.5%"
+    "games": 66,
+    "win": 53,
+    "loss": 13,
+    "rate": 80.3,
+    "text": "53勝13負　勝率80.3%"
    },
    "international": {
     "games": 12,

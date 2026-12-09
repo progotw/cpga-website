@@ -1,10 +1,19 @@
 {
  "schema_version": 1,
- "generated": "2026-12-09T07:09:18+00:00",
+ "generated": "2026-12-09T17:55:02+00:00",
  "source": "海峰棋院 最新消息",
  "source_url": "https://www.haifong.org/news",
  "count": 120,
  "items": [
+  {
+   "id": "CCF57A82E6D4CDA62C1155455811159B",
+   "date": "2026-12-09",
+   "catLabel": "比賽訊息",
+   "cat": "match",
+   "title": "龍星賽快棋決戰　陳祈睿2比1擊敗盧奕銓奪冠",
+   "url": "https://www.haifong.org/news/content/CCF57A82E6D4CDA62C1155455811159B",
+   "local": true
+  },
   {
    "id": "D380ECD80FA00D80F1347B1D225A248C",
    "date": "2026-12-08",
@@ -28,7 +37,7 @@
    "date": "2026-12-08",
    "catLabel": "比賽訊息",
    "cat": "match",
-   "title": "第十九屆棋王賽【挑戰賽五番勝負】結果",
+   "title": "第十九屆棋王賽【挑戰賽五番勝負】棋譜&結果",
    "url": "https://www.haifong.org/news/content/360C97D69E1BA34D726ED1F7A48C4104",
    "local": true
   },
@@ -37,7 +46,7 @@
    "date": "2026-12-08",
    "catLabel": "比賽訊息",
    "cat": "match",
-   "title": "第二十屆棋王賽 【複賽】結果",
+   "title": "第二十屆棋王賽 【複賽】棋譜&結果",
    "url": "https://www.haifong.org/news/content/BDFF7B569DF66DFD49B7DA61AB6BD63A",
    "local": true
   },
@@ -1074,15 +1083,6 @@
    "cat": "match",
    "title": "【院生組 職棋甄選 - 第五日成績 / 黃名棻、楊昕潔晉升新科職棋】",
    "url": "https://www.haifong.org/news/content/DD0705C1473F80EB142248BE39D6D1C2",
-   "local": true
-  },
-  {
-   "id": "05094752F149D3645BBA14F63C10F00D",
-   "date": "2026-07-06",
-   "catLabel": "比賽訊息",
-   "cat": "match",
-   "title": "【院生組 職棋甄選 - 第四日成績】",
-   "url": "https://www.haifong.org/news/content/05094752F149D3645BBA14F63C10F00D",
    "local": true
   }
  ]
