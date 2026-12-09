@@ -288,11 +288,20 @@ function loadMatches(from, to) {
 
 // ---- 訊息內容 ----------------------------------------------------------------
 
-function matchLines(m) {
+/* 週報裡一天列到幾十組對局就要滑很久，想找自己那盤反而難找。
+   場次多的日子週報只報組數，當天早上的提醒照樣一組一組列出來。
+   門檻 8：2026 年的抽籤資料每天中位數 6 組，平常的日子不受影響。 */
+var PAIRS_BRIEF = 8;
+
+function matchLines(m, brief) {
   var lines = ['▍' + (m.times.length ? m.times.join('、') + '　' : '') + m.title];
-  m.players.forEach(function (p) {
-    lines.push('　對局：' + (p.length > 1 ? p.join(' vs ') : p[0] + ' vs 待定'));
-  });
+  if (brief && m.players.length > PAIRS_BRIEF) {
+    lines.push('　對局：共 ' + m.players.length + ' 組（當天早上會列出）');
+  } else {
+    m.players.forEach(function (p) {
+      lines.push('　對局：' + (p.length > 1 ? p.join(' vs ') : p[0] + ' vs 待定'));
+    });
+  }
   if (m.location) lines.push('　地點：' + m.location);
   lines.push('　公證：' + (m.notary || TODO));
   lines.push('　記譜：' + (m.recorder || TODO));
@@ -319,7 +328,7 @@ function weeklyText(monday, ms, today, label) {
       out.push('', '◆ ' + md(m.date) + (m.date === today ? '　今天' : ''));
       last = m.date;
     }
-    out.push.apply(out, matchLines(m));
+    out.push.apply(out, matchLines(m, true));
   });
   out.push('', '群組內輸入「今天」「明天」「本週」「下週」可隨時查詢。');
   return out.join('\n');
