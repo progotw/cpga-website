@@ -1648,7 +1648,7 @@
    "pending_opponent": false,
    "status": "drawn",
    "candidates": [],
-   "winner": "林新為",
+   "winner": null,
    "source": "schedule-app"
   },
   {
@@ -1898,12 +1898,14 @@
    "event": "第20屆棋王賽",
    "round": "複賽 敗部1回",
    "players": [
-    "陳詩淵",
     "周尹南"
    ],
-   "pending_opponent": false,
+   "pending_opponent": true,
    "status": "drawn",
-   "candidates": [],
+   "candidates": [
+    "陳詩淵",
+    "林新為"
+   ],
    "winner": "周尹南",
    "source": "schedule-app"
   },
@@ -1994,13 +1996,15 @@
    "event": "第20屆棋王賽",
    "round": "複賽 勝部2回",
    "players": [
-    "林新為",
     "林士勛"
    ],
-   "pending_opponent": false,
+   "pending_opponent": true,
    "status": "drawn",
-   "candidates": [],
-   "winner": "林新為",
+   "candidates": [
+    "陳詩淵",
+    "林新為"
+   ],
+   "winner": null,
    "source": "schedule-app"
   },
   {
@@ -2682,13 +2686,16 @@
    "event": "第20屆棋王賽",
    "round": "複賽 勝部準決賽",
    "players": [
-    "林新為",
     "鄭予皓"
    ],
-   "pending_opponent": false,
+   "pending_opponent": true,
    "status": "drawn",
-   "candidates": [],
-   "winner": "林新為",
+   "candidates": [
+    "陳詩淵",
+    "林新為",
+    "林士勛"
+   ],
+   "winner": null,
    "source": "schedule-app"
   },
   {
@@ -2890,12 +2897,16 @@
    "event": "第20屆棋王賽",
    "round": "複賽 勝部決賽",
    "players": [
-    "林新為",
     "盧奕銓"
    ],
-   "pending_opponent": false,
+   "pending_opponent": true,
    "status": "drawn",
-   "candidates": [],
+   "candidates": [
+    "陳詩淵",
+    "林新為",
+    "林士勛",
+    "鄭予皓"
+   ],
    "winner": "盧奕銓",
    "source": "schedule-app"
   },

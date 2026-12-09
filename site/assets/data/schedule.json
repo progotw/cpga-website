@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-09T07:34:48+08:00",
+  "generated": "2026-12-09T14:12:01+08:00",
   "source": "海峰棋院公開行事曆",
   "range": {
     "from": "2026-12-09",
     "to": "2027-02-06"
   },
-  "count": 11,
+  "count": 10,
   "events": [
     {
       "date": "2026-12-09",
@@ -26,28 +26,6 @@
       "end_date": "2026-12-10",
       "location": "",
       "link": "https://www.google.com/calendar/event?eid=NWozZjh2Njc5aTJpdThuYjJtZmZ1OGxoYTYgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
-      "calendars": [
-        "海峰棋院公開行事曆"
-      ]
-    },
-    {
-      "date": "2026-12-10",
-      "weekday": 3,
-      "title": "第19屆棋王挑戰賽第5局",
-      "name": "棋王",
-      "round": "第19屆 挑戰賽第5局",
-      "series": "棋王循環圈",
-      "series_slot": 0,
-      "sessions": [
-        "11:00"
-      ],
-      "time": "11:00",
-      "time_inferred": true,
-      "end_time": null,
-      "all_day": true,
-      "end_date": "2026-12-11",
-      "location": "",
-      "link": "https://www.google.com/calendar/event?eid=MHZkMzc1ajVia3EwdDJjcXRmaWcxYW0zcHAgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
       "calendars": [
         "海峰棋院公開行事曆"
       ]
@@ -75,17 +53,16 @@
     {
       "date": "2026-12-17",
       "weekday": 3,
-      "title": "韓國國家隊交流賽1、2輪(上、下午)",
+      "title": "韓國國家隊交流賽1、2輪(上午10:30、下午)",
       "name": "韓國國家隊交流賽",
-      "round": "1、2輪",
+      "round": "1、2輪、",
       "series": "韓國國家隊交流賽",
       "series_slot": 7,
       "sessions": [
-        "10:00",
-        "14:00"
+        "10:30"
       ],
-      "time": "10:00",
-      "time_inferred": true,
+      "time": "10:30",
+      "time_inferred": false,
       "end_time": null,
       "all_day": true,
       "end_date": "2026-12-18",

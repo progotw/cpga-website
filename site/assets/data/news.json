@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-08T23:34:48+00:00",
+ "generated": "2026-12-09T06:12:01+00:00",
  "source": "海峰棋院 最新消息",
  "source_url": "https://www.haifong.org/news",
  "count": 120,
@@ -24,12 +24,39 @@
    "local": true
   },
   {
+   "id": "360C97D69E1BA34D726ED1F7A48C4104",
+   "date": "2026-12-08",
+   "catLabel": "比賽訊息",
+   "cat": "match",
+   "title": "第十九屆棋王賽【挑戰賽五番勝負】結果",
+   "url": "https://www.haifong.org/news/content/360C97D69E1BA34D726ED1F7A48C4104",
+   "local": true
+  },
+  {
+   "id": "BDFF7B569DF66DFD49B7DA61AB6BD63A",
+   "date": "2026-12-08",
+   "catLabel": "比賽訊息",
+   "cat": "match",
+   "title": "第二十屆棋王賽 【複賽】結果",
+   "url": "https://www.haifong.org/news/content/BDFF7B569DF66DFD49B7DA61AB6BD63A",
+   "local": true
+  },
+  {
    "id": "26561922FEF6519A192BDAE567C5EA60",
    "date": "2026-12-07",
    "catLabel": "比賽訊息",
    "cat": "match",
    "title": "許皓鋐八連霸中環國手賽 差兩冠追平歷史紀錄",
    "url": "https://www.haifong.org/news/content/26561922FEF6519A192BDAE567C5EA60",
+   "local": true
+  },
+  {
+   "id": "71B82C81AF6E1CCA92C4DBC2BEA4DB3B",
+   "date": "2026-12-07",
+   "catLabel": "比賽訊息",
+   "cat": "match",
+   "title": "第22屆中環國手賽【挑戰賽】結果",
+   "url": "https://www.haifong.org/news/content/71B82C81AF6E1CCA92C4DBC2BEA4DB3B",
    "local": true
   },
   {
@@ -129,6 +156,15 @@
    "cat": "match",
    "title": "中環國手挑戰者決定賽：賴均輔勝王元均，將挑戰許皓鋐國手",
    "url": "https://www.haifong.org/news/content/3451570A26F89280F60B1C54E340EC15",
+   "local": true
+  },
+  {
+   "id": "F3E1DB166816B0213512C43222E6BDF3",
+   "date": "2026-11-16",
+   "catLabel": "比賽訊息",
+   "cat": "match",
+   "title": "第22屆中環國手賽【本賽】 結果",
+   "url": "https://www.haifong.org/news/content/F3E1DB166816B0213512C43222E6BDF3",
    "local": true
   },
   {
@@ -1047,42 +1083,6 @@
    "cat": "match",
    "title": "【院生組 職棋甄選 - 第四日成績】",
    "url": "https://www.haifong.org/news/content/05094752F149D3645BBA14F63C10F00D",
-   "local": true
-  },
-  {
-   "id": "C5A0A0C0F909ACC3086A956F3FF3F4B7",
-   "date": "2026-07-04",
-   "catLabel": "比賽訊息",
-   "cat": "match",
-   "title": "第26屆女子圍棋公開賽圓滿落幕｜級位組報名人數創新高、6、7段組陳芊瑜二度奪冠！",
-   "url": "https://www.haifong.org/news/content/C5A0A0C0F909ACC3086A956F3FF3F4B7",
-   "local": true
-  },
-  {
-   "id": "B2B701FA8705A531B1C618036ADA04AD",
-   "date": "2026-07-03",
-   "catLabel": "比賽訊息",
-   "cat": "match",
-   "title": "【院生組 職棋甄選 - 第三日成績 】",
-   "url": "https://www.haifong.org/news/content/B2B701FA8705A531B1C618036ADA04AD",
-   "local": true
-  },
-  {
-   "id": "78EA09F3675FF325A48C6B251C91F908",
-   "date": "2026-07-02",
-   "catLabel": "比賽訊息",
-   "cat": "match",
-   "title": "【院生組 職棋甄選 - 第二日成績 】",
-   "url": "https://www.haifong.org/news/content/78EA09F3675FF325A48C6B251C91F908",
-   "local": true
-  },
-  {
-   "id": "196DB987F1EBC050DA769BCD9E22573C",
-   "date": "2026-07-01",
-   "catLabel": "比賽訊息",
-   "cat": "match",
-   "title": "【院生組 職棋甄選 - 第一日成績 】",
-   "url": "https://www.haifong.org/news/content/196DB987F1EBC050DA769BCD9E22573C",
    "local": true
   }
  ]

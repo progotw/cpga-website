@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-09T07:35:08+08:00",
+ "generated": "2026-12-09T14:12:44+08:00",
  "generated_label": "(12/9更新)",
  "source": "海峰棋院 成績系統（公開對局紀錄）",
  "note": "國內＝台灣職業賽、國際＝世界賽；last_year 為前一年全部對局。players 的鍵是海峰棋士頁網址上的棋士編號。",
@@ -2034,11 +2034,11 @@
     "text": "18勝17負　勝率51.4%"
    },
    "international": {
-    "games": 1,
+    "games": 2,
     "win": 0,
-    "loss": 1,
+    "loss": 2,
     "rate": 0.0,
-    "text": "0勝1負　勝率0%"
+    "text": "0勝2負　勝率0%"
    },
    "last_year": {
     "games": 50,
