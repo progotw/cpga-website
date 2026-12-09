@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-09T14:18:19+08:00",
+  "generated": "2026-12-09T14:47:59+08:00",
   "source": "海峰棋院公開行事曆",
   "range": {
     "from": "2026-12-09",
     "to": "2027-02-06"
   },
-  "count": 10,
+  "count": 16,
   "events": [
     {
       "date": "2026-12-09",
@@ -33,7 +33,7 @@
     {
       "date": "2026-12-13",
       "weekday": 6,
-      "title": "業餘配對賽",
+      "title": "業餘配對賽，公證：秦世敏",
       "name": "業餘配對賽",
       "round": "",
       "series": "業餘配對賽",
@@ -53,7 +53,7 @@
     {
       "date": "2026-12-17",
       "weekday": 3,
-      "title": "韓國國家隊交流賽1、2輪(上午10:30、下午)",
+      "title": "韓國國家隊交流賽1、2輪(上午10:30、下午)公證:夏大銘",
       "name": "韓國國家隊交流賽",
       "round": "1、2輪",
       "series": "韓國國家隊交流賽",
@@ -76,7 +76,7 @@
     {
       "date": "2026-12-18",
       "weekday": 4,
-      "title": "韓國國家隊交流賽3、4輪(上、下午)",
+      "title": "韓國國家隊交流賽3、4輪(上、下午)公證:夏大銘",
       "name": "韓國國家隊交流賽",
       "round": "3、4輪",
       "series": "韓國國家隊交流賽",
@@ -99,7 +99,7 @@
     {
       "date": "2026-12-19",
       "weekday": 5,
-      "title": "韓國國家隊交流賽5、6輪(上、下午)",
+      "title": "韓國國家隊交流賽5、6輪(上、下午)公證:夏大銘",
       "name": "韓國國家隊交流賽",
       "round": "5、6輪",
       "series": "韓國國家隊交流賽",
@@ -120,6 +120,98 @@
       ]
     },
     {
+      "date": "2026-12-21",
+      "weekday": 0,
+      "title": "霸王賽循環圈第1、2輪(上、下午)公證：夏大銘",
+      "name": "霸王賽",
+      "round": "循環圈第1、2輪",
+      "series": "霸王賽",
+      "series_slot": 6,
+      "sessions": [
+        "10:00",
+        "14:00"
+      ],
+      "time": "10:00",
+      "time_inferred": true,
+      "end_time": null,
+      "all_day": true,
+      "end_date": "2026-12-22",
+      "location": "",
+      "link": "https://www.google.com/calendar/event?eid=MW9ndXIyMGNiOHQxbXBjMmJhaWJxMGZscjMgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
+      "calendars": [
+        "海峰棋院公開行事曆"
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "weekday": 1,
+      "title": "霸王賽循環圈第3、4輪(上、下午)公證：夏大銘",
+      "name": "霸王賽",
+      "round": "循環圈第3、4輪",
+      "series": "霸王賽",
+      "series_slot": 6,
+      "sessions": [
+        "10:00",
+        "14:00"
+      ],
+      "time": "10:00",
+      "time_inferred": true,
+      "end_time": null,
+      "all_day": true,
+      "end_date": "2026-12-23",
+      "location": "",
+      "link": "https://www.google.com/calendar/event?eid=NWtqazVkYWY2c2V2NWxrNG5iNXZnNDJqbWggNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
+      "calendars": [
+        "海峰棋院公開行事曆"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "weekday": 2,
+      "title": "霸王賽循環圈第5、6輪(上、下午)公證：夏大銘",
+      "name": "霸王賽",
+      "round": "循環圈第5、6輪",
+      "series": "霸王賽",
+      "series_slot": 6,
+      "sessions": [
+        "10:00",
+        "14:00"
+      ],
+      "time": "10:00",
+      "time_inferred": true,
+      "end_time": null,
+      "all_day": true,
+      "end_date": "2026-12-24",
+      "location": "",
+      "link": "https://www.google.com/calendar/event?eid=NzBkbXJiM2tjdHZwOHYyYzVvanU4OTZ0MG0gNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
+      "calendars": [
+        "海峰棋院公開行事曆"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "weekday": 3,
+      "title": "霸王賽循環圈第7輪、加賽(上、下午)公證：夏大銘",
+      "name": "霸王賽",
+      "round": "循環圈第7輪、加賽",
+      "series": "霸王賽",
+      "series_slot": 6,
+      "sessions": [
+        "10:00",
+        "14:00"
+      ],
+      "time": "10:00",
+      "time_inferred": true,
+      "end_time": null,
+      "all_day": true,
+      "end_date": "2026-12-25",
+      "location": "",
+      "link": "https://www.google.com/calendar/event?eid=NWp0ZzAxMDIxaTl0c2pvNGgzNWtuanUybGEgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
+      "calendars": [
+        "海峰棋院公開行事曆"
+      ]
+    },
+    {
       "date": "2026-12-25",
       "weekday": 4,
       "title": "北區長青賽(大直典華五樓合翼廳)",
@@ -135,6 +227,51 @@
       "end_date": "2026-12-26",
       "location": "",
       "link": "https://www.google.com/calendar/event?eid=MGVnZHNmM2Q3dHI5bGgzbGVpZDkyNjB0Y2wgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
+      "calendars": [
+        "海峰棋院公開行事曆"
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "weekday": 1,
+      "title": "霸王賽外卡、四強(上、下午)公證：夏大銘",
+      "name": "霸王賽外卡、四強",
+      "round": "",
+      "series": "霸王賽外卡、四強",
+      "series_slot": 7,
+      "sessions": [
+        "10:00",
+        "14:00"
+      ],
+      "time": "10:00",
+      "time_inferred": true,
+      "end_time": null,
+      "all_day": true,
+      "end_date": "2026-12-30",
+      "location": "",
+      "link": "https://www.google.com/calendar/event?eid=MzBmanVmOW91dTZ1bmhwYjB1YjRiMzVocDkgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
+      "calendars": [
+        "海峰棋院公開行事曆"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "weekday": 2,
+      "title": "霸王賽決賽(上午)公證：夏大銘",
+      "name": "霸王賽",
+      "round": "決賽",
+      "series": "霸王賽",
+      "series_slot": 6,
+      "sessions": [
+        "10:00"
+      ],
+      "time": "10:00",
+      "time_inferred": true,
+      "end_time": null,
+      "all_day": true,
+      "end_date": "2026-12-31",
+      "location": "",
+      "link": "https://www.google.com/calendar/event?eid=NDlkN2gwMjFzMG9hdWZ2OTllYXVqcGptb3UgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
       "calendars": [
         "海峰棋院公開行事曆"
       ]
