@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-09T06:12:44+00:00",
+ "generated": "2026-12-09T19:36:29+08:00",
  "source": "海峰棋院 職業棋士名錄",
  "source_url": "https://www.haifong.org/profession",
  "count": 139,
@@ -408,8 +408,12 @@
    "photo": "assets/img/players/E0105F37B8050597F275972467EA648E.jpg",
    "history": [
     {
+     "label": "頭銜冠軍",
+     "value": "龍星"
+    },
+    {
      "label": "歷史成績",
-     "value": "冠軍數: 3冠"
+     "value": "冠軍數: 4冠"
     }
    ],
    "seasonLabel": "2026年度成績 (12/1更新)",
@@ -427,7 +431,7 @@
      "value": "39勝32負　勝率54.9%"
     }
    ],
-   "body": "<p><strong>簡介</strong></p><br />\n<br />\n<p>2000年6月15日生，出生於臺灣臺中市。 <br /><br />\n2013年入段，同年二段，2014年三段，2015年加入中華職協精英隊至今，2016年四段，2018年五段，2019年六段，2021年七段，2023年八段，2025年九段。 </p><br />\n<br />\n<p><strong>主要棋戰履歷</strong></p><br />\n<br />\n<p><strong>2026年</strong><br /><br />\n第25屆中環天元  亞軍</p><br />\n<br />\n<p><strong>2025年 </strong><br /><br />\n第6屆 名人賽 亞軍<br /><br />\n第21屆國手 亞軍</p><br />\n<br />\n<p><strong>2024年</strong><br /><br />\n2024新人王賽 冠軍<br /><br />\n第17屆棋王 亞軍<br /><br />\n第12屆中環碁聖賽 亞軍 <br /><br />\n113年吳彫枝盃全國圍棋公開賽高段組 冠軍 (非公式戰)</p><br />\n<br />\n<p><strong>2023年 </strong><br /><br />\n第4屆 名人賽 亞軍<br /><br />\n第13屆友士盃十段 亞軍<br /><br />\n第10屆大成杯全國圍棋棋聖賽 冠軍(非公式戰) </p><br />\n<br />\n<p><strong>2022年</strong><br /><br />\n第12屆友士盃十段 亞軍<br /><br />\n2022新人王賽 亞軍</p><br />\n<br />\n<p><strong>2021年</strong><br /><br />\n2021環旭新人王賽 冠軍<br /><br />\n第9屆中環碁聖賽 亞軍</p><br />\n<br />\n<p><strong>2020年</strong><br /><br />\n第16屆國手 亞軍<br /><br />\n2020新人王賽 亞軍</p><br />\n<br />\n<p><strong>2017年</strong><br /><br />\n2017大樂司盃圍棋公開賽冠軍 (非公式戰)<br /><br />\n第22期三星火災盃世界圍棋大師賽國際統合賽 打入預選決賽</p><br />\n<br />\n<p><strong>2016年</strong><br /><br />\n2016年新人王賽冠軍</p><br />\n<br />\n<p><strong>2015年</strong><br /><br />\n第2屆夢百合盃國際統合預選賽出線<br /><br />\n103學年各級學校圍棋運動錦標賽-國中男子個人組 冠軍</p><br />\n<br />\n<p><strong>2012年</strong><br /><br />\n第12屆韓國壽險盃世界兒童圍棋賽冠軍</p><br />\n</p>",
+   "body": "<p><strong>簡介</strong></p><br />\n<br />\n<p>2000年6月15日生，出生於臺灣臺中市。 <br /><br />\n2013年入段，同年二段，2014年三段，2015年加入中華職協精英隊至今，2016年四段，2018年五段，2019年六段，2021年七段，2023年八段，2025年九段。 </p><br />\n<br />\n<p><strong>主要棋戰履歷</strong></p><br />\n<br />\n<p><strong>2026年</strong><br /><br />\n第2屆龍星賽 冠軍<br /><br />\n第25屆中環天元  亞軍</p><br />\n<br />\n<p><strong>2025年 </strong><br /><br />\n第6屆 名人賽 亞軍<br /><br />\n第21屆國手 亞軍</p><br />\n<br />\n<p><strong>2024年</strong><br /><br />\n2024新人王賽 冠軍<br /><br />\n第17屆棋王 亞軍<br /><br />\n第12屆中環碁聖賽 亞軍 <br /><br />\n113年吳彫枝盃全國圍棋公開賽高段組 冠軍 (非公式戰)</p><br />\n<br />\n<p><strong>2023年 </strong><br /><br />\n第4屆 名人賽 亞軍<br /><br />\n第13屆友士盃十段 亞軍<br /><br />\n第10屆大成杯全國圍棋棋聖賽 冠軍(非公式戰) </p><br />\n<br />\n<p><strong>2022年</strong><br /><br />\n第12屆友士盃十段 亞軍<br /><br />\n2022新人王賽 亞軍</p><br />\n<br />\n<p><strong>2021年</strong><br /><br />\n2021環旭新人王賽 冠軍<br /><br />\n第9屆中環碁聖賽 亞軍</p><br />\n<br />\n<p><strong>2020年</strong><br /><br />\n第16屆國手 亞軍<br /><br />\n2020新人王賽 亞軍</p><br />\n<br />\n<p><strong>2017年</strong><br /><br />\n2017大樂司盃圍棋公開賽冠軍 (非公式戰)<br /><br />\n第22期三星火災盃世界圍棋大師賽國際統合賽 打入預選決賽</p><br />\n<br />\n<p><strong>2016年</strong><br /><br />\n2016年新人王賽冠軍</p><br />\n<br />\n<p><strong>2015年</strong><br /><br />\n第2屆夢百合盃國際統合預選賽出線<br /><br />\n103學年各級學校圍棋運動錦標賽-國中男子個人組 冠軍</p><br />\n<br />\n<p><strong>2012年</strong><br /><br />\n第12屆韓國壽險盃世界兒童圍棋賽冠軍</p><br />\n</p>",
    "links": [
     {
      "label": "相關影片",
@@ -795,7 +799,7 @@
      "value": "39勝28負　勝率58.2%"
     }
    ],
-   "body": "<p><strong>簡介</strong><br /><br />\n2001年3月29日生，出生於臺灣新竹縣。 <br /><br />\n2014年加入中華職協圍棋道場，2016年入段並加入中華職協新銳隊至今，2018年二段，2019年三段，2020年四段，2021年五段，<br /><br />\n2023年加入中華職協精英隊，同年六段，2026年七段</p><br />\n<br />\n<p><strong>主要棋戰履歷</strong> </p><br />\n<br />\n<p><strong>2026年</strong><br /><br />\n第14屆中環碁聖賽 冠軍 <br /><br />\n2026新人王冠軍 </p><br />\n<br />\n<p><strong>2023年</strong><br /><br />\n112年吳彫枝盃全國圍棋公開賽高段組 冠軍 (非公式戰)<br /><br />\n第19屆國手 亞軍</p><br />\n<br />\n<p><strong>2022年</strong><br /><br />\n第12屆友士盃十段賽季軍 </p><br />\n<br />\n<p><strong>2019年 </strong><br /><br />\n2019新人王 亞軍 </p><br />\n<br />\n<p><strong>2016年 </strong><br /><br />\n第6屆台北市中正盃圍棋公開賽季軍(非公式戰)</p><br />\n</p>",
+   "body": "<p><strong>簡介</strong><br /><br />\n2001年3月29日生，出生於臺灣新竹縣。 <br /><br />\n2014年加入中華職協圍棋道場，2016年入段並加入中華職協新銳隊至今，2018年二段，2019年三段，2020年四段，2021年五段，<br /><br />\n2023年加入中華職協精英隊，同年六段，2026年七段</p><br />\n<br />\n<p><strong>主要棋戰履歷</strong> </p><br />\n<br />\n<p><strong>2026年</strong><br /><br />\n第14屆中環碁聖賽 冠軍 <br /><br />\n2026新人王冠軍 <br /><br />\n第2屆龍星賽 亞軍</p><br />\n<br />\n<p><strong>2023年</strong><br /><br />\n112年吳彫枝盃全國圍棋公開賽高段組 冠軍 (非公式戰)<br /><br />\n第19屆國手 亞軍</p><br />\n<br />\n<p><strong>2022年</strong><br /><br />\n第12屆友士盃十段賽季軍 </p><br />\n<br />\n<p><strong>2019年 </strong><br /><br />\n2019新人王 亞軍 </p><br />\n<br />\n<p><strong>2016年 </strong><br /><br />\n第6屆台北市中正盃圍棋公開賽季軍(非公式戰)</p><br />\n</p>",
    "links": [
     {
      "label": "相關影片",
@@ -1837,19 +1841,15 @@
    "photo": "assets/img/players/879C866C12836DB6656B81021DD2BB19.jpg",
    "history": [
     {
-     "label": "頭銜冠軍",
-     "value": "龍星"
-    },
-    {
      "label": "歷史成績",
      "value": "冠軍數: 1冠"
     }
    ],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
-     "value": "13勝9負　勝率59.1%"
+     "value": "13勝11負 勝率54.2%"
     },
     {
      "label": "世界賽",
