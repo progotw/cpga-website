@@ -2,7 +2,7 @@
  "_說明": "各輪對戰組合，抓自海峰的抽籤結果公告，供職業棋士專區顯示個人賽程。players 只列得以辨識的棋士；pending_opponent 為 true 表示對手尚未產生。",
  "schema_version": 1,
  "source": "海峰棋院 抽籤結果公告",
- "count": 291,
+ "count": 354,
  "pairings": [
   {
    "date": "2026-08-13",
@@ -3213,6 +3213,1014 @@
    "candidates": [],
    "winner": null,
    "source": "schedule-app"
+  },
+  {
+   "id": "",
+   "date": "2026-12-17",
+   "time": "10:30",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第1輪",
+   "players": [
+    "崔哲瀚",
+    "蕭正浩"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-17",
+   "time": "10:30",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第1輪",
+   "players": [
+    "朴鍵昊",
+    "陳祈睿"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-17",
+   "time": "10:30",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第1輪",
+   "players": [
+    "王元均",
+    "金昇珍"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-17",
+   "time": "10:30",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第1輪",
+   "players": [
+    "吳君成",
+    "安正己"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-17",
+   "time": "10:30",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第1輪",
+   "players": [
+    "宋圭相",
+    "鄭予皓"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-17",
+   "time": "10:30",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第1輪",
+   "players": [
+    "陳映嘉",
+    "韓相朝"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-17",
+   "time": "10:30",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第1輪",
+   "players": [
+    "朴炫洙",
+    "林君諺"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-17",
+   "time": "10:30",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第1輪",
+   "players": [
+    "楊子萱",
+    "鄭有珍"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-17",
+   "time": "10:30",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第1輪",
+   "players": [
+    "盧鈺樺",
+    "金珉舒"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-17",
+   "time": "10:30",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第1輪",
+   "players": [
+    "簡靖庭",
+    "金丞求"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-17",
+   "time": "10:30",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第1輪",
+   "players": [
+    "奇旵燦",
+    "林士勛"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-17",
+   "time": "14:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第2輪",
+   "players": [
+    "朴鍵昊",
+    "林君諺"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-17",
+   "time": "14:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第2輪",
+   "players": [
+    "簡靖庭",
+    "金昇珍"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-17",
+   "time": "14:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第2輪",
+   "players": [
+    "安正己",
+    "蕭正浩"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-17",
+   "time": "14:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第2輪",
+   "players": [
+    "宋圭相",
+    "楊子萱"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-17",
+   "time": "14:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第2輪",
+   "players": [
+    "林士勛",
+    "韓相朝"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-17",
+   "time": "14:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第2輪",
+   "players": [
+    "朴炫洙",
+    "陳祈睿"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-17",
+   "time": "14:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第2輪",
+   "players": [
+    "盧鈺樺",
+    "鄭有珍"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-17",
+   "time": "14:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第2輪",
+   "players": [
+    "金珉舒",
+    "陳天宸"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-17",
+   "time": "14:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第2輪",
+   "players": [
+    "金丞求",
+    "陳映嘉"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-17",
+   "time": "14:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第2輪",
+   "players": [
+    "吳彥諶",
+    "奇旵燦"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-18",
+   "time": "10:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第3輪",
+   "players": [
+    "崔哲瀚",
+    "陳詩淵"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-18",
+   "time": "10:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第3輪",
+   "players": [
+    "朴鍵昊",
+    "王元均"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-18",
+   "time": "10:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第3輪",
+   "players": [
+    "金昇珍",
+    "陳祈睿"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-18",
+   "time": "10:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第3輪",
+   "players": [
+    "安正己",
+    "賴均輔"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-18",
+   "time": "10:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第3輪",
+   "players": [
+    "宋圭相",
+    "林立祥"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-18",
+   "time": "10:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第3輪",
+   "players": [
+    "盧奕銓",
+    "韓相朝"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-18",
+   "time": "10:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第3輪",
+   "players": [
+    "朴炫洙",
+    "林書陽"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-18",
+   "time": "10:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第3輪",
+   "players": [
+    "鄭有珍",
+    "陳品樺"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-18",
+   "time": "10:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第3輪",
+   "players": [
+    "林彥丞",
+    "金珉舒"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-18",
+   "time": "10:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第3輪",
+   "players": [
+    "吳彥諶",
+    "金丞求"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-18",
+   "time": "10:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第3輪",
+   "players": [
+    "奇旵燦",
+    "鄭予皓"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-18",
+   "time": "14:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第4輪",
+   "players": [
+    "朴鍵昊",
+    "賴均輔"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-18",
+   "time": "14:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第4輪",
+   "players": [
+    "林君諺",
+    "金昇珍"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-18",
+   "time": "14:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第4輪",
+   "players": [
+    "安正己",
+    "王元均"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-18",
+   "time": "14:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第4輪",
+   "players": [
+    "宋圭相",
+    "林彥丞"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-18",
+   "time": "14:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第4輪",
+   "players": [
+    "林立祥",
+    "韓相朝"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-18",
+   "time": "14:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第4輪",
+   "players": [
+    "朴炫洙",
+    "陳詩淵"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-18",
+   "time": "14:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第4輪",
+   "players": [
+    "盧奕銓",
+    "鄭有珍"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-18",
+   "time": "14:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第4輪",
+   "players": [
+    "白昕卉",
+    "金珉舒"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-18",
+   "time": "14:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第4輪",
+   "players": [
+    "金丞求",
+    "陳祈睿"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-18",
+   "time": "14:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第4輪",
+   "players": [
+    "奇旵燦",
+    "林書陽"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-19",
+   "time": "10:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第5輪",
+   "players": [
+    "吳彥諶",
+    "崔哲瀚"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-19",
+   "time": "10:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第5輪",
+   "players": [
+    "朴鍵昊",
+    "鄭予皓"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-19",
+   "time": "10:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第5輪",
+   "players": [
+    "金昇珍",
+    "陳映嘉"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-19",
+   "time": "10:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第5輪",
+   "players": [
+    "安正己",
+    "楊昕潔"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-19",
+   "time": "10:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第5輪",
+   "players": [
+    "宋圭相",
+    "牛詩特"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-19",
+   "time": "10:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第5輪",
+   "players": [
+    "韓相朝",
+    "黃柏人"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-19",
+   "time": "10:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第5輪",
+   "players": [
+    "吳君成",
+    "朴炫洙"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-19",
+   "time": "10:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第5輪",
+   "players": [
+    "李嘉馨",
+    "鄭有珍"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-19",
+   "time": "10:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第5輪",
+   "players": [
+    "簡靖庭",
+    "金珉舒"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-19",
+   "time": "10:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第5輪",
+   "players": [
+    "盧奕銓",
+    "金丞求"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-19",
+   "time": "10:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第5輪",
+   "players": [
+    "奇旵燦",
+    "李維"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-19",
+   "time": "14:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第6輪",
+   "players": [
+    "朴鍵昊",
+    "盧奕銓"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-19",
+   "time": "14:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第6輪",
+   "players": [
+    "李維",
+    "金昇珍"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-19",
+   "time": "14:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第6輪",
+   "players": [
+    "安正己",
+    "簡靖庭"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-19",
+   "time": "14:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第6輪",
+   "players": [
+    "宋圭相",
+    "陳天宸"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-19",
+   "time": "14:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第6輪",
+   "players": [
+    "牛詩特",
+    "韓相朝"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-19",
+   "time": "14:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第6輪",
+   "players": [
+    "朴炫洙",
+    "黃柏人"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-19",
+   "time": "14:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第6輪",
+   "players": [
+    "白昕卉",
+    "鄭有珍"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-19",
+   "time": "14:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第6輪",
+   "players": [
+    "李嘉馨",
+    "金珉舒"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-19",
+   "time": "14:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第6輪",
+   "players": [
+    "金丞求",
+    "陳品樺"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "",
+   "date": "2026-12-19",
+   "time": "14:00",
+   "event": "韓國國家隊交流賽（非公式戰）",
+   "round": "第6輪",
+   "players": [
+    "奇旵燦",
+    "楊昕潔"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
   },
   {
    "id": "",
