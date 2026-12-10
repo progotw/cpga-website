@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-10T03:04:57+00:00",
+ "generated": "2026-12-10T19:41:17+00:00",
  "source": "海峰棋院 最新消息",
  "source_url": "https://www.haifong.org/news",
  "count": 120,
@@ -12,6 +12,15 @@
    "cat": "match",
    "title": "龍星賽快棋決戰　陳祈睿2比1擊敗盧奕銓奪冠",
    "url": "https://www.haifong.org/news/content/CCF57A82E6D4CDA62C1155455811159B",
+   "local": true
+  },
+  {
+   "id": "FA128D2FAAFDAB34223097CD58C0F25F",
+   "date": "2026-12-09",
+   "catLabel": "比賽訊息",
+   "cat": "match",
+   "title": "第2屆龍星賽【本賽】結果",
+   "url": "https://www.haifong.org/news/content/FA128D2FAAFDAB34223097CD58C0F25F",
    "local": true
   },
   {
@@ -1074,15 +1083,6 @@
    "cat": "match",
    "title": "【院生組 職棋甄選 - 總成績 / 陳天宸、楊淞賁晉升新科職棋】",
    "url": "https://www.haifong.org/news/content/14A3B1197494D429F7043F863B5BDD88",
-   "local": true
-  },
-  {
-   "id": "DD0705C1473F80EB142248BE39D6D1C2",
-   "date": "2026-07-07",
-   "catLabel": "比賽訊息",
-   "cat": "match",
-   "title": "【院生組 職棋甄選 - 第五日成績 / 黃名棻、楊昕潔晉升新科職棋】",
-   "url": "https://www.haifong.org/news/content/DD0705C1473F80EB142248BE39D6D1C2",
    "local": true
   }
  ]

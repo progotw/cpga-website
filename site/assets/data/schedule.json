@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-10T11:04:57+08:00",
+  "generated": "2026-12-11T03:41:17+08:00",
   "source": "海峰棋院公開行事曆",
   "range": {
-    "from": "2026-12-10",
-    "to": "2027-02-07"
+    "from": "2026-12-11",
+    "to": "2027-02-08"
   },
-  "count": 15,
+  "count": 18,
   "events": [
     {
       "date": "2026-12-13",
@@ -324,6 +324,26 @@
       ]
     },
     {
+      "date": "2027-01-14",
+      "weekday": 3,
+      "title": "第26屆中環天元循環圈第1輪",
+      "name": "第26屆中環天元循環圈第1輪",
+      "round": "",
+      "series": "第26屆中環天元循環圈第1輪",
+      "series_slot": 7,
+      "sessions": [],
+      "time": null,
+      "time_inferred": false,
+      "end_time": null,
+      "all_day": true,
+      "end_date": "2027-01-15",
+      "location": "",
+      "link": "https://www.google.com/calendar/event?eid=Mm9jOHMyajNmaWQ0bnV1NGR2N3R1YjF1aTYgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
+      "calendars": [
+        "海峰棋院公開行事曆"
+      ]
+    },
+    {
       "date": "2027-01-15",
       "weekday": 4,
       "title": "年度頒獎典禮(大直典華繁華似錦)",
@@ -339,6 +359,46 @@
       "end_date": "2027-01-16",
       "location": "",
       "link": "https://www.google.com/calendar/event?eid=NXNjaGo2YWo1YzU5cHJhYjJwOTAxYmtoYXUgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
+      "calendars": [
+        "海峰棋院公開行事曆"
+      ]
+    },
+    {
+      "date": "2027-01-21",
+      "weekday": 3,
+      "title": "第26屆中環天元循環圈第2輪",
+      "name": "第26屆中環天元循環圈第2輪",
+      "round": "",
+      "series": "第26屆中環天元循環圈第2輪",
+      "series_slot": 5,
+      "sessions": [],
+      "time": null,
+      "time_inferred": false,
+      "end_time": null,
+      "all_day": true,
+      "end_date": "2027-01-22",
+      "location": "",
+      "link": "https://www.google.com/calendar/event?eid=Mmw2Y2RsdGdvY2s1ZzA5Y3YxOWZzdjB2OTkgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
+      "calendars": [
+        "海峰棋院公開行事曆"
+      ]
+    },
+    {
+      "date": "2027-01-28",
+      "weekday": 3,
+      "title": "第26屆中環天元循環圈第3輪",
+      "name": "第26屆中環天元循環圈第3輪",
+      "round": "",
+      "series": "第26屆中環天元循環圈第3輪",
+      "series_slot": 4,
+      "sessions": [],
+      "time": null,
+      "time_inferred": false,
+      "end_time": null,
+      "all_day": true,
+      "end_date": "2027-01-29",
+      "location": "",
+      "link": "https://www.google.com/calendar/event?eid=MGo2N2F2M2VidGcyaTB2cHN1b3FramFtODcgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
       "calendars": [
         "海峰棋院公開行事曆"
       ]
