@@ -47,6 +47,34 @@
       .replace(/&/g, '&amp;').replace(/</g, '&lt;')
       .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
+
+  /* ---- 規範名稱自動變成連結 ----
+     簡章最後那幾條都是「報名即視為同意《…》」，但棋士根本沒看過那幾份，
+     要他自己去下載專區翻才看得到，等於沒寫。
+     全文都在 events/rules.html，照名稱掛上對應的錨點。
+
+     一定要在 esc() 之後才做：說明是純文字欄位，先逸出才不會讓後台打的字
+     變成可執行的 HTML；這裡只插入我們自己寫死的連結，沒有外部字串進來。
+     書名號一起包進連結裡，點擊範圍才夠大，手機上才按得到。
+
+     作弊防制那份兩種寫法都收：簡章正文寫全名「中華職業圍棋協會圍棋比賽
+     作弊防制與處理辦法」，別處常省略前面的機關名。兩個都列，不必猜。 */
+  var RULE_LINKS = {
+    '對局管理規定': '#match',
+    '參賽棋士紀律規範': '#conduct',
+    '中華職業圍棋協會圍棋比賽作弊防制與處理辦法': '#cheating',
+    '圍棋比賽作弊防制與處理辦法': '#cheating'
+  };
+
+  function linkRules(html) {
+    Object.keys(RULE_LINKS).forEach(function (name) {
+      html = html.split('《' + name + '》').join(
+        '<a href="../events/rules.html' + RULE_LINKS[name] + '" target="_blank"' +
+        ' rel="noopener">《' + name + '》</a>');
+    });
+    return html;
+  }
+
   function say(kind, html) {
     document.getElementById('notice').innerHTML = html
       ? '<div class="callout' + (kind === 'error' ? ' callout--accent' : '') +
@@ -134,7 +162,7 @@
       /* white-space: pre-wrap —— 說明是秘書處一行一行打的（地點、賽制、日期、
          獎金…），不保留換行就會糊成一大團，棋士根本看不出哪裡到哪裡是一項。 */
       (t.note ? '<p class="mb-0 mt-2" style="font-size:.92rem;white-space:pre-wrap;' +
-        'line-height:1.7">' + esc(t.note) + '</p>' : '') +
+        'line-height:1.7">' + linkRules(esc(t.note)) + '</p>' : '') +
       (t.eligibility
         ? '<p class="muted mb-0 mt-2" style="font-size:.86rem">參賽資格：' + esc(t.eligibility) + '</p>'
         : '') +
