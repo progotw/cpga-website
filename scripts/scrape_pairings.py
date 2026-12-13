@@ -240,7 +240,12 @@ def apply_reschedules(feed, over):
         if not o:
             continue
         names = [x for x in (p.get('players') or []) if x]
-        suppress.add((str(o.get('orig_date') or p.get('date') or ''), frozenset(names)))
+        orig = str(o.get('orig_date') or p.get('date') or '')
+        suppress.add((orig, frozenset(names)))
+        # 留下原訂日期：棋士手機裡記的是舊日期，只換成新的會讓人
+        # 以為自己記錯或系統出錯，要看得到「本來是哪天」才安心。
+        if orig and orig != str(o['new_date']):
+            p['rescheduled_from'] = orig
         p['date'] = str(o['new_date'])
         if o.get('new_time'):
             p['time'] = o['new_time']
@@ -266,6 +271,9 @@ def apply_rest(rows, over, already):
         o = over.get(pid)
         if not o:
             continue
+        orig = str(o.get('orig_date') or p.get('date') or '')
+        if orig and orig != str(o['new_date']):
+            p['rescheduled_from'] = orig
         p['date'] = str(o['new_date'])
         if o.get('new_time'):
             p['time'] = o['new_time']
@@ -302,8 +310,17 @@ def merge(announced, feed, suppress=None):
             'source': source,
         }
 
+    def norm2(p, source):
+        r = norm(p, source)
+        # norm 會重建整個欄位集合，沒有明確帶過來的欄位都會消失。
+        # apply_reschedules 標上的原訂日期就是這樣被丟掉的，
+        # 害操作台來的改期在畫面上標不出來。
+        if p.get('rescheduled_from'):
+            r['rescheduled_from'] = p['rescheduled_from']
+        return r
+
     # 輪空沒有要下的棋，列進去會變成假的出席通知
-    feed_rows = [norm(p, 'schedule-app') for p in feed
+    feed_rows = [norm2(p, 'schedule-app') for p in feed
                  if p.get('date') and '輪空' not in (p.get('round') or '')]
     # 已改期的對局，公告上那筆是舊日期，要剔除，否則同一場會出現兩次
     sup = suppress or set()

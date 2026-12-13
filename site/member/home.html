@@ -545,6 +545,11 @@
             '<strong style="color:var(--ink)">' +
               esc(String(p.date).slice(5).replace('-', '/')) +
               (p.time ? '　' + esc(p.time) : '') + '</strong>' +
+            /* 改期過的要標出來，而且要寫原訂哪一天。棋士手機裡記的是
+               舊日期，只換成新的會讓人以為自己記錯、或懷疑系統出錯；
+               看得到「本來是 12/22」才知道是真的改了。 */
+            (p.rescheduled_from
+              ? '　<span class="tag">已改期</span>' : '') +
             /* 沒有時間的場次，時間要看前一局什麼時候下完才定得下來。
                不講一聲的話，跟有時間的場次長得一樣，會以為那天一定要到。 */
             (p.time ? '' : '<span class="muted" style="font-size:.84rem">　時間未定</span>') +
@@ -555,7 +560,10 @@
             /* 賽名在前、階段在後：先知道是哪個棋戰，再看打到第幾輪 */
             '<span class="muted" style="font-size:.84rem">' +
               esc((p.event || '').replace(/抽籤結果公告$/, '').trim()) +
-              (p.round && p.event ? '・' : '') + esc(p.round || '') + '</span></li>';
+              (p.round && p.event ? '・' : '') + esc(p.round || '') +
+              (p.rescheduled_from
+                ? '　·　原訂 ' + esc(String(p.rescheduled_from).slice(5).replace('-', '/'))
+                : '') + '</span></li>';
         }).join('') + '</ul>' +
         /* 只列出已經抽好籤的對局。淘汰賽的下一輪要等這一輪打完才有對手，
            不說一聲的話會以為是系統漏掉了。 */

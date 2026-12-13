@@ -2669,7 +2669,8 @@
    "status": "drawn",
    "candidates": [],
    "winner": "徐銘均",
-   "source": "schedule-app"
+   "source": "schedule-app",
+   "rescheduled_from": "2026-11-10"
   },
   {
    "id": "qiwang20__1:f_lb8_ij",
@@ -2685,7 +2686,8 @@
    "status": "drawn",
    "candidates": [],
    "winner": "陳威廷",
-   "source": "schedule-app"
+   "source": "schedule-app",
+   "rescheduled_from": "2026-11-10"
   },
   {
    "id": "qiwang20__1:f_lb7_abcd",
@@ -3108,7 +3110,8 @@
    "status": "drawn",
    "candidates": [],
    "winner": "林立祥",
-   "source": "schedule-app"
+   "source": "schedule-app",
+   "rescheduled_from": "2026-11-24"
   },
   {
    "id": "guoshou__1:gc_g2",
@@ -3364,7 +3367,8 @@
    "status": "drawn",
    "candidates": [],
    "winner": null,
-   "source": "manual"
+   "source": "manual",
+   "rescheduled_from": "2026-12-22"
   },
   {
    "id": "manual:58",
