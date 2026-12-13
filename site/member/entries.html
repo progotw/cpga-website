@@ -131,7 +131,10 @@
         '<h2 style="font-size:1.1rem;margin:0;flex:1 1 auto">' + esc(t.title) + '</h2>' + badge +
       '</div>' +
       periodHtml(t) +
-      (t.note ? '<p class="mb-0 mt-2" style="font-size:.92rem">' + esc(t.note) + '</p>' : '') +
+      /* white-space: pre-wrap —— 說明是秘書處一行一行打的（地點、賽制、日期、
+         獎金…），不保留換行就會糊成一大團，棋士根本看不出哪裡到哪裡是一項。 */
+      (t.note ? '<p class="mb-0 mt-2" style="font-size:.92rem;white-space:pre-wrap;' +
+        'line-height:1.7">' + esc(t.note) + '</p>' : '') +
       (t.eligibility
         ? '<p class="muted mb-0 mt-2" style="font-size:.86rem">參賽資格：' + esc(t.eligibility) + '</p>'
         : '') +
