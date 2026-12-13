@@ -3351,6 +3351,22 @@
    "source": "schedule-app"
   },
   {
+   "id": "manual:28",
+   "date": "2026-12-14",
+   "time": "10:00",
+   "event": "第2屆霸王賽（非公式戰）",
+   "round": "A組 第4輪",
+   "players": [
+    "陳威廷",
+    "陳映嘉"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
    "id": "manual:58",
    "date": "2026-12-17",
    "time": "10:30",
@@ -4767,22 +4783,6 @@
    "players": [
     "林彥丞",
     "陳首廉"
-   ],
-   "pending_opponent": false,
-   "status": "drawn",
-   "candidates": [],
-   "winner": null,
-   "source": "manual"
-  },
-  {
-   "id": "manual:28",
-   "date": "2026-12-22",
-   "time": "14:00",
-   "event": "第2屆霸王賽（非公式戰）",
-   "round": "A組 第4輪",
-   "players": [
-    "陳威廷",
-    "陳映嘉"
    ],
    "pending_opponent": false,
    "status": "drawn",

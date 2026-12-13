@@ -250,6 +250,31 @@ def apply_reschedules(feed, over):
     return feed, suppress
 
 
+def apply_rest(rows, over, already):
+    """公告與手動補登的對局，補套用改期。
+
+    apply_reschedules 只處理操作台那一份，而且在合併與補登之前就跑完了，
+    公告與手動的場次因此從來沒被套用過。它們現在都有對局編號、在改期頁
+    上也登記得成功，但產生賽程檔時沒人去套用，棋士看到的還是舊日期——
+    登記成功卻靜悄悄沒生效，比完全看不到更難發現。
+    """
+    n = 0
+    for p in rows:
+        pid = p.get('id')
+        if not pid or pid in already:
+            continue
+        o = over.get(pid)
+        if not o:
+            continue
+        p['date'] = str(o['new_date'])
+        if o.get('new_time'):
+            p['time'] = o['new_time']
+        n += 1
+    if n:
+        print('已套用 %d 筆改期（公告與手動補登）' % n)
+    return rows
+
+
 def merge(announced, feed, suppress=None):
     """合併兩個來源。以（日期, 棋士）為鍵比對對手；衝突者剔除並回報。
 
@@ -454,13 +479,17 @@ def main():
     # ---- 第二來源（選配）----
     feed_url = os.environ.get('PAIRINGS_FEED', '').strip()
     conflicts = []
+    # 改期資料提前讀：公告與手動補登的場次也要套用，留到最後補一輪。
+    # 讀不到時回空字典，不會中斷流程。
+    over = fetch_reschedules(os.environ.get('SUPABASE_URL', ''),
+                             os.environ.get('SUPABASE_ANON_KEY', ''))
+    applied = set()
     if feed_url:
         try:
             feed = unwrap_feed(json.loads(get(feed_url)))
             rows = feed.get('pairings') or []
-            over = fetch_reschedules(os.environ.get('SUPABASE_URL', ''),
-                                     os.environ.get('SUPABASE_ANON_KEY', ''))
             rows, suppress = apply_reschedules(rows, over)
+            applied = {p.get('id') for p in rows if p.get('id') in over}
             pairs, conflicts = merge(pairs, rows, suppress)
             print('\n已與賽程操作台比對：合併後 %d 組，不一致 %d 組'
                   % (len(pairs), len(conflicts)))
@@ -478,6 +507,9 @@ def main():
     # 手動補登的場次最後再加：官方兩個來源都合併完了，才知道哪幾盤已經有了
     pairs = add_manual(pairs, fetch_manual(os.environ.get('SUPABASE_URL', ''),
                                            os.environ.get('SUPABASE_ANON_KEY', '')))
+
+    # 公告與手動補登的改期，到這裡才補套用
+    pairs = apply_rest(pairs, over, applied)
 
     pairs.sort(key=lambda p: (p['date'], p['time']))
     out = {
