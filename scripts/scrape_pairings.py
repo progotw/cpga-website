@@ -132,7 +132,7 @@ def fetch_manual(url, key):
     try:
         req = urllib.request.Request(
             url.rstrip('/') + '/rest/v1/manual_pairings'
-            '?select=date,time,event,round,players,note&order=date',
+            '?select=id,date,time,event,round,players,note&order=date',
             headers={'apikey': key, 'Authorization': 'Bearer ' + key,
                      'Accept': 'application/json'})
         return json.loads(urllib.request.urlopen(req, timeout=30).read().decode('utf-8'))
@@ -166,8 +166,11 @@ def add_manual(rows, manual):
             skipped += 1
             continue
         have.add((date, names))
+        # 編號給改期功能用：reschedule.html 會跳過沒有編號的場次，
+        # 沒有這一行，手動補登的對局就改不了期。用資料庫主鍵，
+        # 改期紀錄才不會因為重新抓取而對不上。
         rows.append({
-            'id': '',
+            'id': ('manual:%s' % m['id']) if m.get('id') is not None else '',
             'date': date,
             'time': m.get('time') or '',
             'event': m.get('event') or '',
