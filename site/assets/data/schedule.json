@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-13T03:39:26+08:00",
+  "generated": "2026-12-13T12:02:32+08:00",
   "source": "海峰棋院公開行事曆",
   "range": {
     "from": "2026-12-13",
     "to": "2027-02-10"
   },
-  "count": 18,
+  "count": 21,
   "events": [
     {
       "date": "2026-12-13",
@@ -255,6 +255,26 @@
       ]
     },
     {
+      "date": "2027-01-04",
+      "weekday": 0,
+      "title": "海峰盃初賽",
+      "name": "海峰盃初賽",
+      "round": "",
+      "series": "海峰盃初賽",
+      "series_slot": 6,
+      "sessions": [],
+      "time": null,
+      "time_inferred": false,
+      "end_time": null,
+      "all_day": true,
+      "end_date": "2027-01-05",
+      "location": "",
+      "link": "https://www.google.com/calendar/event?eid=NW10YTZ1ODZ2YzRkOGc3cGczMHJ0Nm1odmMgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
+      "calendars": [
+        "海峰棋院公開行事曆"
+      ]
+    },
+    {
       "date": "2027-01-09",
       "weekday": 5,
       "title": "臺灣日本精銳交流日 第1~2輪 (上下午)",
@@ -364,6 +384,26 @@
       ]
     },
     {
+      "date": "2027-01-18",
+      "weekday": 0,
+      "title": "海峰盃64強(左半區)",
+      "name": "海峰盃",
+      "round": "64強(左半區)",
+      "series": "海峰盃",
+      "series_slot": 7,
+      "sessions": [],
+      "time": null,
+      "time_inferred": false,
+      "end_time": null,
+      "all_day": true,
+      "end_date": "2027-01-19",
+      "location": "",
+      "link": "https://www.google.com/calendar/event?eid=MGcwOXJjOXJwcDJ0czRqczEycjVmZG41N2UgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
+      "calendars": [
+        "海峰棋院公開行事曆"
+      ]
+    },
+    {
       "date": "2027-01-21",
       "weekday": 3,
       "title": "第26屆中環天元循環圈第2輪",
@@ -379,6 +419,26 @@
       "end_date": "2027-01-22",
       "location": "",
       "link": "https://www.google.com/calendar/event?eid=Mmw2Y2RsdGdvY2s1ZzA5Y3YxOWZzdjB2OTkgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
+      "calendars": [
+        "海峰棋院公開行事曆"
+      ]
+    },
+    {
+      "date": "2027-01-25",
+      "weekday": 0,
+      "title": "海峰盃64強(右半區)",
+      "name": "海峰盃",
+      "round": "64強(右半區)",
+      "series": "海峰盃",
+      "series_slot": 7,
+      "sessions": [],
+      "time": null,
+      "time_inferred": false,
+      "end_time": null,
+      "all_day": true,
+      "end_date": "2027-01-26",
+      "location": "",
+      "link": "https://www.google.com/calendar/event?eid=NmExOXBxbmg0Y3F0cXBzdmticmxic2xoc28gNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
       "calendars": [
         "海峰棋院公開行事曆"
       ]
