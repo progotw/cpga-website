@@ -449,8 +449,11 @@
       });
       state.textContent = '';
       btn.disabled = false;
-      say('', '已新增。<strong>要按首頁的「更新賽程」</strong>棋士那邊才會出現；' +
-            '系統不會自動通知當事人。');
+      say('', '已新增。<strong>還要做三件事：</strong><br>' +
+            '1. 按首頁的「更新賽程」<br>' +
+            '2. 確認 Google 日曆上有這一天，' +
+            '<strong>沒有的話 LINE 機器人不會提醒</strong><br>' +
+            '3. 通知兩位棋士');
     }).catch(function (err) {
       btn.disabled = false;
       state.textContent = '新增失敗：' + A.message(err);
@@ -477,7 +480,10 @@
         if (r.error) throw r.error;
         delete over[id];
         render();
-        say('', '已取消改期，回到原訂日期。<strong>要按首頁的「更新賽程」</strong>' + '棋士那邊才會同步。');
+        say('', '已取消改期，回到原訂日期。<strong>還要做三件事：</strong><br>' +
+          '1. 按首頁的「更新賽程」<br>' +
+          '2. 把 Google 日曆改回原訂日期<br>' +
+          '3. 通知兩位棋士');
       }).catch(function (err) {
         state.textContent = '';
         btn.disabled = false;
@@ -508,8 +514,13 @@
         /* 留著展開，不然存完畫面一收，看不到改成什麼 */
         var keep = openKeys(); keep['p:' + id] = 1;
         render(keep);
-        say('', '已登錄改期。<strong>要按首頁的「更新賽程」</strong>棋士那邊才會' +
-          '看到新日期，不按的話要等明天自動更新。另外請以電話或訊息通知當事棋士。');
+        /* 做成清單而不是一段話：這三件漏任何一件，棋士就會在錯的日子
+           到場或錯過對局，而且三件都不是系統能代勞的。 */
+        say('', '已登錄改期。<strong>還要做三件事：</strong><br>' +
+          '1. 按首頁的「更新賽程」（不按要等明天自動更新）<br>' +
+          '2. 到 Google 日曆把這場移到新日期，' +
+          '<strong>不改的話 LINE 機器人當天不會提醒</strong><br>' +
+          '3. 以電話或訊息通知兩位棋士');
       })
       .catch(function (err) {
         state.textContent = '';
