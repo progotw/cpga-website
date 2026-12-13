@@ -1,29 +1,31 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-13T19:12:08+08:00",
+  "generated": "2026-12-14T03:04:23+08:00",
   "source": "海峰棋院公開行事曆",
   "range": {
-    "from": "2026-12-13",
-    "to": "2027-02-10"
+    "from": "2026-12-14",
+    "to": "2027-02-11"
   },
-  "count": 21,
+  "count": 22,
   "events": [
     {
-      "date": "2026-12-13",
-      "weekday": 6,
-      "title": "業餘配對賽，公證：秦世敏",
-      "name": "業餘配對賽",
-      "round": "",
-      "series": "業餘配對賽",
-      "series_slot": 5,
-      "sessions": [],
-      "time": null,
-      "time_inferred": false,
+      "date": "2026-12-14",
+      "weekday": 0,
+      "title": "霸王賽第4輪補賽：陳威廷vs.陳映嘉(上午)公證：周平強",
+      "name": "霸王賽",
+      "round": "第4輪補賽：陳威廷vs.陳映嘉",
+      "series": "霸王賽",
+      "series_slot": 6,
+      "sessions": [
+        "10:00"
+      ],
+      "time": "10:00",
+      "time_inferred": true,
       "end_time": null,
       "all_day": true,
-      "end_date": "2026-12-14",
+      "end_date": "2026-12-15",
       "location": "",
-      "link": "https://www.google.com/calendar/event?eid=N205NWZsdTgyZHZlMmc1NzVrbTJ1cmVocXUgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
+      "link": "https://www.google.com/calendar/event?eid=MDljdmR2czdiZTJ0dDRmNDMwbXJvbjdjMXEgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
       "calendars": [
         "海峰棋院公開行事曆"
       ]
@@ -459,6 +461,26 @@
       "end_date": "2027-01-29",
       "location": "",
       "link": "https://www.google.com/calendar/event?eid=MGo2N2F2M2VidGcyaTB2cHN1b3FramFtODcgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
+      "calendars": [
+        "海峰棋院公開行事曆"
+      ]
+    },
+    {
+      "date": "2027-02-11",
+      "weekday": 3,
+      "title": "第26屆中環天元循環圈第4輪",
+      "name": "第26屆中環天元循環圈第4輪",
+      "round": "",
+      "series": "第26屆中環天元循環圈第4輪",
+      "series_slot": 5,
+      "sessions": [],
+      "time": null,
+      "time_inferred": false,
+      "end_time": null,
+      "all_day": true,
+      "end_date": "2027-02-12",
+      "location": "",
+      "link": "https://www.google.com/calendar/event?eid=MnQ3bnVxNjI2N2ZhZW9pOWozMTY5bDhhYTMgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
       "calendars": [
         "海峰棋院公開行事曆"
       ]
