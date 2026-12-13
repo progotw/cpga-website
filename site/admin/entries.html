@@ -249,12 +249,13 @@
   function rosterHtml(list) {
     if (!list.length) return '<p class="muted mb-0 mt-2" style="font-size:.9rem">目前沒有人報名。</p>';
     return '<div class="mt-2" style="overflow-x:auto"><table class="table"><thead><tr>' +
-      '<th>#</th><th>姓名</th><th>報名時間</th><th>備註</th><th>狀態</th>' +
+      '<th>#</th><th>姓名</th><th>報名時間</th><th>來源</th><th>備註</th><th>狀態</th>' +
       '</tr></thead><tbody>' +
       list.map(function (e, i) {
         return '<tr><td>' + (i + 1) + '</td>' +
           '<td>' + esc(e.display_name) + '</td>' +
           '<td>' + esc(new Date(e.created_at).toLocaleString('zh-TW')) + '</td>' +
+          '<td>' + (e.by_admin ? '秘書處代填' : '棋士自行報名') + '</td>' +
           '<td>' + esc(e.note || '') + '</td>' +
           '<td>' + (e.withdrawn ? '已取消' : '報名中') + '</td></tr>';
       }).join('') +
@@ -263,7 +264,7 @@
 
   function fetchRoster(id) {
     return A.client.from('entries')
-      .select('display_name,player_id,note,withdrawn,created_at')
+      .select('id,display_name,player_id,note,withdrawn,created_at,by_admin')
       .eq('tournament_id', id)
       .order('created_at', { ascending: true })
       .then(function (res) {
@@ -274,13 +275,15 @@
 
   function downloadCsv(title, list, order) {
     var head = ['序號', '姓名', '段位', '生日', FEE_YEAR + '對局費', FEE_YEAR + '對局費排名',
-                '報名時間', '備註', '棋士id'];
+                '報名時間', '來源', '備註', '棋士id'];
     var cell = function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; };
     var lines = [head.map(cell).join(',')];
     sortRoster(joinRoster(list), order).forEach(function (e, i) {
       lines.push([i + 1, e.name, e.rank, e.birthLabel,
         e.fee || '', e.feeRank || '',
-        new Date(e.created_at).toLocaleString('zh-TW'), e.note, e.id].map(cell).join(','));
+        new Date(e.created_at).toLocaleString('zh-TW'),
+        e.by_admin ? '秘書處代填' : '棋士自行報名',
+        e.note, e.id].map(cell).join(','));
     });
     /* BOM：Excel 沒有它會把 UTF-8 中文讀成亂碼 */
     var blob = new Blob(['﻿' + lines.join('\r\n') + '\r\n'],
@@ -324,6 +327,25 @@
     });
   }
 
+  /* ---- 棋士 id → 帳號 id ----
+     代為報名時若那位棋士有帳號，就把 user_id 一起寫進去，
+     他自己登入後才看得到這一筆、也才能自行取消。沒帳號的留空。
+     139 位裡目前只有 56 位有帳號，所以留空是常態，不是錯誤。 */
+  var accounts = null;
+
+  function loadAccounts() {
+    if (accounts) return Promise.resolve(accounts);
+    return A.client.from('profiles').select('id,player_id')
+      .then(function (r) {
+        if (r.error) throw r.error;
+        accounts = {};
+        (r.data || []).forEach(function (p) {
+          if (p.player_id) accounts[p.player_id] = p.id;
+        });
+        return accounts;
+      });
+  }
+
   function joinRoster(list) {
     var byId = {}, byName = {};
     players.forEach(function (p) { byId[p.id] = p; byName[p.name] = p; });
@@ -344,6 +366,7 @@
         fee: x.fee[pid] || 0,
         feeRank: x.feeRank[pid] || 0,
         matched: !!p,
+        by_admin: !!e.by_admin,
         note: e.note || '',
         created_at: e.created_at
       };
@@ -397,6 +420,7 @@
     return '<div class="mt-2">' +
       '<p class="muted mb-0" style="font-size:.86rem">' +
         '共 ' + miss.length + ' 位尚未報名，依本年度出賽局數排序。' +
+        '不會自己上線的棋士，問過本人之後按「加入名單」代為報名。' +
         (miss.every(function (p) { return p.live; })
           ? '局數即時取自海峰成績系統。'
           : '成績系統連線失敗，局數是每月抓取的版本，可能不是最新。') +
@@ -407,10 +431,14 @@
       (miss.length
         ? '<div style="overflow-x:auto"><table class="table"><thead><tr>' +
             '<th>#</th><th>棋士</th><th>段位</th><th>本年度局數</th><th>去年度局數</th>' +
+            '<th>代為報名</th>' +
           '</tr></thead><tbody>' +
           miss.map(function (p, i) {
             return '<tr><td>' + (i + 1) + '</td><td>' + esc(p.name) + '</td>' +
-              '<td>' + esc(p.rank) + '</td><td>' + p.now + '</td><td>' + p.prev + '</td></tr>';
+              '<td>' + esc(p.rank) + '</td><td>' + p.now + '</td><td>' + p.prev + '</td>' +
+              '<td><button class="btn btn-ghost btn-sm" data-act="enroll" ' +
+                'data-pid="' + esc(p.id) + '" data-pname="' + esc(p.name) + '">' +
+                '加入名單</button></td></tr>';
           }).join('') + '</tbody></table></div>'
         : '<p class="muted mb-0">沒有符合條件的棋士。</p>') +
     '</div>';
@@ -513,6 +541,58 @@
         box.setAttribute('data-tid', id);
         state.textContent = '';
       }).catch(function (err) { state.textContent = ''; say('error', A.message(err)); });
+
+    } else if (act === 'enroll') {
+      /* 秘書處代為報名。
+         年長的棋士多半不會自己上線，名單只收線上報名會缺一大半，
+         所以在「尚未報名」那張表上直接加得進去。
+         有帳號的連 user_id 一起寫，他登入後看得到也改得了；
+         沒帳號的留空，純粹是後台的一筆紀錄。 */
+      var pid = btn.getAttribute('data-pid');
+      var pname = btn.getAttribute('data-pname');
+      if (!confirm('要把「' + pname + '」加進報名名單嗎？\n\n'
+        + '這一筆會標示為秘書處代填，名單上分得出來。')) return;
+
+      var label = btn.textContent;
+      btn.disabled = true; btn.textContent = '加入中…';
+      var linked = false;
+
+      loadAccounts().then(function (acc) {
+        linked = !!acc[pid];
+        return fetchRoster(id).then(function (list) {
+          /* 已經有一筆但取消掉了：改回報名中，不要再插一筆——
+             一場一人只能一筆，硬插會被唯一索引擋下。
+             取消過的本來就會出現在「尚未報名」這張表上。 */
+          var old = list.filter(function (e) {
+            return (pid && e.player_id === pid)
+              || (!e.player_id && e.display_name === pname);
+          })[0];
+          if (old) {
+            return A.client.from('entries')
+              .update({ withdrawn: false, by_admin: true, player_id: pid })
+              .eq('id', old.id);
+          }
+          return A.client.from('entries').insert({
+            tournament_id: id,
+            user_id: acc[pid] || null,
+            player_id: pid,
+            display_name: pname,
+            by_admin: true
+          });
+        });
+      }).then(function (res) {
+        if (res.error) throw res.error;
+        counts[id] = (counts[id] || 0) + 1;
+        var rb = card.querySelector('button[data-act="roster"]');
+        if (rb) rb.textContent = '報名名單（' + counts[id] + '）';
+        var tr = btn.closest('tr');
+        if (tr && tr.parentNode) tr.parentNode.removeChild(tr);
+        say('', '已將 ' + pname + ' 加入名單。'
+          + (linked ? '' : '（這位還沒有帳號，只會留在後台名單。）'));
+      }).catch(function (err) {
+        btn.disabled = false; btn.textContent = label;
+        say('error', '加入失敗：' + A.message(err));
+      });
 
     } else if (act === 'copy') {
       var ta = card.querySelector('[data-promo]');
