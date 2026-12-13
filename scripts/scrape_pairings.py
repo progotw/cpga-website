@@ -27,7 +27,7 @@ JSON，格式見 docs/賽程資料交換規格.md），會與公告解析的結�
     python scripts/scrape_pairings.py site
     PAIRINGS_FEED=https://… python scripts/scrape_pairings.py site
 """
-import os, sys, io, re, json, time, html, datetime
+import os, sys, io, re, json, time, html, datetime, hashlib
 import urllib.request, urllib.error
 
 UA = {'User-Agent': 'CPGA-site-builder/1.1 (+https://cpga.org.tw; CPGA official site data sync)'}
@@ -349,12 +349,35 @@ def merge(announced, feed, suppress=None):
             seen_pair.add(day_key(r))
         merged.append(r)
 
+    # 公告沒有天然的對局編號，但改期功能要靠編號指定是哪一盤，
+    # 沒有就整筆被 reschedule.html 跳過，根本改不了期。所以自己湊一組。
+    #
+    # 刻意不含日期與時間：改期改的就是那兩項，含進去編號會跟著變，
+    # 之前登記的改期紀錄就對不上了。賽事＋輪次＋兩位棋士實務上
+    # 足以識別一盤棋（2026-12 全部 136 筆公告對局，零碰撞）。
+    def ann_id(r):
+        raw = '\x1f'.join((r.get('event', ''), r.get('round', ''),
+                           '/'.join(sorted(r['players']))))
+        return 'ann:' + hashlib.sha1(raw.encode('utf-8')).hexdigest()[:12]
+
     # 公告：操作台已經有的就不重複收
+    seen_ann = set()
     for r in clean(ann_rows):
         k = day_key(r)
         if k in seen_pair:
             continue
         seen_pair.add(k)
+        aid = ann_id(r)
+        if aid in seen_ann:
+            # 兩筆湊出同一個編號時寧可不給。給錯比沒有更糟——
+            # 改期會套用到另一盤棋上，而且不會有人發現。
+            print('公告對局編號重複，這筆不給編號（改不了期）：%s %s %s'
+                  % (r.get('date', ''), r.get('event', ''),
+                     '、'.join(r['players'])))
+            r['id'] = ''
+        else:
+            seen_ann.add(aid)
+            r['id'] = aid
         merged.append(r)
 
     merged.sort(key=lambda p: (p['date'], p['time']))
