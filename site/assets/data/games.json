@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-13T04:29:04+00:00",
+ "generated": "2026-12-13T10:53:04+00:00",
  "source": "海峰棋院 賽事",
  "source_url": "https://www.haifong.org",
  "count": 80,
@@ -368,7 +368,7 @@
   {
    "category": "職業賽",
    "name": "海峰盃",
-   "period": "2026.01.02~2009.11.19",
+   "period": "2027.01.04~2009.11.19",
    "champLabel": "2026冠軍",
    "champion": "林君諺",
    "note": "二連霸",

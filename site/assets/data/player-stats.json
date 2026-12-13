@@ -1,12 +1,12 @@
 {
  "schema_version": 1,
- "generated": "2026-12-13T12:29:26+08:00",
+ "generated": "2026-12-13T18:53:41+08:00",
  "generated_label": "(12/13更新)",
  "source": "海峰棋院 成績系統（公開對局紀錄）",
  "note": "國內＝台灣職業賽、國際＝世界賽；last_year 為前一年全部對局。players 的鍵是海峰棋士頁網址上的棋士編號。",
  "year": 2026,
  "last_year": 2025,
- "count": 139,
+ "count": 146,
  "players": {
   "524D63AB167F4AC82887FD1660977B3E": {
    "name": "周俊勛",
@@ -3328,6 +3328,174 @@
     "loss": 6,
     "rate": 14.3,
     "text": "1勝6負　勝率14.3%"
+   },
+   "international": {
+    "games": 0,
+    "win": 0,
+    "loss": 0,
+    "rate": 0.0,
+    "text": "0勝0負　勝率0%"
+   },
+   "last_year": {
+    "games": 0,
+    "win": 0,
+    "loss": 0,
+    "rate": 0.0,
+    "text": "0勝0負　勝率0%"
+   }
+  },
+  "326B3AE7C8188CCE32397D08A8B73B9F": {
+   "name": "陳天宸",
+   "domestic": {
+    "games": 0,
+    "win": 0,
+    "loss": 0,
+    "rate": 0.0,
+    "text": "0勝0負　勝率0%"
+   },
+   "international": {
+    "games": 0,
+    "win": 0,
+    "loss": 0,
+    "rate": 0.0,
+    "text": "0勝0負　勝率0%"
+   },
+   "last_year": {
+    "games": 0,
+    "win": 0,
+    "loss": 0,
+    "rate": 0.0,
+    "text": "0勝0負　勝率0%"
+   }
+  },
+  "1C6FAEB73621CACF9673D47672FD3B81": {
+   "name": "楊淞賁",
+   "domestic": {
+    "games": 0,
+    "win": 0,
+    "loss": 0,
+    "rate": 0.0,
+    "text": "0勝0負　勝率0%"
+   },
+   "international": {
+    "games": 0,
+    "win": 0,
+    "loss": 0,
+    "rate": 0.0,
+    "text": "0勝0負　勝率0%"
+   },
+   "last_year": {
+    "games": 0,
+    "win": 0,
+    "loss": 0,
+    "rate": 0.0,
+    "text": "0勝0負　勝率0%"
+   }
+  },
+  "92421900711167ABDCB938C98F5C96A9": {
+   "name": "黃名棻",
+   "domestic": {
+    "games": 5,
+    "win": 3,
+    "loss": 2,
+    "rate": 60.0,
+    "text": "3勝2負　勝率60%"
+   },
+   "international": {
+    "games": 0,
+    "win": 0,
+    "loss": 0,
+    "rate": 0.0,
+    "text": "0勝0負　勝率0%"
+   },
+   "last_year": {
+    "games": 3,
+    "win": 1,
+    "loss": 2,
+    "rate": 33.3,
+    "text": "1勝2負　勝率33.3%"
+   }
+  },
+  "F482DBD8CFC347F406A5727B705CFC10": {
+   "name": "楊昕潔",
+   "domestic": {
+    "games": 0,
+    "win": 0,
+    "loss": 0,
+    "rate": 0.0,
+    "text": "0勝0負　勝率0%"
+   },
+   "international": {
+    "games": 0,
+    "win": 0,
+    "loss": 0,
+    "rate": 0.0,
+    "text": "0勝0負　勝率0%"
+   },
+   "last_year": {
+    "games": 0,
+    "win": 0,
+    "loss": 0,
+    "rate": 0.0,
+    "text": "0勝0負　勝率0%"
+   }
+  },
+  "976F44379E0BE5ACE5A3DB28EC858B6F": {
+   "name": "蔡品倩",
+   "domestic": {
+    "games": 0,
+    "win": 0,
+    "loss": 0,
+    "rate": 0.0,
+    "text": "0勝0負　勝率0%"
+   },
+   "international": {
+    "games": 0,
+    "win": 0,
+    "loss": 0,
+    "rate": 0.0,
+    "text": "0勝0負　勝率0%"
+   },
+   "last_year": {
+    "games": 0,
+    "win": 0,
+    "loss": 0,
+    "rate": 0.0,
+    "text": "0勝0負　勝率0%"
+   }
+  },
+  "BBB0E9B49083FA22B1EE7A94A42D94C0": {
+   "name": "林秉寬",
+   "domestic": {
+    "games": 0,
+    "win": 0,
+    "loss": 0,
+    "rate": 0.0,
+    "text": "0勝0負　勝率0%"
+   },
+   "international": {
+    "games": 0,
+    "win": 0,
+    "loss": 0,
+    "rate": 0.0,
+    "text": "0勝0負　勝率0%"
+   },
+   "last_year": {
+    "games": 0,
+    "win": 0,
+    "loss": 0,
+    "rate": 0.0,
+    "text": "0勝0負　勝率0%"
+   }
+  },
+  "FC516B03235C63EABB357B83E215D9FA": {
+   "name": "謝知勵",
+   "domestic": {
+    "games": 0,
+    "win": 0,
+    "loss": 0,
+    "rate": 0.0,
+    "text": "0勝0負　勝率0%"
    },
    "international": {
     "games": 0,

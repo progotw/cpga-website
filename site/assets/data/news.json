@@ -1,10 +1,19 @@
 {
  "schema_version": 1,
- "generated": "2026-12-13T04:29:04+00:00",
+ "generated": "2026-12-13T10:53:04+00:00",
  "source": "海峰棋院 最新消息",
  "source_url": "https://www.haifong.org/news",
  "count": 120,
  "items": [
+  {
+   "id": "D50A12B0F3B5E0CAB6F6915A2CCF3D80",
+   "date": "2026-12-13",
+   "catLabel": "比賽訊息",
+   "cat": "match",
+   "title": "第19屆海峰盃職業圍棋賽簡章",
+   "url": "https://www.haifong.org/news/content/D50A12B0F3B5E0CAB6F6915A2CCF3D80",
+   "local": true
+  },
   {
    "id": "CCF57A82E6D4CDA62C1155455811159B",
    "date": "2026-12-09",
@@ -19,7 +28,7 @@
    "date": "2026-12-09",
    "catLabel": "比賽訊息",
    "cat": "match",
-   "title": "第2屆龍星賽【本賽】結果",
+   "title": "第2屆龍星賽【本賽】棋譜&結果",
    "url": "https://www.haifong.org/news/content/FA128D2FAAFDAB34223097CD58C0F25F",
    "local": true
   },
@@ -1074,15 +1083,6 @@
    "cat": "notice",
    "title": "第12屆健喬盃女子圍棋最強戰  簡章",
    "url": "https://www.haifong.org/news/content/82E64FEF60451C64BFE986CE4A16EB1B",
-   "local": true
-  },
-  {
-   "id": "14A3B1197494D429F7043F863B5BDD88",
-   "date": "2026-07-08",
-   "catLabel": "比賽訊息",
-   "cat": "match",
-   "title": "【院生組 職棋甄選 - 總成績 / 陳天宸、楊淞賁晉升新科職棋】",
-   "url": "https://www.haifong.org/news/content/14A3B1197494D429F7043F863B5BDD88",
    "local": true
   }
  ]
