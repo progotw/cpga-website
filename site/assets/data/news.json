@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-13T10:53:04+00:00",
+ "generated": "2026-12-13T11:12:08+00:00",
  "source": "海峰棋院 最新消息",
  "source_url": "https://www.haifong.org/news",
  "count": 120,
@@ -12,6 +12,15 @@
    "cat": "match",
    "title": "第19屆海峰盃職業圍棋賽簡章",
    "url": "https://www.haifong.org/news/content/D50A12B0F3B5E0CAB6F6915A2CCF3D80",
+   "local": true
+  },
+  {
+   "id": "9D078A0E60D908AE2782940EEDC8EFC7",
+   "date": "2026-12-13",
+   "catLabel": "比賽訊息",
+   "cat": "match",
+   "title": "【2026配對賽臺灣代表選拔賽】林曉彤／賴宥丞生日當天奪冠，取得國際組代表權！",
+   "url": "https://www.haifong.org/news/content/9D078A0E60D908AE2782940EEDC8EFC7",
    "local": true
   },
   {
@@ -1074,15 +1083,6 @@
    "cat": "match",
    "title": "【社會組 職棋甄選初賽 - 第一日成績】",
    "url": "https://www.haifong.org/news/content/A751530BFF2205660098641160A29483",
-   "local": true
-  },
-  {
-   "id": "82E64FEF60451C64BFE986CE4A16EB1B",
-   "date": "2026-07-13",
-   "catLabel": "公告",
-   "cat": "notice",
-   "title": "第12屆健喬盃女子圍棋最強戰  簡章",
-   "url": "https://www.haifong.org/news/content/82E64FEF60451C64BFE986CE4A16EB1B",
    "local": true
   }
  ]
