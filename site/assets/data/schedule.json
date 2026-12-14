@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-14T11:46:56+08:00",
+  "generated": "2026-12-14T13:14:44+08:00",
   "source": "海峰棋院公開行事曆",
   "range": {
     "from": "2026-12-14",
@@ -372,11 +372,11 @@
     {
       "date": "2027-01-15",
       "weekday": 4,
-      "title": "年度頒獎典禮(大直典華繁華似錦)",
-      "name": "年度頒獎典禮(大直典華繁華似錦)",
+      "title": "年度頒獎典禮(大直典華)",
+      "name": "年度頒獎典禮(大直典華)",
       "round": "",
-      "series": "年度頒獎典禮(大直典華繁華似錦)",
-      "series_slot": 31,
+      "series": "年度頒獎典禮(大直典華)",
+      "series_slot": 28,
       "sessions": [],
       "time": null,
       "time_inferred": false,
