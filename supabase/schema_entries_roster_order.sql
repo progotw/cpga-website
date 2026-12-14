@@ -3,7 +3,7 @@
 -- 兩種：
 --   rank  依段位，同段位依年齡（長者在前）。一般賽事用這個。
 --   fee   依該年度「採計」獎金排名。海峰盃、快棋爭霸戰、龍星賽這類
---         「第一場對手安排依對局金收入排行決定」的賽事用這個。
+--         「第一場對手安排依對局獎金收入排行決定」的賽事用這個（簡章原文）。
 --         用採計而不是總額：總額含限制賽與女子賽，和院方榜單的名次對不上。
 --         名次直接取 ranks->'counted'->>'rank'，那是 fetch_fees.py 照院方
 --         榜單算好的，並列的處理方式跟著榜單走，這裡不要自己重算。
@@ -26,9 +26,9 @@ alter table public.tournaments
   check (roster_order in ('rank', 'fee'));
 
 comment on column public.tournaments.roster_order is
-  'rank＝依段位（同段位依年齡）；fee＝依對局金收入排名。';
+  'rank＝依段位（同段位依年齡）；fee＝依採計獎金收入排名。';
 comment on column public.tournaments.roster_fee_year is
-  'roster_order 為 fee 時要用哪一年的對局金。跨年度的賽事一定要填。';
+  'roster_order 為 fee 時要用哪一年的獎金。跨年度的賽事一定要填。';
 
 
 create or replace function public.tournament_roster(p_tournament bigint)
