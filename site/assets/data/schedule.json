@@ -1,35 +1,13 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-14T13:18:56+08:00",
+  "generated": "2026-12-15T04:53:12+08:00",
   "source": "海峰棋院公開行事曆",
   "range": {
-    "from": "2026-12-14",
-    "to": "2027-02-11"
+    "from": "2026-12-15",
+    "to": "2027-02-12"
   },
-  "count": 22,
+  "count": 21,
   "events": [
-    {
-      "date": "2026-12-14",
-      "weekday": 0,
-      "title": "霸王賽第4輪補賽：陳威廷vs.陳映嘉(上午)公證：周平強",
-      "name": "霸王賽",
-      "round": "第4輪補賽：陳威廷vs.陳映嘉",
-      "series": "霸王賽",
-      "series_slot": 15,
-      "sessions": [
-        "10:00"
-      ],
-      "time": "10:00",
-      "time_inferred": true,
-      "end_time": null,
-      "all_day": true,
-      "end_date": "2026-12-15",
-      "location": "",
-      "link": "https://www.google.com/calendar/event?eid=MDljdmR2czdiZTJ0dDRmNDMwbXJvbjdjMXEgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
-      "calendars": [
-        "海峰棋院公開行事曆"
-      ]
-    },
     {
       "date": "2026-12-17",
       "weekday": 3,
