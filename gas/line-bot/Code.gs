@@ -307,8 +307,14 @@ function matchLines(m, brief) {
     });
   }
   if (m.location) lines.push('　地點：' + m.location);
+  // 公證每場都要有，沒指派時留著待辦提醒秘書處。
   lines.push('　公證：' + (m.notary || TODO));
-  lines.push('　記譜：' + (m.recorder || TODO));
+  /* 記譜大多數對局都沒有。一律顯示「（尚未填寫）」的話，每一則訊息都掛著
+     一行待辦，反而看不出哪幾場是真的還沒指派。沒寫就整行不顯示。
+     標題寫「記譜：無」是明講沒有，同樣不必佔一行。 */
+  if (m.recorder && !/^(無|沒有|不記譜|免)$/.test(m.recorder)) {
+    lines.push('　記譜：' + m.recorder);
+  }
   return lines;
 }
 
