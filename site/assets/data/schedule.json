@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-14T03:04:23+08:00",
+  "generated": "2026-12-14T10:13:26+08:00",
   "source": "海峰棋院公開行事曆",
   "range": {
     "from": "2026-12-14",
@@ -15,7 +15,7 @@
       "name": "霸王賽",
       "round": "第4輪補賽：陳威廷vs.陳映嘉",
       "series": "霸王賽",
-      "series_slot": 6,
+      "series_slot": 15,
       "sessions": [
         "10:00"
       ],
@@ -36,8 +36,8 @@
       "title": "韓國國家隊交流賽1、2輪(上午10:30、下午)公證:夏大銘",
       "name": "韓國國家隊交流賽",
       "round": "1、2輪",
-      "series": "韓國國家隊交流賽",
-      "series_slot": 7,
+      "series": "韓國交流賽",
+      "series_slot": 16,
       "sessions": [
         "10:30",
         "14:00"
@@ -59,8 +59,8 @@
       "title": "韓國國家隊交流賽3、4輪(上、下午)公證:夏大銘",
       "name": "韓國國家隊交流賽",
       "round": "3、4輪",
-      "series": "韓國國家隊交流賽",
-      "series_slot": 7,
+      "series": "韓國交流賽",
+      "series_slot": 16,
       "sessions": [
         "10:00",
         "14:00"
@@ -82,8 +82,8 @@
       "title": "韓國國家隊交流賽5、6輪(上、下午)公證:夏大銘",
       "name": "韓國國家隊交流賽",
       "round": "5、6輪",
-      "series": "韓國國家隊交流賽",
-      "series_slot": 7,
+      "series": "韓國交流賽",
+      "series_slot": 16,
       "sessions": [
         "10:00",
         "14:00"
@@ -106,7 +106,7 @@
       "name": "霸王賽",
       "round": "循環圈第1、2輪",
       "series": "霸王賽",
-      "series_slot": 6,
+      "series_slot": 15,
       "sessions": [
         "10:00",
         "14:00"
@@ -129,7 +129,7 @@
       "name": "霸王賽",
       "round": "循環圈第3、4輪",
       "series": "霸王賽",
-      "series_slot": 6,
+      "series_slot": 15,
       "sessions": [
         "10:00",
         "14:00"
@@ -152,7 +152,7 @@
       "name": "霸王賽",
       "round": "循環圈第5、6輪",
       "series": "霸王賽",
-      "series_slot": 6,
+      "series_slot": 15,
       "sessions": [
         "10:00",
         "14:00"
@@ -175,7 +175,7 @@
       "name": "霸王賽",
       "round": "循環圈第7輪、加賽",
       "series": "霸王賽",
-      "series_slot": 6,
+      "series_slot": 15,
       "sessions": [
         "10:00",
         "14:00"
@@ -198,7 +198,7 @@
       "name": "北區長青賽(大直典華五樓合翼廳)",
       "round": "",
       "series": "北區長青賽(大直典華五樓合翼廳)",
-      "series_slot": 6,
+      "series_slot": 26,
       "sessions": [],
       "time": null,
       "time_inferred": false,
@@ -215,10 +215,10 @@
       "date": "2026-12-29",
       "weekday": 1,
       "title": "霸王賽外卡、四強(上、下午)公證：夏大銘",
-      "name": "霸王賽外卡、四強",
-      "round": "",
-      "series": "霸王賽外卡、四強",
-      "series_slot": 7,
+      "name": "霸王賽",
+      "round": "外卡、四強",
+      "series": "霸王賽",
+      "series_slot": 15,
       "sessions": [
         "10:00",
         "14:00"
@@ -241,7 +241,7 @@
       "name": "霸王賽",
       "round": "決賽",
       "series": "霸王賽",
-      "series_slot": 6,
+      "series_slot": 15,
       "sessions": [
         "10:00"
       ],
@@ -260,13 +260,15 @@
       "date": "2027-01-04",
       "weekday": 0,
       "title": "海峰盃初賽",
-      "name": "海峰盃初賽",
-      "round": "",
-      "series": "海峰盃初賽",
-      "series_slot": 6,
-      "sessions": [],
-      "time": null,
-      "time_inferred": false,
+      "name": "海峰盃",
+      "round": "初賽",
+      "series": "海峰盃",
+      "series_slot": 10,
+      "sessions": [
+        "11:00"
+      ],
+      "time": "11:00",
+      "time_inferred": true,
       "end_time": null,
       "all_day": true,
       "end_date": "2027-01-05",
@@ -280,10 +282,10 @@
       "date": "2027-01-09",
       "weekday": 5,
       "title": "臺灣日本精銳交流日 第1~2輪 (上下午)",
-      "name": "臺灣日本精銳交流日",
-      "round": "第1~2輪",
-      "series": "臺灣日本精銳交流日",
-      "series_slot": 5,
+      "name": "臺灣日本精銳交流",
+      "round": "日 第1~2輪",
+      "series": "臺日精銳交流",
+      "series_slot": 17,
       "sessions": [
         "10:00",
         "14:00"
@@ -303,10 +305,10 @@
       "date": "2027-01-10",
       "weekday": 6,
       "title": "臺灣日本精銳交流日 第3~4輪 (上下午)(應昌期圍棋教育基金會)",
-      "name": "臺灣日本精銳交流日",
-      "round": "第3~4輪 (應昌期圍棋教育基金會)",
-      "series": "臺灣日本精銳交流日",
-      "series_slot": 5,
+      "name": "臺灣日本精銳交流",
+      "round": "日 第3~4輪 (應昌期圍棋教育基金會)",
+      "series": "臺日精銳交流",
+      "series_slot": 17,
       "sessions": [
         "10:00",
         "14:00"
@@ -326,10 +328,10 @@
       "date": "2027-01-11",
       "weekday": 0,
       "title": "臺灣日本精銳交流日 第5~6輪 (上下午)",
-      "name": "臺灣日本精銳交流日",
-      "round": "第5~6輪",
-      "series": "臺灣日本精銳交流日",
-      "series_slot": 5,
+      "name": "臺灣日本精銳交流",
+      "round": "日 第5~6輪",
+      "series": "臺日精銳交流",
+      "series_slot": 17,
       "sessions": [
         "10:00",
         "14:00"
@@ -349,13 +351,15 @@
       "date": "2027-01-14",
       "weekday": 3,
       "title": "第26屆中環天元循環圈第1輪",
-      "name": "第26屆中環天元循環圈第1輪",
-      "round": "",
-      "series": "第26屆中環天元循環圈第1輪",
-      "series_slot": 7,
-      "sessions": [],
-      "time": null,
-      "time_inferred": false,
+      "name": "中環天元循環圈",
+      "round": "第26屆 第1輪",
+      "series": "中環天元",
+      "series_slot": 4,
+      "sessions": [
+        "11:00"
+      ],
+      "time": "11:00",
+      "time_inferred": true,
       "end_time": null,
       "all_day": true,
       "end_date": "2027-01-15",
@@ -372,7 +376,7 @@
       "name": "年度頒獎典禮(大直典華繁華似錦)",
       "round": "",
       "series": "年度頒獎典禮(大直典華繁華似錦)",
-      "series_slot": 7,
+      "series_slot": 31,
       "sessions": [],
       "time": null,
       "time_inferred": false,
@@ -392,10 +396,12 @@
       "name": "海峰盃",
       "round": "64強(左半區)",
       "series": "海峰盃",
-      "series_slot": 7,
-      "sessions": [],
-      "time": null,
-      "time_inferred": false,
+      "series_slot": 10,
+      "sessions": [
+        "11:00"
+      ],
+      "time": "11:00",
+      "time_inferred": true,
       "end_time": null,
       "all_day": true,
       "end_date": "2027-01-19",
@@ -409,13 +415,15 @@
       "date": "2027-01-21",
       "weekday": 3,
       "title": "第26屆中環天元循環圈第2輪",
-      "name": "第26屆中環天元循環圈第2輪",
-      "round": "",
-      "series": "第26屆中環天元循環圈第2輪",
-      "series_slot": 5,
-      "sessions": [],
-      "time": null,
-      "time_inferred": false,
+      "name": "中環天元循環圈",
+      "round": "第26屆 第2輪",
+      "series": "中環天元",
+      "series_slot": 4,
+      "sessions": [
+        "11:00"
+      ],
+      "time": "11:00",
+      "time_inferred": true,
       "end_time": null,
       "all_day": true,
       "end_date": "2027-01-22",
@@ -432,10 +440,12 @@
       "name": "海峰盃",
       "round": "64強(右半區)",
       "series": "海峰盃",
-      "series_slot": 7,
-      "sessions": [],
-      "time": null,
-      "time_inferred": false,
+      "series_slot": 10,
+      "sessions": [
+        "11:00"
+      ],
+      "time": "11:00",
+      "time_inferred": true,
       "end_time": null,
       "all_day": true,
       "end_date": "2027-01-26",
@@ -449,13 +459,15 @@
       "date": "2027-01-28",
       "weekday": 3,
       "title": "第26屆中環天元循環圈第3輪",
-      "name": "第26屆中環天元循環圈第3輪",
-      "round": "",
-      "series": "第26屆中環天元循環圈第3輪",
+      "name": "中環天元循環圈",
+      "round": "第26屆 第3輪",
+      "series": "中環天元",
       "series_slot": 4,
-      "sessions": [],
-      "time": null,
-      "time_inferred": false,
+      "sessions": [
+        "11:00"
+      ],
+      "time": "11:00",
+      "time_inferred": true,
       "end_time": null,
       "all_day": true,
       "end_date": "2027-01-29",
@@ -469,13 +481,15 @@
       "date": "2027-02-11",
       "weekday": 3,
       "title": "第26屆中環天元循環圈第4輪",
-      "name": "第26屆中環天元循環圈第4輪",
-      "round": "",
-      "series": "第26屆中環天元循環圈第4輪",
-      "series_slot": 5,
-      "sessions": [],
-      "time": null,
-      "time_inferred": false,
+      "name": "中環天元循環圈",
+      "round": "第26屆 第4輪",
+      "series": "中環天元",
+      "series_slot": 4,
+      "sessions": [
+        "11:00"
+      ],
+      "time": "11:00",
+      "time_inferred": true,
       "end_time": null,
       "all_day": true,
       "end_date": "2027-02-12",
