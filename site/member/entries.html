@@ -249,15 +249,17 @@
         x.rank = p ? p.rank : '';
         x.name = p ? p.name : x.display_name;
       });
+      /* 函式已經依年紀排好（長者在前）。這裡只依段位排，不要再動同段位的
+         先後——JavaScript 的 sort 是穩定排序，比較結果相同的會維持原順序，
+         所以同段位的年紀順序留得住。回傳 0 而不是改用姓名比較，正是為此。 */
       list.sort(function (a, b) {
-        var d = RANK.indexOf(a.rank) - RANK.indexOf(b.rank);
-        return d || a.name.localeCompare(b.name, 'zh-Hant');
+        return RANK.indexOf(a.rank) - RANK.indexOf(b.rank);
       });
       /* 一個人一格。串成一長串用「·」隔開的話，換行會從名字和段位
          中間切下去——「林彥丞」斷成兩行、「六段」被推到下一行，
          看起來像是漏了字。格子對齊就不會有這個問題。 */
       box.innerHTML = '<p class="muted mb-0 mt-2" style="font-size:.86rem">' +
-          '目前 <strong>' + list.length + '</strong> 位報名（依段位排列）</p>' +
+          '目前 <strong>' + list.length + '</strong> 位報名（依段位排列，同段位依年齡）</p>' +
         '<div class="mt-1" style="display:grid;gap:2px 14px;font-size:.92rem;' +
           'grid-template-columns:repeat(auto-fill,minmax(112px,1fr))">' +
           list.map(function (x) {
