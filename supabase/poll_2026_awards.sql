@@ -15,10 +15,10 @@ with p as (
   insert into public.polls (title, body, options, opens_at, closes_at,
                             min_picks, max_picks, active)
   values ('2026 年度職業圍棋 MVP 票選',
-          '請選出您心目中 2026 年度的職業圍棋 MVP，限選 1 位。投票至 2026 年 12 月 26 日中午 12:00 截止。',
+          '請選出您心目中 2026 年度的職業圍棋 MVP，限選 1 位。投票至 2026 年 12 月 30 日中午 12:00 截止。',
           '[]'::jsonb,
           now(),
-          '2026-12-26 12:00+08',
+          '2026-12-30 12:00+08',
           1, 1, true)
   returning id
 )
@@ -168,10 +168,10 @@ with p as (
   insert into public.polls (title, body, options, opens_at, closes_at,
                             min_picks, max_picks, active)
   values ('2026 年度最佳新秀票選',
-          '請選出您心目中 2026 年度的最佳新秀，限選 1 位。評選範圍為近 5 年入段之職業棋士（2022 年 1 月 1 日以後入段）。投票至 2026 年 12 月 26 日中午 12:00 截止。',
+          '請選出您心目中 2026 年度的最佳新秀，限選 1 位。評選範圍為近 5 年入段之職業棋士（2022 年 1 月 1 日以後入段）。投票至 2026 年 12 月 30 日中午 12:00 截止。',
           '[]'::jsonb,
           now(),
-          '2026-12-26 12:00+08',
+          '2026-12-30 12:00+08',
           1, 1, true)
   returning id
 )
