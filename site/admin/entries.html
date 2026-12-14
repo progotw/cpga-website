@@ -197,7 +197,7 @@
             '<option value="rank"' + (t.roster_order !== 'fee' ? ' selected' : '') + '>' +
               '依段位，同段位依年齡</option>' +
             '<option value="fee"' + (t.roster_order === 'fee' ? ' selected' : '') + '>' +
-              '依採計獎金收入排名</option>' +
+              '依對局獎金收入排名</option>' +
           '</select>' +
         '</div>' +
         '<div class="field" style="flex:0 0 130px">' +
@@ -207,8 +207,9 @@
         '</div>' +
       '</div>' +
       '<p class="muted mb-0" style="font-size:.84rem">' +
-        '選「依採計獎金收入排名」時<strong>一定要填年度</strong>——跨年度的賽事' +
-        '（例如年底報名、隔年比賽）不填就會抓到隔年的空資料。' +
+        '選「依對局獎金收入排名」時<strong>一定要填年度</strong>——跨年度的賽事' +
+        '（例如年底報名、隔年比賽）不填就會抓到隔年的空資料。排名用採計獎金，' +
+        '與院方榜單一致。' +
         '另外請注意，這個排序會讓棋士看出彼此的收入高低順序（金額仍然看不到）。</p>' +
       '<label style="display:flex;align-items:center;gap:8px;font-size:.92rem" class="mt-2">' +
         '<input type="checkbox" data-f="published"' + (t.published ? ' checked' : '') + '>開放報名' +
@@ -550,7 +551,7 @@
       if (get('roster_order').value === 'fee' && !Number(get('roster_fee_year').value)) {
         state.textContent = '';
         btn.disabled = false;
-        say('error', '選「依採計獎金收入排名」時要填獎金年度（例如 2026），這次沒有儲存。');
+        say('error', '選「依對局獎金收入排名」時要填獎金年度（例如 2026），這次沒有儲存。');
         return;
       }
 

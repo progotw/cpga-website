@@ -26,7 +26,7 @@ alter table public.tournaments
   check (roster_order in ('rank', 'fee'));
 
 comment on column public.tournaments.roster_order is
-  'rank＝依段位（同段位依年齡）；fee＝依採計獎金收入排名。';
+  'rank＝依段位（同段位依年齡）；fee＝依對局獎金收入排名（取採計名次）。';
 comment on column public.tournaments.roster_fee_year is
   'roster_order 為 fee 時要用哪一年的獎金。跨年度的賽事一定要填。';
 
