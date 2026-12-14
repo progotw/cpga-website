@@ -168,8 +168,11 @@
         : '') +
       noteBox +
       '<div class="admin-actions mt-2">' + actions +
+        '<button class="btn btn-ghost btn-sm" data-act="roster" data-id="' + t.id + '">' +
+          '看報名名單</button>' +
         '<span class="muted" style="font-size:.84rem" data-state="' + t.id + '"></span>' +
       '</div>' +
+      '<div data-roster="' + t.id + '"></div>' +
     '</div>';
   }
 
@@ -208,11 +211,71 @@
     if (el) el.textContent = text || '';
   }
 
+  /* 報名名單。資料從 tournament_roster 來，那個函式只回姓名與棋士編號——
+     備註不在回傳值裡，所以這裡拿不到也漏不出去。 */
+  var roster = {};
+  function showRoster(id, btn) {
+    var box = listEl.querySelector('[data-roster="' + id + '"]');
+    if (!box) return;
+    if (box.innerHTML) {            // 再按一次收起來
+      box.innerHTML = '';
+      btn.textContent = '看報名名單';
+      return;
+    }
+    btn.textContent = '收起名單';
+    box.innerHTML = '<p class="muted mb-0 mt-2" style="font-size:.86rem">查詢中…</p>';
+
+    Promise.all([
+      A.client.rpc('tournament_roster', { p_tournament: id }),
+      roster.players ? Promise.resolve(roster.players)
+        : fetch('../assets/data/players.json', { cache: 'no-cache' })
+            .then(function (r) { return r.json(); })
+            .then(function (d) { roster.players = d.players || d || []; return roster.players; })
+            /* 名錄讀不到就不排段位，名單照樣要出得來 */
+            .catch(function () { roster.players = []; return []; })
+    ]).then(function (res) {
+      if (res[0].error) throw res[0].error;
+      var list = res[0].data || [];
+      if (!list.length) {
+        box.innerHTML = '<p class="muted mb-0 mt-2" style="font-size:.86rem">' +
+          '目前還沒有人報名。</p>';
+        return;
+      }
+      var byId = {};
+      res[1].forEach(function (p) { byId[p.id] = p; });
+      var RANK = ['九段','八段','七段','六段','五段','四段','三段','二段','初段'];
+      list.forEach(function (x) {
+        var p = byId[x.player_id];
+        x.rank = p ? p.rank : '';
+        x.name = p ? p.name : x.display_name;
+      });
+      list.sort(function (a, b) {
+        var d = RANK.indexOf(a.rank) - RANK.indexOf(b.rank);
+        return d || a.name.localeCompare(b.name, 'zh-Hant');
+      });
+      box.innerHTML = '<p class="muted mb-0 mt-2" style="font-size:.86rem">' +
+          '目前 <strong>' + list.length + '</strong> 位報名（依段位排列）</p>' +
+        '<p class="mb-0 mt-1" style="font-size:.92rem;line-height:1.9">' +
+          list.map(function (x) {
+            return esc(x.name) + (x.rank ? '<span class="muted" style="font-size:.84rem">　' +
+              esc(x.rank) + '</span>' : '');
+          }).join('　·　') + '</p>';
+    }).catch(function (err) {
+      box.innerHTML = '<p class="muted mb-0 mt-2" style="font-size:.86rem">' +
+        '名單查詢失敗：' + esc(A.message(err)) + '</p>';
+    });
+  }
+
   listEl.addEventListener('click', function (e) {
     var btn = e.target.closest('button[data-act]');
     if (!btn) return;
     var id = Number(btn.getAttribute('data-id'));
     var act = btn.getAttribute('data-act');
+
+    /* 看名單不改任何資料，走自己的路，不要混進下面那串
+       報名／取消／存備註的流程（那串最後都會重新載入整頁）。 */
+    if (act === 'roster') { showRoster(id, btn); return; }
+
     btn.disabled = true;
     say('', '');
 
