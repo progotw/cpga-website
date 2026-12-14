@@ -23,10 +23,17 @@ stable
 security definer
 set search_path = public
 as $$
+  -- any() 裡不能放 (select ...)：那會被當成子查詢形式，變成拿 text 去比
+  -- 整個 text[] 欄位，Postgres 直接報 operator does not exist。
+  -- 改成在 exists 裡直接引用欄位，any() 才會當成陣列比對。
+  -- exclude_players 是 null 時 any(null) 得 null，exists 為假，等於不排除。
   select public.poll_age_ok(p_poll, p_player)
-     and not coalesce(
-           p_player = any((select exclude_players from public.polls where id = p_poll)),
-           false);
+     and not exists (
+       select 1
+       from public.polls p
+       where p.id = p_poll
+         and p_player = any(p.exclude_players)
+     );
 $$;
 
 revoke all on function public.poll_voter_ok(uuid, text) from public;
