@@ -189,7 +189,28 @@
           '<input type="number" data-f="sort" value="' + (t.sort || 0) + '">' +
         '</div>' +
       '</div>' +
-      '<label style="display:flex;align-items:center;gap:8px;font-size:.92rem">' +
+      /* 名單排序。棋士在報名頁看到的順序就是這個設定。 */
+      '<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end">' +
+        '<div class="field" style="flex:1 1 260px">' +
+          '<label>名單排序（棋士看到的順序）</label>' +
+          '<select data-f="roster_order">' +
+            '<option value="rank"' + (t.roster_order !== 'fee' ? ' selected' : '') + '>' +
+              '依段位，同段位依年齡</option>' +
+            '<option value="fee"' + (t.roster_order === 'fee' ? ' selected' : '') + '>' +
+              '依對局金收入排名</option>' +
+          '</select>' +
+        '</div>' +
+        '<div class="field" style="flex:0 0 130px">' +
+          '<label>對局金年度</label>' +
+          '<input type="number" data-f="roster_fee_year" placeholder="例如 2026"' +
+            ' value="' + (t.roster_fee_year || '') + '">' +
+        '</div>' +
+      '</div>' +
+      '<p class="muted mb-0" style="font-size:.84rem">' +
+        '選「依對局金收入排名」時<strong>一定要填年度</strong>——跨年度的賽事' +
+        '（例如年底報名、隔年比賽）不填就會抓到隔年的空資料。' +
+        '另外請注意，這個排序會讓棋士看出彼此的收入高低順序（金額仍然看不到）。</p>' +
+      '<label style="display:flex;align-items:center;gap:8px;font-size:.92rem" class="mt-2">' +
         '<input type="checkbox" data-f="published"' + (t.published ? ' checked' : '') + '>開放報名' +
       '</label>' +
       '<div class="admin-actions mt-3">' +
@@ -523,12 +544,26 @@
         say('error', '報名截止時間必須晚於開始時間。'); return;
       }
       btn.disabled = true; state.textContent = '儲存中…';
+      /* 選了依對局金卻沒填年度，就先擋下來。讓它存下去的話，名單會去抓
+         「今年」——年底報名、隔年比賽的賽事就會抓到空的，38 個人全部
+         變成「查不到紀錄」擠在最後，畫面上看不出哪裡錯。 */
+      if (get('roster_order').value === 'fee' && !Number(get('roster_fee_year').value)) {
+        state.textContent = '';
+        btn.disabled = false;
+        say('error', '選「依對局金收入排名」時要填對局金年度（例如 2026），這次沒有儲存。');
+        return;
+      }
+
       A.client.from('tournaments').update({
         title: title,
         note: get('note').value.trim(),
         eligibility: get('eligibility').value.trim(),
         opens_at: opens, closes_at: closes,
         sort: Number(get('sort').value) || 0,
+        roster_order: get('roster_order').value === 'fee' ? 'fee' : 'rank',
+        /* 空白存成 null，不要存成 0——0 年度查不到任何對局金，
+           名單會整個變成「查不到紀錄」排在最後，而且看不出原因。 */
+        roster_fee_year: Number(get('roster_fee_year').value) || null,
         published: get('published').checked
       }).eq('id', id)
         .then(function (res) {
