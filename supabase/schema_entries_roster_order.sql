@@ -2,8 +2,11 @@
 --
 -- 兩種：
 --   rank  依段位，同段位依年齡（長者在前）。一般賽事用這個。
---   fee   依該年度對局金收入排名。海峰盃、快棋爭霸戰、龍星賽這類
+--   fee   依該年度「採計」獎金排名。海峰盃、快棋爭霸戰、龍星賽這類
 --         「第一場對手安排依對局金收入排行決定」的賽事用這個。
+--         用採計而不是總額：總額含限制賽與女子賽，和院方榜單的名次對不上。
+--         名次直接取 ranks->'counted'->>'rank'，那是 fetch_fees.py 照院方
+--         榜單算好的，並列的處理方式跟著榜單走，這裡不要自己重算。
 --
 -- 年度一定要能指定，不能用「今年」。海峰盃 12/28 截止、比賽在 2027 年，
 -- 用當年度就會去抓 2027 的空資料，名單會整個亂掉而且看不出哪裡錯。
@@ -47,11 +50,13 @@ as $$
   where e.tournament_id = p_tournament
     and not e.withdrawn
   order by
-    -- 依獎金：金額高的在前。沒有對局金紀錄的排最後，
-    -- 不要跟「有紀錄但是 0 元」混在一起。
-    case when t.roster_order = 'fee' and f.total is not null
+    -- 依採計獎金名次，第 1 名在前。沒上採計榜的排最後，
+    -- 不要插進中間裝成某個名次。
+    case when t.roster_order = 'fee'
+          and (f.ranks -> 'counted' ->> 'rank') is not null
          then 0 else 1 end asc,
-    case when t.roster_order = 'fee' then f.total else null end desc nulls last,
+    case when t.roster_order = 'fee'
+         then (f.ranks -> 'counted' ->> 'rank')::int end asc nulls last,
     -- 依段位：段位不在資料庫（在 players.json），由前端排；
     -- 這裡先排好年紀，前端用穩定排序依段位排一次，同段位的年紀順序就留著。
     coalesce(
@@ -64,7 +69,7 @@ $$;
 
 comment on function public.tournament_roster(bigint) is
   '某場賽事目前的報名名單，只有姓名與棋士編號。'
-  ' 依賽事設定排序：依段位（同段位依年齡）或依對局金收入排名。'
+  ' 依賽事設定排序：依段位（同段位依年齡）或依採計獎金名次。'
   ' 刻意不回傳備註、生日與金額——那些只在函式內部用來決定順序。';
 
 revoke all on function public.tournament_roster(bigint) from public, anon;
