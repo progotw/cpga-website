@@ -249,7 +249,8 @@
   function rosterHtml(list) {
     if (!list.length) return '<p class="muted mb-0 mt-2" style="font-size:.9rem">目前沒有人報名。</p>';
     return '<div class="mt-2" style="overflow-x:auto"><table class="table"><thead><tr>' +
-      '<th>#</th><th>姓名</th><th>報名時間</th><th>來源</th><th>備註</th><th>狀態</th>' +
+      '<th>#</th><th>姓名</th><th>報名時間</th><th>來源</th><th>備註</th>' +
+      '<th>秘書處註記</th><th>狀態</th>' +
       '</tr></thead><tbody>' +
       list.map(function (e, i) {
         return '<tr><td>' + (i + 1) + '</td>' +
@@ -257,9 +258,19 @@
           '<td>' + esc(new Date(e.created_at).toLocaleString('zh-TW')) + '</td>' +
           '<td>' + (e.by_admin ? '秘書處代填' : '棋士自行報名') + '</td>' +
           '<td>' + esc(e.note || '') + '</td>' +
+          /* 直接在格子裡打字、離開欄位就存。再多一顆「儲存」按鈕的話，
+             打完字直接關頁面就會不見，而且不會有任何提示。 */
+          '<td><input type="text" data-adminnote="' + e.id + '"' +
+            ' value="' + esc(e.adminNote || '') + '"' +
+            ' placeholder="僅秘書處可見" style="width:100%;min-width:150px;' +
+            'font-size:.88rem;padding:4px 6px"></td>' +
           '<td>' + (e.withdrawn ? '已取消' : '報名中') + '</td></tr>';
       }).join('') +
-      '</tbody></table></div>';
+      '</tbody></table>' +
+      '<p class="muted mb-0 mt-1" style="font-size:.82rem">' +
+        '「備註」是棋士自己填的，「秘書處註記」只有管理員看得到，' +
+        '棋士在報名頁和匯出給外部的名單上都看不到。打完字點到別處就會存。</p>' +
+      '</div>';
   }
 
   function fetchRoster(id) {
@@ -269,13 +280,26 @@
       .order('created_at', { ascending: true })
       .then(function (res) {
         if (res.error) throw res.error;
-        return res.data || [];
+        var rows = res.data || [];
+        if (!rows.length) return rows;
+        /* 註記另外存一張管理員專屬的表。放在 entries 裡的話，
+           棋士讀自己那一列時會連註記一起拿到（RLS 是列級的，不管欄位）。 */
+        return A.client.from('entry_admin_notes').select('entry_id,note')
+          .in('entry_id', rows.map(function (e) { return e.id; }))
+          .then(function (r2) {
+            var by = {};
+            (r2.data || []).forEach(function (n) { by[n.entry_id] = n.note; });
+            rows.forEach(function (e) { e.adminNote = by[e.id] || ''; });
+            return rows;
+          })
+          /* 註記讀不到不該讓整份名單消失——名單才是主要的東西 */
+          .catch(function () { return rows; });
       });
   }
 
   function downloadCsv(title, list, order) {
     var head = ['序號', '姓名', '段位', '生日', FEE_YEAR + '對局費', FEE_YEAR + '對局費排名',
-                '報名時間', '來源', '備註', '棋士id'];
+                '報名時間', '來源', '備註', '秘書處註記', '棋士id'];
     var cell = function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; };
     var lines = [head.map(cell).join(',')];
     sortRoster(joinRoster(list), order).forEach(function (e, i) {
@@ -283,7 +307,7 @@
         e.fee || '', e.feeRank || '',
         new Date(e.created_at).toLocaleString('zh-TW'),
         e.by_admin ? '秘書處代填' : '棋士自行報名',
-        e.note, e.id].map(cell).join(','));
+        e.note, e.adminNote || '', e.id].map(cell).join(','));
     });
     /* BOM：Excel 沒有它會把 UTF-8 中文讀成亂碼 */
     var blob = new Blob(['﻿' + lines.join('\r\n') + '\r\n'],
@@ -368,6 +392,7 @@
         matched: !!p,
         by_admin: !!e.by_admin,
         note: e.note || '',
+        adminNote: e.adminNote || '',
         created_at: e.created_at
       };
     });
@@ -633,6 +658,36 @@
   });
 
   /* 下拉選單改變時重畫，不必重新查資料庫 */
+  /* 秘書處註記：離開欄位（change）就存，不另外做儲存按鈕。
+     有按鈕的話，打完字直接關頁面會靜悄悄不見。 */
+  listEl.addEventListener('change', function (e) {
+    var box = e.target.closest('[data-adminnote]');
+    if (!box) return;
+    var id = Number(box.getAttribute('data-adminnote'));
+    var text = box.value.trim();
+    if (text.length > 1000) {
+      say('error', '註記太長了（上限 1000 字），這一筆沒有存。');
+      return;
+    }
+    box.disabled = true;
+    A.client.from('entry_admin_notes')
+      .upsert({ entry_id: id, note: text, updated_at: new Date().toISOString() },
+              { onConflict: 'entry_id' })
+      .then(function (r) {
+        box.disabled = false;
+        if (r.error) throw r.error;
+        /* 存好了不跳提示：一次要註記好幾位，每打一欄就跳一次很吵。
+           改成欄框閃一下綠色，看得到又不擋路。 */
+        box.style.borderColor = 'var(--good)';
+        setTimeout(function () { box.style.borderColor = ''; }, 1200);
+      })
+      .catch(function (err) {
+        box.disabled = false;
+        box.style.borderColor = 'var(--accent, #8c2b2b)';
+        say('error', '註記沒有存成功：' + A.message(err));
+      });
+  });
+
   listEl.addEventListener('change', function (e) {
     var sel = e.target.closest('[data-missmin], [data-promoorder]');
     if (!sel) return;
