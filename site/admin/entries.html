@@ -55,6 +55,7 @@
 <script>
 (function () {
   var A = window.CPGA_AUTH;
+  var meId = null;
   var listEl = document.getElementById('list');
   var rows = [], counts = {};
   var players = null;            // 棋士名錄，第一次需要時才載入
@@ -671,7 +672,8 @@
     }
     box.disabled = true;
     A.client.from('entry_admin_notes')
-      .upsert({ entry_id: id, note: text, updated_at: new Date().toISOString() },
+      .upsert({ entry_id: id, note: text, updated_at: new Date().toISOString(),
+                updated_by: meId || null },
               { onConflict: 'entry_id' })
       .then(function (r) {
         box.disabled = false;
@@ -703,6 +705,9 @@
 
   A.require('admin').then(function (me) {
     document.getElementById('who').textContent = me.profile.display_name || me.user.email;
+    /* 註記要記是誰寫的。秘書處不只一個管理員帳號，
+       只記時間的話，日後查不出某則註記出自誰手。 */
+    meId = me.user.id;
     return load();
   }).catch(function (err) {
     listEl.innerHTML = '';
