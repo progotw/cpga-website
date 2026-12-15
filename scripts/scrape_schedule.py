@@ -375,8 +375,34 @@ def main():
     payload = render_json(events, time_min, time_max, args.out)
     print(f'完成：{payload["count"]} 筆（{payload["range"]["from"]} ~ {payload["range"]["to"]}）→ {args.out}')
     from collections import Counter
-    for s, n in Counter(i['series'] for i in payload['events']).most_common():
-        print(f'  {s}: {n}')
+    for name, n in Counter(i['series'] for i in payload['events']).most_common():
+        print(f'  {name}: {n}')
+    report_unmatched(payload['events'])
+
+
+def report_unmatched(events):
+    """列出沒有對應到 SERIES_RULES 的場次。
+
+    這類場次不會被當成職業賽，於是拿不到 11:00 的預設開賽時間（畫面顯示
+    「整天」），系列也會各自成一國、各自一個顏色。業餘賽（北區長青賽）與
+    典禮本來就該落在這裡，不是錯誤；真正的問題是日曆標題的寫法跟規則表
+    對不上，例如規則寫「名人賽」而日曆寫「名人資格賽」。
+
+    這種漏接不會拋錯，只會靜靜地少掉時間，所以要主動報出來。
+    用 GitHub Actions 的 ::warning 標注，在執行結果頁面上看得到，
+    但不讓整個流程變成失敗——漏接一場的嚴重性不到停掉當天的資料更新。
+    """
+    unmatched = sorted({e['series'] for e in events if not is_pro_series(e['title'])})
+    if not unmatched:
+        print('系列比對：全部場次都對應到已知的職業賽系列。')
+        return
+    print(f'系列比對：{len(unmatched)} 個名稱沒有對應到已知的職業賽系列'
+          f'（顯示為整天、各自一個顏色）：')
+    for name in unmatched:
+        print(f'  ？ {name}')
+        print(f'::warning title=賽程未歸類::「{name}」沒有對應到已知的職業賽系列，'
+              f'開賽時間會顯示「整天」。業餘賽與典禮屬正常；'
+              f'若這是職業賽，請在 scripts/scrape_schedule.py 的 SERIES_RULES 補上寫法。')
 
 
 if __name__ == '__main__':
