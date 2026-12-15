@@ -1,5 +1,5 @@
 // 收件匣有新訊息、或詢問被轉交給棋士時，寄出通知信；
-// 另外負責寄出賽事報名的公告與截止提醒（見 processQueue）。
+// 另外負責寄出賽事報名的公告與截止提醒、以及表決的截止提醒（見 processQueue）。
 //
 // 由 Supabase 的 Database Webhook 在 messages 新增或更新時呼叫；
 // 報名通知則由每天早上的排程（pg_cron）以 {"type":"QUEUE"} 呼叫。
@@ -30,6 +30,7 @@ const RESEND = 'https://api.resend.com/emails';
 const ADMIN_INBOX = 'https://cpga.org.tw/admin/inbox';
 const MEMBER_INBOX = 'https://cpga.org.tw/member/enquiries';
 const MEMBER_ENTRIES = 'https://cpga.org.tw/member/entries';
+const MEMBER_VOTE = 'https://cpga.org.tw/member/vote';
 
 const KIND_LABEL: Record<string, string> = {
   teacher_enquiry: '學生對老師的詢問',
@@ -114,10 +115,12 @@ function fmtDeadline(iso: string | null): string {
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-/* ---- 報名通知佇列 ----
+/* ---- 通知佇列 ----
    佇列由資料庫寫入（賽事發布時的觸發器、截止前 3 天的排程），這裡只負責寄。
+   一列對一場賽事（tournament_id）或一個表決（poll_id），兩者只會有一個。
    每天最多寄 NOTIFY_DAILY_CAP 封，寄不完的留在佇列，明天的排程接著寄。
-   寄之前再檢查一次：賽事下架或已截止就不寄；提醒的對象若已經報名也不寄。 */
+   寄之前再檢查一次：賽事下架或已截止就不寄；表決撤下或已截止也不寄；
+   提醒的對象若已經報名（或已經投票）也不寄。 */
 async function processQueue(key: string, from: string) {
   const admin = adminClient();
   const cap = Number(Deno.env.get('NOTIFY_DAILY_CAP') || '80');
@@ -129,19 +132,42 @@ async function processQueue(key: string, from: string) {
   if (left <= 0) return { sent: 0, note: '今日額度已用完，明天繼續' };
 
   const { data: rows, error } = await admin.from('notify_queue')
-    .select('id,kind,tournament_id,user_id,email')
+    .select('id,kind,tournament_id,poll_id,user_id,email')
     .eq('status', 'pending')
     .order('created_at').order('id')
     .limit(500);
   if (error) throw error;
   if (!rows?.length) return { sent: 0, note: '佇列是空的' };
 
-  const ids = [...new Set(rows.map((r) => r.tournament_id))];
-  const { data: ts } = await admin.from('tournaments')
-    .select('id,title,closes_at,published').in('id', ids);
   type Tour = { id: number; title: string; closes_at: string | null; published: boolean };
-  const byId = new Map<number, Tour>(
-    ((ts ?? []) as Tour[]).map((t) => [t.id, t] as [number, Tour]));
+  type Poll = { id: string; title: string; closes_at: string; active: boolean };
+
+  const tIds = [...new Set(rows.map((r) => r.tournament_id).filter(Boolean))];
+  const pIds = [...new Set(rows.map((r) => r.poll_id).filter(Boolean))];
+
+  const byId = new Map<number, Tour>();
+  if (tIds.length) {
+    const { data } = await admin.from('tournaments')
+      .select('id,title,closes_at,published').in('id', tIds);
+    for (const t of ((data ?? []) as Tour[])) byId.set(t.id, t);
+  }
+
+  /* 表決提醒要查「這個人投了沒」。佇列存的是 user_id，poll_voters 存的是
+     棋士編號，中間得過一次 profiles。 */
+  const pollById = new Map<string, Poll>();
+  const playerIdByUser = new Map<string, string>();
+  if (pIds.length) {
+    const { data } = await admin.from('polls')
+      .select('id,title,closes_at,active').in('id', pIds);
+    for (const p of ((data ?? []) as Poll[])) pollById.set(p.id, p);
+
+    const uIds = [...new Set(rows.filter((r) => r.poll_id).map((r) => r.user_id))];
+    const { data: profs } = await admin.from('profiles')
+      .select('id,player_id').in('id', uIds);
+    for (const p of ((profs ?? []) as { id: string; player_id: string | null }[])) {
+      if (p.player_id) playerIdByUser.set(p.id, p.player_id);
+    }
+  }
 
   const mark = (id: number, status: string, note = '') =>
     admin.from('notify_queue')
@@ -151,26 +177,66 @@ async function processQueue(key: string, from: string) {
   let sent = 0, skipped = 0;
   for (const q of rows) {
     if (left <= 0) break;
-    const t = byId.get(q.tournament_id);
-    if (!t || !t.published || (t.closes_at && new Date(t.closes_at) <= new Date())) {
-      await mark(q.id, 'skipped', '賽事已下架或已截止');
-      skipped++;
-      continue;
-    }
-    if (q.kind === 'remind') {
-      const { count } = await admin.from('entries')
-        .select('id', { count: 'exact', head: true })
-        .eq('tournament_id', q.tournament_id).eq('user_id', q.user_id);
-      if (count) {
-        await mark(q.id, 'skipped', '排隊期間已經報名');
+
+    let subject = '';
+    let lines: string[] = [];
+
+    if (q.kind === 'poll_remind') {
+      const p = pollById.get(q.poll_id);
+      if (!p || !p.active || new Date(p.closes_at) <= new Date()) {
+        await mark(q.id, 'skipped', '表決已撤下或已截止');
         skipped++;
         continue;
       }
-    }
+      const pid = playerIdByUser.get(q.user_id);
+      if (!pid) {
+        await mark(q.id, 'skipped', '帳號沒有對應的棋士編號');
+        skipped++;
+        continue;
+      }
+      // 排進佇列之後、還沒寄出之前投了票的，就不要再催
+      const { count } = await admin.from('poll_voters')
+        .select('poll_id', { count: 'exact', head: true })
+        .eq('poll_id', q.poll_id).eq('player_id', pid);
+      if (count) {
+        await mark(q.id, 'skipped', '排隊期間已經投票');
+        skipped++;
+        continue;
+      }
 
-    const due = fmtDeadline(t.closes_at);
-    const [subject, lines] = q.kind === 'announce'
-      ? [`［中華職業圍棋協會］開放報名：${t.title}`, [
+      subject = `［中華職業圍棋協會］投票即將截止：${p.title}`;
+      lines = [
+        '您好，',
+        '',
+        `「${p.title}」將於 ${fmtDeadline(p.closes_at)} 截止，系統顯示您尚未投票。`,
+        '投票是匿名的：秘書處只看得到「誰投過了」，看不到您投了什麼。',
+        '票數在截止之前任何人都看不到，包括秘書處。',
+        '',
+        '投票請登入職業棋士專區：',
+        MEMBER_VOTE,
+      ];
+    } else {
+      const t = byId.get(q.tournament_id);
+      if (!t || !t.published || (t.closes_at && new Date(t.closes_at) <= new Date())) {
+        await mark(q.id, 'skipped', '賽事已下架或已截止');
+        skipped++;
+        continue;
+      }
+      if (q.kind === 'remind') {
+        const { count } = await admin.from('entries')
+          .select('id', { count: 'exact', head: true })
+          .eq('tournament_id', q.tournament_id).eq('user_id', q.user_id);
+        if (count) {
+          await mark(q.id, 'skipped', '排隊期間已經報名');
+          skipped++;
+          continue;
+        }
+      }
+
+      const due = fmtDeadline(t.closes_at);
+      if (q.kind === 'announce') {
+        subject = `［中華職業圍棋協會］開放報名：${t.title}`;
+        lines = [
           '您好，',
           '',
           `「${t.title}」已開放線上報名。`,
@@ -178,8 +244,10 @@ async function processQueue(key: string, from: string) {
           '',
           '請登入職業棋士專區報名（職業賽事免報名費）：',
           MEMBER_ENTRIES,
-        ]]
-      : [`［中華職業圍棋協會］報名即將截止：${t.title}`, [
+        ];
+      } else {
+        subject = `［中華職業圍棋協會］報名即將截止：${t.title}`;
+        lines = [
           '您好，',
           '',
           `「${t.title}」將於 ${due} 截止報名，系統顯示您尚未報名。`,
@@ -187,10 +255,12 @@ async function processQueue(key: string, from: string) {
           '',
           '報名請登入職業棋士專區：',
           MEMBER_ENTRIES,
-        ]];
+        ];
+      }
+    }
 
     try {
-      await send(key, from, q.email, subject as string, lines as string[]);
+      await send(key, from, q.email, subject, lines);
       await mark(q.id, 'sent');
       sent++;
       left--;
@@ -220,7 +290,10 @@ Deno.serve(async (req) => {
 
   const key = Deno.env.get('RESEND_API_KEY');
   const to = Deno.env.get('NOTIFY_TO');
-  if (!key || !to) return reply(500, { error: '尚未設定 RESEND_API_KEY 或 NOTIFY_TO' });
+  // NOTIFY_TO 只有「通知秘書處」那一條路用得到。以前這裡一起擋，
+  // 結果沒設 NOTIFY_TO 的時候，連棋士的公告、報名提醒、投票提醒
+  // 都整批不寄，而且只在函式紀錄裡留下 500，外面完全看不出來。
+  if (!key) return reply(500, { error: '尚未設定 RESEND_API_KEY' });
   const from = Deno.env.get('NOTIFY_FROM') || 'onboarding@resend.dev';
 
   let payload: {
@@ -253,6 +326,7 @@ Deno.serve(async (req) => {
   try {
     // ---- 新訊息：通知秘書處 ----
     if (payload.type === 'INSERT') {
+      if (!to) return reply(500, { error: '尚未設定 NOTIFY_TO' });
       const teacher = String(r.teacher_name ?? '');
       const lines = [
         `類別：${label}`,
