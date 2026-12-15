@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-15T18:05:40+08:00",
+  "generated": "2026-12-15T20:28:10+08:00",
   "source": "海峰棋院公開行事曆",
   "range": {
     "from": "2026-12-15",
     "to": "2027-02-12"
   },
-  "count": 21,
+  "count": 25,
   "events": [
     {
       "date": "2026-12-17",
@@ -257,6 +257,46 @@
       ]
     },
     {
+      "date": "2027-01-05",
+      "weekday": 1,
+      "title": "名人資格賽",
+      "name": "名人資格賽",
+      "round": "",
+      "series": "名人資格賽",
+      "series_slot": 21,
+      "sessions": [],
+      "time": null,
+      "time_inferred": false,
+      "end_time": null,
+      "all_day": true,
+      "end_date": "2027-01-06",
+      "location": "",
+      "link": "https://www.google.com/calendar/event?eid=N3Qwb2FjNXVnMW40YnZiYWdtY3M1NGJzNDcgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
+      "calendars": [
+        "海峰棋院公開行事曆"
+      ]
+    },
+    {
+      "date": "2027-01-08",
+      "weekday": 4,
+      "title": "名人初賽勝部1回",
+      "name": "名人初賽勝部",
+      "round": "1回",
+      "series": "名人初賽勝部",
+      "series_slot": 21,
+      "sessions": [],
+      "time": null,
+      "time_inferred": false,
+      "end_time": null,
+      "all_day": true,
+      "end_date": "2027-01-09",
+      "location": "",
+      "link": "https://www.google.com/calendar/event?eid=Nms4YzFpNzIxb3I3NmY1dG9xanJxZmw1OXUgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
+      "calendars": [
+        "海峰棋院公開行事曆"
+      ]
+    },
+    {
       "date": "2027-01-09",
       "weekday": 5,
       "title": "臺灣日本精銳交流日 第1~2輪 (上下午)",
@@ -392,6 +432,26 @@
       ]
     },
     {
+      "date": "2027-01-19",
+      "weekday": 1,
+      "title": "名人初賽勝部決賽/敗部1回",
+      "name": "名人初賽勝部",
+      "round": "決賽/敗部1回",
+      "series": "名人初賽勝部",
+      "series_slot": 21,
+      "sessions": [],
+      "time": null,
+      "time_inferred": false,
+      "end_time": null,
+      "all_day": true,
+      "end_date": "2027-01-20",
+      "location": "",
+      "link": "https://www.google.com/calendar/event?eid=NDFuMzR1aW5waGthOGFka3JnMWttbTdkdmQgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
+      "calendars": [
+        "海峰棋院公開行事曆"
+      ]
+    },
+    {
       "date": "2027-01-21",
       "weekday": 3,
       "title": "第26屆中環天元循環圈第2輪",
@@ -409,6 +469,26 @@
       "end_date": "2027-01-22",
       "location": "",
       "link": "https://www.google.com/calendar/event?eid=Mmw2Y2RsdGdvY2s1ZzA5Y3YxOWZzdjB2OTkgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
+      "calendars": [
+        "海峰棋院公開行事曆"
+      ]
+    },
+    {
+      "date": "2027-01-22",
+      "weekday": 4,
+      "title": "名人初賽敗部決賽",
+      "name": "名人初賽敗部",
+      "round": "決賽",
+      "series": "名人初賽敗部",
+      "series_slot": 18,
+      "sessions": [],
+      "time": null,
+      "time_inferred": false,
+      "end_time": null,
+      "all_day": true,
+      "end_date": "2027-01-23",
+      "location": "",
+      "link": "https://www.google.com/calendar/event?eid=NnZ0NnAzYjQ0dDZiY2NiNTEwZm82aThkcGogNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
       "calendars": [
         "海峰棋院公開行事曆"
       ]
