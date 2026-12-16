@@ -53,6 +53,8 @@
           <option value="all">全部</option>
           <option value="never">從未登入</option>
           <option value="pending">信箱變更待確認</option>
+          <option value="unbound">未綁棋士編號</option>
+          <option value="none">尚未申請帳號</option>
         </select>
       </div>
       <span class="muted" style="font-size:.86rem" id="count"></span>
@@ -66,6 +68,9 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.1/dist/umd/supabase.js"></script>
 <script src="../assets/js/auth.js"></script>
 <script src="../assets/js/admin-notify.js"></script>
+<!-- 成績資料。自己讀海峰那份公開資料，不載入對方的程式——
+     這頁有管理員身分，執行外部來源的程式等於把權限交出去。 -->
+<script src="../assets/js/results.js"></script>
 <script>
 (function () {
   var A = window.CPGA_AUTH;
@@ -114,6 +119,111 @@
     });
   }
 
+  /* ---- 棋士名錄：用來算「還沒申請帳號的是誰」----
+     名錄是公開資料（assets/data/players.json），帳號那邊已經回傳 player_id，
+     兩邊對一下就知道誰還沒有。不必改後端。
+     局數即時取自成績系統，比每月爬一次的快照新——這份清單是拿來打電話的，
+     資料舊了會打錯人。 */
+  var players = null;
+  var THIS_YEAR = ['台灣職業賽', '世界賽'];
+  var LAST_YEAR = ['去年度總成績'];
+  var WL = /(\d+)勝(\d+)負/;
+  var DAN = { '初': 1, '一': 1, '二': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9 };
+
+  /* 不列入催辦的棋士。名錄每天從海峰同步，無法在那邊刪，所以在這裡排除。
+     與賽事報名頁的 NOT_CONTACT 是同一份名單，改的時候兩邊都要改。 */
+  var NOT_CONTACT = {
+    '40BC858E8C6FE2A96019D6D6FB7E460F': 1   // 楊志德
+  };
+
+  function games(p, labels) {
+    var n = 0;
+    (p.season || []).forEach(function (s) {
+      if (labels.indexOf(s.label) > -1) {
+        var m = WL.exec(s.value || '');
+        if (m) n += Number(m[1]) + Number(m[2]);
+      }
+    });
+    return n;
+  }
+  function danOf(p) { return DAN[String(p.rank || '').charAt(0)] || 0; }
+
+  function loadPlayers() {
+    if (players) return Promise.resolve(players);
+    return fetch('../assets/data/players.json')
+      .then(function (r) {
+        if (!r.ok) throw new Error('讀取棋士名錄失敗（HTTP ' + r.status + '）');
+        return r.json();
+      })
+      .then(function (d) {
+        players = (d.players || []).map(function (p) {
+          return { id: p.id, name: p.name, rank: p.rank || '',
+                   dan: danOf(p), now: games(p, THIS_YEAR), prev: games(p, LAST_YEAR),
+                   live: false };
+        });
+        return liveCounts(players);
+      });
+  }
+
+  function liveCounts(list) {
+    if (!window.HaifongResults) return Promise.resolve(list);
+    var y = new Date().getFullYear();
+    return Promise.all([
+      window.HaifongResults.countsByYear(y),
+      window.HaifongResults.countsByYear(y - 1)
+    ]).then(function (c) {
+      list.forEach(function (p) {
+        p.now = c[0][p.name] || 0;
+        p.prev = c[1][p.name] || 0;
+        p.live = true;
+      });
+      return list;
+    }).catch(function () { return list; });
+  }
+
+  var missMin = 0;
+
+  function missingHtml(q) {
+    var has = {};
+    accounts.forEach(function (a) { if (a.player_id) has[a.player_id] = 1; });
+    var miss = (players || []).filter(function (p) {
+        return !has[p.id] && !NOT_CONTACT[p.id] && p.now >= missMin &&
+               (!q || p.name.toLowerCase().indexOf(q) > -1);
+      })
+      .sort(function (a, b) { return (b.now - a.now) || (b.prev - a.prev) || (b.dan - a.dan); });
+
+    var opts = [0, 1, 3, 5, 10, 20].map(function (n) {
+      return '<option value="' + n + '"' + (n === missMin ? ' selected' : '') + '>' +
+        (n ? '本年度 ≥ ' + n + ' 局' : '全部') + '</option>';
+    }).join('');
+
+    return '<div class="card mt-2">' +
+      '<p class="muted mb-0" style="font-size:.88rem">' +
+        '名錄上共 ' + (players || []).length + ' 位棋士，其中 <strong>' + miss.length +
+        '</strong> 位還沒有帳號，依本年度出賽局數排序。' +
+        (miss.every(function (p) { return p.live; })
+          ? '局數即時取自海峰成績系統。'
+          : '成績系統連線失敗，局數是每月抓取的版本，可能不是最新。') +
+      '</p>' +
+      '<div class="field mt-2" style="max-width:220px">' +
+        '<label>篩選</label><select data-missmin>' + opts + '</select>' +
+      '</div>' +
+      (miss.length
+        ? '<div style="overflow-x:auto"><table class="table"><thead><tr>' +
+            '<th>#</th><th>棋士</th><th>段位</th><th>本年度局數</th><th>去年度局數</th>' +
+          '</tr></thead><tbody>' +
+          miss.map(function (p, i) {
+            return '<tr><td>' + (i + 1) + '</td><td>' + esc(p.name) + '</td>' +
+              '<td>' + esc(p.rank) + '</td><td>' + p.now + '</td><td>' + p.prev + '</td></tr>';
+          }).join('') +
+          '</tbody></table></div>'
+        : '<p class="muted mb-0 mt-2">沒有符合條件的棋士。</p>') +
+      '<p class="muted mb-0 mt-2" style="font-size:.84rem">' +
+        '請他們到 <strong>cpga.org.tw/member/apply</strong> 填姓名與信箱送出，' +
+        '申請會進這個後台等核准。沒有帳號就報名不了線上賽事、收不到通知、也投不了票。</p>' +
+      '</div>';
+  }
+
   function rowHtml(a) {
     var never = !a.last_sign_in_at;
     return '<div class="card mt-2" data-id="' + esc(a.user_id) + '">' +
@@ -121,6 +231,11 @@
         '<strong style="font-size:1.02rem">' + esc(a.display_name || '（未填姓名）') + '</strong>' +
         '<span>' + esc(a.email) + '</span>' +
         (never ? '<span class="tag">從未登入</span>' : '') +
+        /* 沒綁棋士編號的帳號登得進去，但報名、投票、對局費都對不到人，
+           而且畫面上不會報錯，只會什麼都沒有。要看得見才查得出來。 */
+        (!a.player_id
+          ? '<span class="tag" style="color:var(--accent);border-color:var(--accent)">'
+            + '未綁棋士編號</span>' : '') +
       '</div>' +
       '<div class="mt-2">' +
         '<button class="btn btn-ghost btn-sm" data-act="resend" type="button">重寄設定密碼信</button>' +
@@ -153,20 +268,50 @@
     '</div>';
   }
 
+  function counts() {
+    var never = accounts.filter(function (a) { return !a.last_sign_in_at; }).length;
+    var unbound = accounts.filter(function (a) { return !a.player_id; }).length;
+    var txt = '共 ' + accounts.length + ' 個帳號，其中 ' + never + ' 個從未登入';
+    if (unbound) txt += '、' + unbound + ' 個未綁棋士編號';
+    if (players) {
+      var has = {};
+      accounts.forEach(function (a) { if (a.player_id) has[a.player_id] = 1; });
+      var miss = players.filter(function (p) { return !has[p.id] && !NOT_CONTACT[p.id]; }).length;
+      txt += '　·　名錄上還有 ' + miss + ' 位沒有帳號';
+    }
+    document.getElementById('count').textContent = txt;
+  }
+
   function render() {
     var q = document.getElementById('q').value.trim().toLowerCase();
     var scope = document.getElementById('scope').value;
+
+    /* 「尚未申請帳號」比對的是公開名錄，不是帳號清單，所以走另一條路。
+       名錄第一次用到才抓，抓完再畫一次。 */
+    if (scope === 'none') {
+      if (!players) {
+        listEl.innerHTML = '<p class="muted">載入棋士名錄…</p>';
+        loadPlayers().then(function () { render(); counts(); })
+          .catch(function (err) {
+            listEl.innerHTML = '<p class="muted">' + esc(A.message(err)) + '</p>';
+          });
+        return;
+      }
+      listEl.innerHTML = missingHtml(q);
+      counts();
+      return;
+    }
+
     var rows = accounts.filter(function (a) {
       if (scope === 'never' && a.last_sign_in_at) return false;
       if (scope === 'pending' && !a.pending_email) return false;
+      if (scope === 'unbound' && a.player_id) return false;
       if (q && ((a.display_name || '') + ' ' + (a.email || '')).toLowerCase().indexOf(q) < 0) return false;
       return true;
     }).sort(function (a, b) {
       return (a.display_name || '').localeCompare(b.display_name || '', 'zh-Hant');
     });
-    var never = accounts.filter(function (a) { return !a.last_sign_in_at; }).length;
-    document.getElementById('count').textContent =
-      '共 ' + accounts.length + ' 個帳號，其中 ' + never + ' 個從未登入';
+    counts();
     listEl.innerHTML = rows.length ? rows.map(rowHtml).join('')
       : '<p class="muted">沒有符合條件的帳號。</p>';
   }
@@ -180,6 +325,14 @@
 
   document.getElementById('q').addEventListener('input', render);
   document.getElementById('scope').addEventListener('change', render);
+
+  /* 「尚未申請帳號」那張表裡的局數門檻 */
+  listEl.addEventListener('change', function (e) {
+    var sel = e.target.closest('select[data-missmin]');
+    if (!sel) return;
+    missMin = Number(sel.value) || 0;
+    render();
+  });
 
   /* 重寄設定密碼信：信箱不用改，只是再寄一封。
      開通信的連結用過即失效，而手機信箱 App 常會替使用者「預讀」連結、
