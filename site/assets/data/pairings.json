@@ -2717,6 +2717,40 @@
    "source": "manual"
   },
   {
+   "id": "manual:47",
+   "date": "2026-12-18",
+   "time": "10:00",
+   "event": "第2屆霸王賽（非公式戰）",
+   "round": "B組 第6輪",
+   "players": [
+    "施景堯",
+    "沈逸恩"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual",
+   "rescheduled_from": "2026-12-23"
+  },
+  {
+   "id": "manual:48",
+   "date": "2026-12-18",
+   "time": "10:00",
+   "event": "第2屆霸王賽（非公式戰）",
+   "round": "B組 第6輪",
+   "players": [
+    "張哲豪",
+    "陳天宸"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual",
+   "rescheduled_from": "2026-12-23"
+  },
+  {
    "id": "manual:90",
    "date": "2026-12-18",
    "time": "14:00",
@@ -3909,38 +3943,6 @@
    "players": [
     "吳君成",
     "白昕卉"
-   ],
-   "pending_opponent": false,
-   "status": "drawn",
-   "candidates": [],
-   "winner": null,
-   "source": "manual"
-  },
-  {
-   "id": "manual:47",
-   "date": "2026-12-23",
-   "time": "14:00",
-   "event": "第2屆霸王賽（非公式戰）",
-   "round": "B組 第6輪",
-   "players": [
-    "施景堯",
-    "沈逸恩"
-   ],
-   "pending_opponent": false,
-   "status": "drawn",
-   "candidates": [],
-   "winner": null,
-   "source": "manual"
-  },
-  {
-   "id": "manual:48",
-   "date": "2026-12-23",
-   "time": "14:00",
-   "event": "第2屆霸王賽（非公式戰）",
-   "round": "B組 第6輪",
-   "players": [
-    "張哲豪",
-    "陳天宸"
    ],
    "pending_opponent": false,
    "status": "drawn",

@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-16T08:22:04+08:00",
+  "generated": "2026-12-16T10:07:14+08:00",
   "source": "海峰棋院公開行事曆",
   "range": {
     "from": "2026-12-16",
     "to": "2027-02-13"
   },
-  "count": 25,
+  "count": 27,
   "events": [
     {
       "date": "2026-12-17",
@@ -34,6 +34,28 @@
     {
       "date": "2026-12-18",
       "weekday": 4,
+      "title": "霸王賽第6輪補賽：張哲豪vs.陳天宸(上午)公證：周平強",
+      "name": "霸王賽",
+      "round": "第6輪補賽：張哲豪vs.陳天宸",
+      "series": "霸王賽",
+      "series_slot": 15,
+      "sessions": [
+        "10:00"
+      ],
+      "time": "10:00",
+      "time_inferred": true,
+      "end_time": null,
+      "all_day": true,
+      "end_date": "2026-12-19",
+      "location": "",
+      "link": "https://www.google.com/calendar/event?eid=NmxzMmVwMWgwM2JtdG01MWpqYm4xa3Q4bjcgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
+      "calendars": [
+        "海峰棋院公開行事曆"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "weekday": 4,
       "title": "韓國國家隊交流賽3、4輪(上、下午)公證:夏大銘",
       "name": "韓國國家隊交流賽",
       "round": "3、4輪",
@@ -50,6 +72,28 @@
       "end_date": "2026-12-19",
       "location": "",
       "link": "https://www.google.com/calendar/event?eid=Nml1aXM1ZThrZmZsa2E2M3JjaTUyaGJpMmQgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
+      "calendars": [
+        "海峰棋院公開行事曆"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "weekday": 4,
+      "title": "霸王賽第6輪補賽：施景堯vs.沈逸恩(上午)公證：周平強",
+      "name": "霸王賽",
+      "round": "第6輪補賽：施景堯vs.沈逸恩",
+      "series": "霸王賽",
+      "series_slot": 15,
+      "sessions": [
+        "10:00"
+      ],
+      "time": "10:00",
+      "time_inferred": true,
+      "end_time": null,
+      "all_day": true,
+      "end_date": "2026-12-19",
+      "location": "",
+      "link": "https://www.google.com/calendar/event?eid=MG42NWZvbGJ0amdlcXA2MHRzMWpzNTUwajAgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
       "calendars": [
         "海峰棋院公開行事曆"
       ]
