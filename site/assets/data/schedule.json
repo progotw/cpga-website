@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-16T10:08:58+08:00",
+  "generated": "2026-12-16T13:57:40+08:00",
   "source": "海峰棋院公開行事曆",
   "range": {
     "from": "2026-12-16",
@@ -27,28 +27,6 @@
       "end_date": "2026-12-18",
       "location": "",
       "link": "https://www.google.com/calendar/event?eid=N3E3aGU4bTE0OXVlbmk5bnRscWFzcTlvdXUgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
-      "calendars": [
-        "海峰棋院公開行事曆"
-      ]
-    },
-    {
-      "date": "2026-12-18",
-      "weekday": 4,
-      "title": "霸王賽第6輪補賽：張哲豪vs.陳天宸(上午)公證：周平強",
-      "name": "霸王賽",
-      "round": "第6輪補賽：張哲豪vs.陳天宸",
-      "series": "霸王賽",
-      "series_slot": 15,
-      "sessions": [
-        "10:00"
-      ],
-      "time": "10:00",
-      "time_inferred": true,
-      "end_time": null,
-      "all_day": true,
-      "end_date": "2026-12-19",
-      "location": "",
-      "link": "https://www.google.com/calendar/event?eid=NmxzMmVwMWgwM2JtdG01MWpqYm4xa3Q4bjcgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
       "calendars": [
         "海峰棋院公開行事曆"
       ]
@@ -94,6 +72,28 @@
       "end_date": "2026-12-19",
       "location": "",
       "link": "https://www.google.com/calendar/event?eid=Nml1aXM1ZThrZmZsa2E2M3JjaTUyaGJpMmQgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
+      "calendars": [
+        "海峰棋院公開行事曆"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "weekday": 4,
+      "title": "霸王賽第6輪補賽：張哲豪vs.陳天宸(上午)公證：周平強",
+      "name": "霸王賽",
+      "round": "第6輪補賽：張哲豪vs.陳天宸",
+      "series": "霸王賽",
+      "series_slot": 15,
+      "sessions": [
+        "10:00"
+      ],
+      "time": "10:00",
+      "time_inferred": true,
+      "end_time": null,
+      "all_day": true,
+      "end_date": "2026-12-19",
+      "location": "",
+      "link": "https://www.google.com/calendar/event?eid=NmxzMmVwMWgwM2JtdG01MWpqYm4xa3Q4bjcgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
       "calendars": [
         "海峰棋院公開行事曆"
       ]
