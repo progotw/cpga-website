@@ -229,6 +229,20 @@
     '</div>';
   }
 
+  /* 這兩張面板插在報名名單下面。名單一長（50 位就超過一個畫面高），
+     按「尚未報名」或「文宣格式」渲染出來的東西整個落在畫面外，
+     看起來就像按了沒反應——其實已經畫好了，只是要捲很久才看得到。
+     渲染完主動捲過去。頁首是固定的，直接用 scrollIntoView 會被蓋掉一截，
+     所以自己扣掉頁首高度。 */
+  function revealPanel(box) {
+    if (!box || !box.innerHTML) return;
+    var head = parseInt(
+      getComputedStyle(document.documentElement).getPropertyValue('--header-h'), 10);
+    if (!head) head = 68;
+    var y = box.getBoundingClientRect().top + window.pageYOffset - head - 12;
+    window.scrollTo({ top: y < 0 ? 0 : y, behavior: 'smooth' });
+  }
+
   function render() {
     listEl.innerHTML = rows.length
       ? rows.map(cardHtml).join('')
@@ -582,6 +596,7 @@
       fetchRoster(id).then(function (list) {
         box.innerHTML = rosterHtml(list);
         state.textContent = '';
+        revealPanel(box);
       }).catch(function (err) { state.textContent = ''; say('error', '讀取失敗：' + A.message(err)); });
 
     } else if (act === 'csv') {
@@ -606,6 +621,7 @@
         box.innerHTML = act === 'missing' ? missingHtml(r[1], 0) : promoHtml(r[1], 'dan');
         box.setAttribute('data-tid', id);
         state.textContent = '';
+        revealPanel(box);
       }).catch(function (err) { state.textContent = ''; say('error', A.message(err)); });
 
     } else if (act === 'enroll') {
