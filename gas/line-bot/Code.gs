@@ -254,7 +254,11 @@ function attachPairings(matches, pairings) {
     }
     if (!target) return;
     var key = ps.join('|');
-    if (!target.players.some(function (x) { return x.join('|') === key; })) target.players.push(ps);
+    /* 連 time 與 round 一起留著。原本只存名字，一天兩輪的賽事
+       （交流賽、霸王賽）二十幾組混在一起列，看不出哪盤是上午哪盤是下午。 */
+    if (!target.players.some(function (x) { return x.names.join('|') === key; })) {
+      target.players.push({ names: ps, time: p.time || '', round: p.round || '' });
+    }
   });
 }
 
@@ -297,14 +301,50 @@ function loadMatches(from, to) {
    門檻 8：2026 年的抽籤資料每天中位數 6 組，平常的日子不受影響。 */
 var PAIRS_BRIEF = 8;
 
+function pairText(p) {
+  return p.names.length > 1 ? p.names.join(' vs ') : p.names[0] + ' vs 待定';
+}
+
+/* 一場賽事橫跨兩個時段時，對陣照時段分開列（秘書處 2026-12-17 反映：
+   交流賽一天 21 組全部黏成一片，找不到自己那盤是上午還下午）。
+   只有真的跨兩個以上時段才分組——平常的日子只有一個時段，
+   維持原本「　對局：A vs B」的樣子，不要多一層縮排。
+   時間不明的排最後，不要讓空字串跑到 10:30 前面。 */
+function groupBySession(ps) {
+  var order = [], by = {};
+  ps.forEach(function (p) {
+    var t = p.time || '';
+    if (!by[t]) { by[t] = []; order.push(t); }
+    by[t].push(p);
+  });
+  if (order.length < 2) return null;
+  order.sort(function (a, b) {
+    if (a && b) return a < b ? -1 : a > b ? 1 : 0;
+    return a ? -1 : 1;
+  });
+  return order.map(function (t) { return { time: t, list: by[t] }; });
+}
+
 function matchLines(m, brief) {
   var lines = ['▍' + (m.times.length ? m.times.join('、') + '　' : '') + m.title];
   if (brief && m.players.length > PAIRS_BRIEF) {
     lines.push('　對局：共 ' + m.players.length + ' 組（當天早上會列出）');
   } else {
-    m.players.forEach(function (p) {
-      lines.push('　對局：' + (p.length > 1 ? p.join(' vs ') : p[0] + ' vs 待定'));
-    });
+    var groups = groupBySession(m.players);
+    if (groups) {
+      groups.forEach(function (g) {
+        var rounds = [];
+        g.list.forEach(function (p) {
+          if (p.round && rounds.indexOf(p.round) < 0) rounds.push(p.round);
+        });
+        lines.push('　' + (g.time || '時間未定') +
+          (rounds.length === 1 ? '　' + rounds[0] : '') +
+          '（' + g.list.length + ' 組）');
+        g.list.forEach(function (p) { lines.push('　　' + pairText(p)); });
+      });
+    } else {
+      m.players.forEach(function (p) { lines.push('　對局：' + pairText(p)); });
+    }
   }
   if (m.location) lines.push('　地點：' + m.location);
   // 公證每場都要有，沒指派時留著待辦提醒秘書處。
