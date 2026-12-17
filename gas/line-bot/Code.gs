@@ -206,10 +206,33 @@ function parseIcs(ics) {
       players: []
     });
   });
-  return out.sort(function (a, b) {
+  return groupSameTime(out.sort(function (a, b) {
     return a.date.localeCompare(b.date) ||
       (a.times[0] || '99').localeCompare(b.times[0] || '99');
-  });
+  }));
+}
+
+/* 同一天同一個開賽時間有好幾場時，把同系列的排在一起。
+   2026-12-18 日曆給的順序是「霸王賽補賽、交流賽、霸王賽補賽」，
+   兩場補賽被交流賽夾在中間（秘書處 2026-12-17 反映）。
+   依「系列第一次出現的順序」重排，不用系列名的字母序——
+   字母序會讓其他日子的排法無緣無故跟著變。 */
+function groupSameTime(ms) {
+  var out = [], i = 0;
+  while (i < ms.length) {
+    var j = i;
+    while (j < ms.length && ms[j].date === ms[i].date &&
+           (ms[j].times[0] || '') === (ms[i].times[0] || '')) j++;
+    var order = [], by = {};
+    ms.slice(i, j).forEach(function (m) {
+      var k = seriesKey(m.rawTitle) || m.title;
+      if (!by[k]) { by[k] = []; order.push(k); }
+      by[k].push(m);
+    });
+    order.forEach(function (k) { out.push.apply(out, by[k]); });
+    i = j;
+  }
+  return out;
 }
 
 /* 對局組合：pairings 的賽事名稱跟日曆標題寫法不同，不能直接比對字串。
@@ -233,7 +256,14 @@ function pairScore(m, p) {
   if (sa && sb && sa !== sb) return -1;
   var ea = a.match(/(\d+)\s*屆/), eb = b.match(/(\d+)\s*屆/);
   if (ea && eb && ea[1] !== eb[1]) return -1;     // 屆數不同一定不是同一場
-  var score = (sa && sa === sb ? 1 : 0) + (ea && eb ? 2 : 0);
+  /* 日曆標題直接寫出對戰雙方時（補賽常這樣寫：
+     「霸王賽第6輪補賽：張哲豪vs.陳天宸」），那就是決定性證據。
+     沒有這一條的話，同一天兩場補賽的分數會完全一樣，
+     程式分不出哪盤是哪場，結果兩場都不列對陣。 */
+  var names = (p.players || []).filter(Boolean);
+  var byName = names.length > 1 && names.every(function (n) { return a.indexOf(n) >= 0; });
+
+  var score = (sa && sa === sb ? 1 : 0) + (ea && eb ? 2 : 0) + (byName ? 5 : 0);
   STAGES.forEach(function (s) { if (a.indexOf(s) >= 0 && b.indexOf(s) >= 0) score += 1; });
   return score;
 }
