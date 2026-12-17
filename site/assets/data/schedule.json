@@ -1,46 +1,24 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-17T18:57:30+08:00",
+  "generated": "2026-12-18T01:55:54+08:00",
   "source": "海峰棋院公開行事曆",
   "range": {
-    "from": "2026-12-17",
-    "to": "2027-02-14"
+    "from": "2026-12-18",
+    "to": "2027-02-15"
   },
   "count": 27,
   "events": [
     {
-      "date": "2026-12-17",
-      "weekday": 3,
-      "title": "韓國國家隊交流賽1、2輪(上午10:30、下午)公證:夏大銘",
+      "date": "2026-12-18",
+      "weekday": 4,
+      "title": "韓國國家隊交流賽3、4輪(上、下午)公證:夏大銘",
       "name": "韓國國家隊交流賽",
-      "round": "1、2輪",
+      "round": "3、4輪",
       "series": "韓國交流賽",
       "series_slot": 16,
       "sessions": [
-        "10:30",
+        "10:00",
         "14:00"
-      ],
-      "time": "10:30",
-      "time_inferred": true,
-      "end_time": null,
-      "all_day": true,
-      "end_date": "2026-12-18",
-      "location": "",
-      "link": "https://www.google.com/calendar/event?eid=N3E3aGU4bTE0OXVlbmk5bnRscWFzcTlvdXUgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
-      "calendars": [
-        "海峰棋院公開行事曆"
-      ]
-    },
-    {
-      "date": "2026-12-18",
-      "weekday": 4,
-      "title": "霸王賽第6輪補賽：張哲豪vs.陳天宸(上午)公證：周平強",
-      "name": "霸王賽",
-      "round": "第6輪補賽：張哲豪vs.陳天宸",
-      "series": "霸王賽",
-      "series_slot": 15,
-      "sessions": [
-        "10:00"
       ],
       "time": "10:00",
       "time_inferred": true,
@@ -48,7 +26,7 @@
       "all_day": true,
       "end_date": "2026-12-19",
       "location": "",
-      "link": "https://www.google.com/calendar/event?eid=NmxzMmVwMWgwM2JtdG01MWpqYm4xa3Q4bjcgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
+      "link": "https://www.google.com/calendar/event?eid=Nml1aXM1ZThrZmZsa2E2M3JjaTUyaGJpMmQgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
       "calendars": [
         "海峰棋院公開行事曆"
       ]
@@ -78,14 +56,13 @@
     {
       "date": "2026-12-18",
       "weekday": 4,
-      "title": "韓國國家隊交流賽3、4輪(上、下午)公證:夏大銘",
-      "name": "韓國國家隊交流賽",
-      "round": "3、4輪",
-      "series": "韓國交流賽",
-      "series_slot": 16,
+      "title": "霸王賽第6輪補賽：張哲豪vs.陳天宸(上午)公證：周平強",
+      "name": "霸王賽",
+      "round": "第6輪補賽：張哲豪vs.陳天宸",
+      "series": "霸王賽",
+      "series_slot": 15,
       "sessions": [
-        "10:00",
-        "14:00"
+        "10:00"
       ],
       "time": "10:00",
       "time_inferred": true,
@@ -93,7 +70,7 @@
       "all_day": true,
       "end_date": "2026-12-19",
       "location": "",
-      "link": "https://www.google.com/calendar/event?eid=Nml1aXM1ZThrZmZsa2E2M3JjaTUyaGJpMmQgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
+      "link": "https://www.google.com/calendar/event?eid=NmxzMmVwMWgwM2JtdG01MWpqYm4xa3Q4bjcgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
       "calendars": [
         "海峰棋院公開行事曆"
       ]
@@ -607,6 +584,28 @@
       "end_date": "2027-02-12",
       "location": "",
       "link": "https://www.google.com/calendar/event?eid=MnQ3bnVxNjI2N2ZhZW9pOWozMTY5bDhhYTMgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
+      "calendars": [
+        "海峰棋院公開行事曆"
+      ]
+    },
+    {
+      "date": "2027-02-15",
+      "weekday": 0,
+      "title": "海峰盃32強",
+      "name": "海峰盃",
+      "round": "32強",
+      "series": "海峰盃",
+      "series_slot": 10,
+      "sessions": [
+        "11:00"
+      ],
+      "time": "11:00",
+      "time_inferred": true,
+      "end_time": null,
+      "all_day": true,
+      "end_date": "2027-02-16",
+      "location": "",
+      "link": "https://www.google.com/calendar/event?eid=N2x2Y2UyMXFybTZtMm40NGM3YzE5MzBjZHUgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
       "calendars": [
         "海峰棋院公開行事曆"
       ]
