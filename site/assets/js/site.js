@@ -157,6 +157,8 @@
           '<div class="footer-bottom">' +
             '<span>© ' + year + ' 中華職業圍棋協會 版權所有</span>' +
             '<span>106 台北市大安區敦化南路二段 105 號 9 樓　·　(02) 2702-8898</span>' +
+            '<span><a href="' + ROOT + 'about/privacy.html">隱私權政策</a>　·　' +
+              '<a href="' + ROOT + 'about/terms.html">服務條款</a></span>' +
           '</div>' +
         '</div>' +
       '</footer>';
