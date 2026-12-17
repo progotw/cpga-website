@@ -1,6 +1,17 @@
 {
  "photos": [
   {
+   "id": "3E27537EADB55AFD1231669BBEAE7D67",
+   "image": "assets/img/gallery/3E27537EADB55AFD1231669BBEAE7D67.jpg",
+   "width": 1200,
+   "height": 800,
+   "caption": "2026臺灣精銳 vs. 韓國國家隊交流賽】首日登場，年輕棋士表現亮眼",
+   "date": "2026-12-17",
+   "link": "https://www.haifong.org/news/content/3E27537EADB55AFD1231669BBEAE7D67",
+   "credit": "海峰棋院",
+   "local": true
+  },
+  {
    "id": "9D078A0E60D908AE2782940EEDC8EFC7",
    "image": "assets/img/gallery/9D078A0E60D908AE2782940EEDC8EFC7.jpg",
    "width": 1200,

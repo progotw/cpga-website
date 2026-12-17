@@ -1,10 +1,19 @@
 {
  "schema_version": 1,
- "generated": "2026-12-16T21:05:23+00:00",
+ "generated": "2026-12-17T10:57:30+00:00",
  "source": "海峰棋院 最新消息",
  "source_url": "https://www.haifong.org/news",
  "count": 120,
  "items": [
+  {
+   "id": "3E27537EADB55AFD1231669BBEAE7D67",
+   "date": "2026-12-17",
+   "catLabel": "比賽訊息",
+   "cat": "match",
+   "title": "【2026臺灣精銳 vs. 韓國國家隊交流賽】首日登場，年輕棋士表現亮眼",
+   "url": "https://www.haifong.org/news/content/3E27537EADB55AFD1231669BBEAE7D67",
+   "local": true
+  },
   {
    "id": "3D3D44CBD5241B8F7EB5A8E86F6440BB",
    "date": "2026-12-16",
@@ -1074,15 +1083,6 @@
    "cat": "match",
    "title": "【社會組 職棋甄選複賽 - 第一日成績】",
    "url": "https://www.haifong.org/news/content/BD29B4ED1FB02F8696D5CF918581C435",
-   "local": true
-  },
-  {
-   "id": "9334DE1173C0A6D33AEFA096E8EDE06F",
-   "date": "2026-07-14",
-   "catLabel": "比賽訊息",
-   "cat": "match",
-   "title": "【社會組 職棋甄選初賽 - 總成績】",
-   "url": "https://www.haifong.org/news/content/9334DE1173C0A6D33AEFA096E8EDE06F",
    "local": true
   }
  ]
