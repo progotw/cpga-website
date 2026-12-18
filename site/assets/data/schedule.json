@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-18T15:09:45+08:00",
+  "generated": "2026-12-18T18:32:42+08:00",
   "source": "海峰棋院公開行事曆",
   "range": {
     "from": "2026-12-18",
@@ -78,6 +78,28 @@
     {
       "date": "2026-12-19",
       "weekday": 5,
+      "title": "霸王賽第7輪補賽：施景堯vs.吳君成(下午)公證：周平強",
+      "name": "霸王賽",
+      "round": "第7輪補賽：施景堯vs.吳君成",
+      "series": "霸王賽",
+      "series_slot": 15,
+      "sessions": [
+        "14:00"
+      ],
+      "time": "14:00",
+      "time_inferred": true,
+      "end_time": null,
+      "all_day": true,
+      "end_date": "2026-12-20",
+      "location": "",
+      "link": "https://www.google.com/calendar/event?eid=NjlwOWpzbWRoNnZlcWhvaGJjNGd0bTV2aGYgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
+      "calendars": [
+        "海峰棋院公開行事曆"
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "weekday": 5,
       "title": "韓國國家隊交流賽5、6輪(上、下午)公證:夏大銘 記譜:吳若水",
       "name": "韓國國家隊交流賽",
       "round": "5、6輪",
@@ -94,28 +116,6 @@
       "end_date": "2026-12-20",
       "location": "",
       "link": "https://www.google.com/calendar/event?eid=MmN0NTgwZ2J0YmpjNjcydWZ0cjY4YXA4MWggNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
-      "calendars": [
-        "海峰棋院公開行事曆"
-      ]
-    },
-    {
-      "date": "2026-12-19",
-      "weekday": 5,
-      "title": "霸王賽第7輪補賽：施景堯vs.吳君成(下午)公證：周平強",
-      "name": "霸王賽",
-      "round": "第7輪補賽：施景堯vs.吳君成",
-      "series": "霸王賽",
-      "series_slot": 15,
-      "sessions": [
-        "14:00"
-      ],
-      "time": "14:00",
-      "time_inferred": true,
-      "end_time": null,
-      "all_day": true,
-      "end_date": "2026-12-20",
-      "location": "",
-      "link": "https://www.google.com/calendar/event?eid=NjlwOWpzbWRoNnZlcWhvaGJjNGd0bTV2aGYgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
       "calendars": [
         "海峰棋院公開行事曆"
       ]

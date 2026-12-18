@@ -1,26 +1,26 @@
 {
  "schema_version": 1,
- "generated": "2026-12-18T07:09:45+00:00",
+ "generated": "2026-12-18T10:32:42+00:00",
  "source": "海峰棋院 最新消息",
  "source_url": "https://www.haifong.org/news",
  "count": 120,
  "items": [
   {
+   "id": "3E27537EADB55AFD1231669BBEAE7D67",
+   "date": "2026-12-18",
+   "catLabel": "比賽訊息",
+   "cat": "match",
+   "title": "【2026臺灣精銳 vs. 韓國國家隊交流賽】第二日戰罷，王元均、盧奕銓單日兩連勝",
+   "url": "https://www.haifong.org/news/content/3E27537EADB55AFD1231669BBEAE7D67",
+   "local": true
+  },
+  {
    "id": "5FA4EC10B67908FE03D01459B044AE53",
    "date": "2026-12-18",
    "catLabel": "比賽訊息",
    "cat": "match",
-   "title": "第2屆新韓銀行世界棋仙戰 台灣代表許皓鋐、徐靖恩出戰!",
+   "title": "徐靖恩勝世界冠軍元晟溱，晉級世界棋仙戰16強",
    "url": "https://www.haifong.org/news/content/5FA4EC10B67908FE03D01459B044AE53",
-   "local": true
-  },
-  {
-   "id": "3E27537EADB55AFD1231669BBEAE7D67",
-   "date": "2026-12-17",
-   "catLabel": "比賽訊息",
-   "cat": "match",
-   "title": "【2026臺灣精銳 vs. 韓國國家隊交流賽】首日登場，年輕棋士表現亮眼",
-   "url": "https://www.haifong.org/news/content/3E27537EADB55AFD1231669BBEAE7D67",
    "local": true
   },
   {
