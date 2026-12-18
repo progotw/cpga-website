@@ -3247,6 +3247,23 @@
    "source": "manual"
   },
   {
+   "id": "manual:54",
+   "date": "2026-12-19",
+   "time": "14:00",
+   "event": "第2屆霸王賽（非公式戰）",
+   "round": "B組 第7輪",
+   "players": [
+    "吳君成",
+    "施景堯"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual",
+   "rescheduled_from": "2026-12-24"
+  },
+  {
    "id": "manual:2",
    "date": "2026-12-21",
    "time": "10:00",
@@ -4023,22 +4040,6 @@
    "players": [
     "吳彥諶",
     "陳威廷"
-   ],
-   "pending_opponent": false,
-   "status": "drawn",
-   "candidates": [],
-   "winner": null,
-   "source": "manual"
-  },
-  {
-   "id": "manual:54",
-   "date": "2026-12-24",
-   "time": "10:00",
-   "event": "第2屆霸王賽（非公式戰）",
-   "round": "B組 第7輪",
-   "players": [
-    "吳君成",
-    "施景堯"
    ],
    "pending_opponent": false,
    "status": "drawn",

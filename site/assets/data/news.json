@@ -1,10 +1,19 @@
 {
  "schema_version": 1,
- "generated": "2026-12-17T17:55:54+00:00",
+ "generated": "2026-12-18T06:16:33+00:00",
  "source": "海峰棋院 最新消息",
  "source_url": "https://www.haifong.org/news",
  "count": 120,
  "items": [
+  {
+   "id": "5FA4EC10B67908FE03D01459B044AE53",
+   "date": "2026-12-18",
+   "catLabel": "比賽訊息",
+   "cat": "match",
+   "title": "第2屆新韓銀行世界棋仙戰 台灣代表許皓鋐、徐靖恩出戰!",
+   "url": "https://www.haifong.org/news/content/5FA4EC10B67908FE03D01459B044AE53",
+   "local": true
+  },
   {
    "id": "3E27537EADB55AFD1231669BBEAE7D67",
    "date": "2026-12-17",
@@ -1074,15 +1083,6 @@
    "cat": "notice",
    "title": "第12屆 全羅南道 國手山脈 國際圍棋大會 大會規程",
    "url": "https://www.haifong.org/news/content/20CCDF07BF3A593E07A19104B43D555E",
-   "local": true
-  },
-  {
-   "id": "BD29B4ED1FB02F8696D5CF918581C435",
-   "date": "2026-07-16",
-   "catLabel": "比賽訊息",
-   "cat": "match",
-   "title": "【社會組 職棋甄選複賽 - 第一日成績】",
-   "url": "https://www.haifong.org/news/content/BD29B4ED1FB02F8696D5CF918581C435",
    "local": true
   }
  ]

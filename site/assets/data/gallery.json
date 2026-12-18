@@ -1,6 +1,17 @@
 {
  "photos": [
   {
+   "id": "5FA4EC10B67908FE03D01459B044AE53",
+   "image": "assets/img/gallery/5FA4EC10B67908FE03D01459B044AE53.jpg",
+   "width": 1200,
+   "height": 900,
+   "caption": "第2屆新韓銀行世界棋仙戰 台灣代表許皓鋐、徐靖恩出戰!",
+   "date": "2026-12-18",
+   "link": "https://www.haifong.org/news/content/5FA4EC10B67908FE03D01459B044AE53",
+   "credit": "海峰棋院",
+   "local": true
+  },
+  {
    "id": "3E27537EADB55AFD1231669BBEAE7D67",
    "image": "assets/img/gallery/3E27537EADB55AFD1231669BBEAE7D67.jpg",
    "width": 1200,
