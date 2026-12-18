@@ -283,15 +283,39 @@
       .finally(function () { btn.disabled = false; });
   });
 
+  /* 業餘與國外選手的入口。名錄裡的職業棋士不要從這裡加——
+     那條路（「尚未報名」的「加入名單」）會連上棋士編號與帳號，
+     從這裡打名字只會變成一筆對不到人的孤兒資料。 */
+  function guestFormHtml() {
+    return '<div class="card mt-2" style="padding:14px">' +
+      '<p class="mb-0" style="font-size:.9rem"><strong>手動新增</strong>　' +
+        '業餘棋手、國外棋士等<strong>不在職業棋士名錄裡</strong>的人。<br>' +
+        '<span class="muted">名錄裡的職業棋士請改用「尚未報名」那張表的「加入名單」，' +
+        '那樣才會連到他的棋士編號與帳號。</span></p>' +
+      '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-top:12px">' +
+        '<div class="field mb-0" style="flex:1 1 150px"><label>姓名</label>' +
+          '<input type="text" data-g="name" placeholder="例：朴廷桓"></div>' +
+        '<div class="field mb-0" style="flex:1 1 170px"><label>單位／國籍</label>' +
+          '<input type="text" data-g="affil" placeholder="例：韓國、台灣大學、業餘"></div>' +
+        '<div class="field mb-0" style="flex:1 1 150px"><label>備註（可留空）</label>' +
+          '<input type="text" data-g="note"></div>' +
+        '<button class="btn btn-accent btn-sm" data-act="guest" type="button">加入名單</button>' +
+      '</div></div>';
+  }
+
   function rosterHtml(list) {
-    if (!list.length) return '<p class="muted mb-0 mt-2" style="font-size:.9rem">目前沒有人報名。</p>';
+    if (!list.length) {
+      return '<p class="muted mb-0 mt-2" style="font-size:.9rem">目前沒有人報名。</p>' +
+        guestFormHtml();
+    }
     return '<div class="mt-2" style="overflow-x:auto"><table class="table"><thead><tr>' +
-      '<th>#</th><th>姓名</th><th>報名時間</th><th>來源</th><th>備註</th>' +
+      '<th>#</th><th>姓名</th><th>單位／國籍</th><th>報名時間</th><th>來源</th><th>備註</th>' +
       '<th>秘書處註記</th><th>狀態</th>' +
       '</tr></thead><tbody>' +
       list.map(function (e, i) {
         return '<tr><td>' + (i + 1) + '</td>' +
           '<td>' + esc(e.display_name) + '</td>' +
+          '<td>' + esc(e.affiliation || '') + '</td>' +
           '<td>' + esc(new Date(e.created_at).toLocaleString('zh-TW')) + '</td>' +
           '<td>' + (e.by_admin ? '秘書處代填' : '棋士自行報名') + '</td>' +
           '<td>' + esc(e.note || '') + '</td>' +
@@ -307,12 +331,12 @@
       '<p class="muted mb-0 mt-1" style="font-size:.82rem">' +
         '「備註」是棋士自己填的，「秘書處註記」只有管理員看得到，' +
         '棋士在報名頁和匯出給外部的名單上都看不到。打完字點到別處就會存。</p>' +
-      '</div>';
+      '</div>' + guestFormHtml();
   }
 
   function fetchRoster(id) {
     return A.client.from('entries')
-      .select('id,display_name,player_id,note,withdrawn,created_at,by_admin')
+      .select('id,display_name,player_id,note,withdrawn,created_at,by_admin,affiliation')
       .eq('tournament_id', id)
       .order('created_at', { ascending: true })
       .then(function (res) {
@@ -335,12 +359,13 @@
   }
 
   function downloadCsv(title, list, order) {
-    var head = ['序號', '姓名', '段位', '生日', FEE_YEAR + '對局費', FEE_YEAR + '對局費排名',
+    var head = ['序號', '姓名', '段位', '單位／國籍', '生日',
+                FEE_YEAR + '對局費', FEE_YEAR + '對局費排名',
                 '報名時間', '來源', '備註', '秘書處註記', '棋士id'];
     var cell = function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; };
     var lines = [head.map(cell).join(',')];
     sortRoster(joinRoster(list), order).forEach(function (e, i) {
-      lines.push([i + 1, e.name, e.rank, e.birthLabel,
+      lines.push([i + 1, e.name, e.rank, e.affiliation || '', e.birthLabel,
         e.fee || '', e.feeRank || '',
         new Date(e.created_at).toLocaleString('zh-TW'),
         e.by_admin ? '秘書處代填' : '棋士自行報名',
@@ -415,8 +440,13 @@
       var p = (e.player_id && byId[e.player_id]) || byName[e.display_name] || null;
       var pid = p ? p.id : e.player_id;
       var b = x.birth[pid];
+      /* 名錄裡沒有、也沒有棋士編號 → 業餘或國外選手。
+         跟「名字打錯所以對不到名錄」要分開：後者有編號，是真的要修的錯。 */
+      var guest = !p && !e.player_id;
       return {
         id: pid,
+        guest: guest,
+        affiliation: e.affiliation || '',
         name: p ? p.name : e.display_name,
         rank: p ? p.rank : '',
         dan: p ? p.dan : 0,
@@ -443,17 +473,27 @@
     if (a.birthKey && b.birthKey) return a.birthKey < b.birthKey ? -1 : a.birthKey > b.birthKey ? 1 : 0;
     return a.birthKey ? -1 : b.birthKey ? 1 : 0;
   }
+  /* 業餘與國外選手沒有段位也沒有生日，三種排法都排不出位置，
+     一律收在最後（秘書處 2026-12-18 指定），彼此照報名先後。
+     這一層要在所有排法之前比，否則「依對局費」會把他們混進中間。 */
   function sortRoster(arr, order) {
+    function by(cmp) {
+      return arr.sort(function (a, b) {
+        if (a.guest !== b.guest) return a.guest ? 1 : -1;
+        if (a.guest) return new Date(a.created_at) - new Date(b.created_at);
+        return cmp(a, b);
+      });
+    }
     if (order === 'time') {
-      return arr.sort(function (a, b) { return new Date(a.created_at) - new Date(b.created_at); });
+      return by(function (a, b) { return new Date(a.created_at) - new Date(b.created_at); });
     }
     if (order === 'fee') {
-      return arr.sort(function (a, b) {
+      return by(function (a, b) {
         var ra = a.feeRank || 9999, rb = b.feeRank || 9999;
         return (ra - rb) || (b.dan - a.dan) || byBirth(a, b);
       });
     }
-    return arr.sort(function (a, b) { return (b.dan - a.dan) || byBirth(a, b); });
+    return by(function (a, b) { return (b.dan - a.dan) || byBirth(a, b); });
   }
 
   /* 不列入催報名單的棋士。名錄每天從海峰同步，無法在那邊刪，所以在這裡排除；
@@ -512,12 +552,21 @@
 
   function promoHtml(list, order) {
     var arr = sortRoster(joinRoster(list), order);
-    var parts = arr.map(function (x) { return x.name + x.rank; });
+    /* 職業棋士接段位，業餘與國外選手接單位／國籍 */
+    var parts = arr.map(function (x) {
+      return x.guest
+        ? x.name + (x.affiliation ? '（' + x.affiliation + '）' : '')
+        : x.name + x.rank;
+    });
     var lines = [];
     for (var i = 0; i < parts.length; i += 8) {
       lines.push(parts.slice(i, i + 8).join('、') + (i + 8 < parts.length ? '、' : ''));
     }
-    var unmatched = arr.filter(function (x) { return !x.matched; }).map(function (x) { return x.name; });
+    /* 業餘與國外選手本來就不在名錄裡，不是錯誤，不要警告——
+       每加一位就亮一次，久了這行就沒人看了。
+       有棋士編號卻對不到名錄才是真的要修（多半是名字打錯）。 */
+    var unmatched = arr.filter(function (x) { return !x.matched && !x.guest; })
+      .map(function (x) { return x.name; });
 
     return '<div class="mt-2">' +
       '<div class="field" style="max-width:260px">' +
@@ -674,6 +723,67 @@
       }).catch(function (err) {
         btn.disabled = false; btn.textContent = label;
         say('error', '加入失敗：' + A.message(err));
+      });
+
+    } else if (act === 'guest') {
+      /* 業餘／國外選手。user_id 與 player_id 都留空，所以兩道唯一索引
+         都管不到這種列，重複只能在這裡先查一次再問承辦人——
+         同名的業餘選手不罕見，硬擋會把兩個人擋成一個。 */
+      var box = card.querySelector('[data-roster]');
+      var gv = function (k) {
+        var el = box.querySelector('[data-g="' + k + '"]');
+        return el ? el.value.trim() : '';
+      };
+      var gname = gv('name');
+      if (!gname) { say('error', '請先填姓名。'); return; }
+      if (gname.length > 40) { say('error', '姓名太長。'); return; }
+
+      var gaffil = gv('affil'), gnote = gv('note');
+      btn.disabled = true; btn.textContent = '加入中…';
+
+      Promise.all([loadPlayers(), fetchRoster(id)]).then(function (r) {
+        var list = r[1];
+        /* 名錄裡有同名的人 → 多半是走錯入口，提醒一下 */
+        var inRoster = players.filter(function (p) { return p.name === gname; })[0];
+        if (inRoster && !confirm(
+            '「' + gname + '」在職業棋士名錄裡（' + (inRoster.rank || '') + '）。\n\n'
+            + '從這裡加不會連到他的棋士編號與帳號，段位也不會帶出來。\n'
+            + '建議改用「尚未報名」那張表的「加入名單」。\n\n'
+            + '還是要從這裡加嗎？')) {
+          return null;
+        }
+        var dup = list.filter(function (e) {
+          return !e.withdrawn && e.display_name === gname;
+        })[0];
+        if (dup && !confirm(
+            '名單上已經有「' + gname + '」'
+            + (dup.affiliation ? '（' + dup.affiliation + '）' : '') + '。\n\n'
+            + '如果是同名的另一個人就按確定，否則請按取消。')) {
+          return null;
+        }
+        return A.client.from('entries').insert({
+          tournament_id: id,
+          user_id: null,
+          player_id: '',
+          display_name: gname,
+          affiliation: gaffil,
+          note: gnote,
+          by_admin: true
+        });
+      }).then(function (res) {
+        if (!res) return;                       // 承辦人取消了
+        if (res.error) throw res.error;
+        counts[id] = (counts[id] || 0) + 1;
+        var rb = card.querySelector('button[data-act="roster"]');
+        if (rb) rb.textContent = '報名名單（' + counts[id] + '）';
+        return fetchRoster(id).then(function (list) {
+          box.innerHTML = rosterHtml(list);
+          say('', '已將 ' + gname + ' 加入名單。');
+        });
+      }).catch(function (err) {
+        say('error', '加入失敗：' + A.message(err));
+      }).finally(function () {
+        btn.disabled = false; btn.textContent = '加入名單';
       });
 
     } else if (act === 'copy') {
