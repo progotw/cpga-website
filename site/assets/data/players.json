@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-20T10:08:53+00:00",
+ "generated": "2026-12-21T11:49:10+00:00",
  "source": "海峰棋院 職業棋士名錄",
  "source_url": "https://www.haifong.org/profession",
  "count": 146,
@@ -3370,11 +3370,11 @@
    "rank": "二段",
    "photo": "assets/img/players/9D9CE3D386D8B7E6177A2CAF682FB380.jpg",
    "history": [],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
-     "value": "14勝15負　勝率48.3%"
+     "value": "14勝17負 勝率45.2%"
     },
     {
      "label": "世界賽",
@@ -3396,15 +3396,15 @@
    "rank": "二段",
    "photo": "assets/img/players/403CCFF3850BDA70455BBF929FCA4AB7.jpg",
    "history": [],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
-     "value": "15勝16負   勝率48.4%"
+     "value": "18勝18負 勝率50.0%"
     },
     {
      "label": "世界賽",
-     "value": "0勝0負   勝率0%"
+     "value": "0勝1負   勝率0%"
     },
     {
      "label": "去年度總成績",
@@ -3448,7 +3448,7 @@
    "rank": "初段",
    "photo": "assets/img/players/13457E7445F9AFA1EFBB5651322429FE.jpg",
    "history": [],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
@@ -3474,7 +3474,7 @@
    "rank": "初段",
    "photo": "assets/img/players/945647E17CE9BB405E0BAFB0867DDFAF.jpg",
    "history": [],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
@@ -3500,7 +3500,7 @@
    "rank": "初段",
    "photo": "assets/img/players/86D4681C71D90F91ED128A3AE3CEB875.jpg",
    "history": [],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
