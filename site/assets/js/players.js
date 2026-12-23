@@ -86,6 +86,34 @@
         });
       })(root);
 
+      /* 連續的 <br> 併成一個。
+
+         海峰的原始碼每個項目之間都是 <br /><br />，直接照搬會變成
+         項目之間各夾一條空行，一年三項就拉得很長。
+
+         原本是用 CSS 的「.player-bio br + br { display:none }」處理，
+         那是錯的：+ 只看元素、看不到中間的文字節點，所以
+         「甲<br><br>乙<br><br>丙」裡第二、三、四個 br 全都「緊鄰著一個 br」，
+         會被一起隱藏，整段只剩第一個換行活著，項目因此黏成一片。
+
+         改在這裡做：往後找下一個元素，中間只有空白才算連續，
+         這樣才分得出「真的連著兩個 br」和「中間其實隔著一個項目」。 */
+      [].slice.call(root.querySelectorAll('br')).forEach(function (br) {
+        var n = br.nextSibling;
+        while (n) {
+          var next = n.nextSibling;
+          if (n.nodeType === 3) {
+            if (!/^\s*$/.test(n.nodeValue)) break;   // 中間有字，不算連續
+            n.parentNode.removeChild(n);
+          } else if (n.nodeType === 1 && n.tagName === 'BR') {
+            n.parentNode.removeChild(n);
+          } else {
+            break;
+          }
+          n = next;
+        }
+      });
+
       return root.innerHTML;
     },
 
