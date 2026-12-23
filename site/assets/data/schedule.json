@@ -1,36 +1,13 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-23T19:28:25+08:00",
+  "generated": "2026-12-24T03:00:23+08:00",
   "source": "海峰棋院公開行事曆",
   "range": {
-    "from": "2026-12-23",
-    "to": "2027-02-20"
+    "from": "2026-12-24",
+    "to": "2027-02-21"
   },
-  "count": 23,
+  "count": 22,
   "events": [
-    {
-      "date": "2026-12-23",
-      "weekday": 2,
-      "title": "霸王賽循環圈第5、6輪(上、下午)公證：夏大銘",
-      "name": "霸王賽",
-      "round": "循環圈第5、6輪",
-      "series": "霸王賽",
-      "series_slot": 15,
-      "sessions": [
-        "10:00",
-        "14:00"
-      ],
-      "time": "10:00",
-      "time_inferred": true,
-      "end_time": null,
-      "all_day": true,
-      "end_date": "2026-12-24",
-      "location": "",
-      "link": "https://www.google.com/calendar/event?eid=NzBkbXJiM2tjdHZwOHYyYzVvanU4OTZ0MG0gNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
-      "calendars": [
-        "海峰棋院公開行事曆"
-      ]
-    },
     {
       "date": "2026-12-24",
       "weekday": 3,
