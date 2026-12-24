@@ -156,11 +156,22 @@ def add_manual(rows, manual):
         if names:
             have.add((p.get('date'), names))
 
+    # 只填一位的「對手未定」場次要讓位給真正的對戰組合：官方公布之後
+    # 同一天同一人會同時出現「對手尚未產生」和真正的那一盤，看起來像兩場。
+    have_one = set()
+    for p in rows:
+        for x in (p.get('players') or []):
+            if x:
+                have_one.add((p.get('date'), x))
+
     added = skipped = 0
     for m in manual:
         names = frozenset(x for x in (m.get('players') or []) if x)
         date = str(m.get('date') or '')
-        if not date or len(names) < 2:
+        if not date or not names:
+            continue
+        if len(names) == 1 and (date, next(iter(names))) in have_one:
+            skipped += 1
             continue
         if (date, names) in have:
             skipped += 1
@@ -176,7 +187,7 @@ def add_manual(rows, manual):
             'event': m.get('event') or '',
             'round': m.get('round') or '',
             'players': sorted(names),
-            'pending_opponent': False,
+            'pending_opponent': len(names) < 2,
             'status': 'drawn',
             'candidates': [],
             'winner': None,

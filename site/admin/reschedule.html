@@ -82,7 +82,7 @@
         <select id="mP1"><option value="">載入中…</option></select>
       </div>
       <div class="field mb-0" style="flex:1 1 200px">
-        <label for="mP2">棋士二</label>
+        <label for="mP2">棋士二（可留空）</label>
         <select id="mP2"><option value="">載入中…</option></select>
       </div>
       <div class="field mb-0" style="flex:1 1 200px">
@@ -374,7 +374,13 @@
     }).join('');
     ['mP1', 'mP2'].forEach(function (id) {
       var el = document.getElementById(id);
-      if (el) el.innerHTML = opts;
+      if (!el) return;
+      /* 棋士二的空白選項要寫清楚那是一個選擇，不是還沒選。
+         寫「請選擇」的話沒有人敢留著不動。 */
+      el.innerHTML = id === 'mP2'
+        ? opts.replace('<option value="">請選擇</option>',
+            '<option value="">（對手未定，之後再補）</option>')
+        : opts;
     });
   }
 
@@ -425,11 +431,14 @@
     var p1 = v('mP1'), p2 = v('mP2');
     var state = document.getElementById('mState');
 
-    if (!date || !event || !p1 || !p2) {
-      state.textContent = '日期、賽事與兩位棋士都要填。';
+    /* 第二位可以留空：淘汰賽的種子直接進下一輪，那一盤一定要下、
+       時間也定了，只有對手要等前一輪結果。留空的話棋士看到
+       「對手：尚未產生」，總比那天整個空白、不知道要到場好。 */
+    if (!date || !event || !p1) {
+      state.textContent = '日期、賽事與第一位棋士都要填。';
       return;
     }
-    if (p1 === p2) {
+    if (p2 && p1 === p2) {
       state.textContent = '兩位棋士不能是同一人。';
       return;
     }
@@ -437,7 +446,7 @@
     state.textContent = '新增中…';
     A.client.from('manual_pairings').insert({
       date: date, time: time, event: event, round: v('mRound'),
-      players: [p1, p2], note: v('mNote'), updated_by: me.user.id
+      players: p2 ? [p1, p2] : [p1], note: v('mNote'), updated_by: me.user.id
     }).select().then(function (r) {
       if (r.error) throw r.error;
       manual = manual.concat(r.data || []).sort(function (a, b) {
