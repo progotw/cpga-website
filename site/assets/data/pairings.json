@@ -2,7 +2,7 @@
  "_說明": "各輪對戰組合，抓自海峰的抽籤結果公告，供職業棋士專區顯示個人賽程。players 只列得以辨識的棋士；pending_opponent 為 true 表示對手尚未產生。",
  "schema_version": 1,
  "source": "海峰棋院 抽籤結果公告",
- "count": 290,
+ "count": 292,
  "pairings": [
   {
    "date": "2026-08-13",
@@ -4122,6 +4122,36 @@
     "黃柏人"
    ],
    "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "manual:124",
+   "date": "2026-12-29",
+   "time": "14:00",
+   "event": "第3屆霸王賽（非公式戰）",
+   "round": "四強",
+   "players": [
+    "吳彥諶"
+   ],
+   "pending_opponent": true,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "manual:125",
+   "date": "2026-12-29",
+   "time": "14:00",
+   "event": "第3屆霸王賽（非公式戰）",
+   "round": "四強",
+   "players": [
+    "沈逸恩"
+   ],
+   "pending_opponent": true,
    "status": "drawn",
    "candidates": [],
    "winner": null,
