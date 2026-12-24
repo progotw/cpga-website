@@ -10,6 +10,27 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23ffffff'/><circle cx='12.5' cy='16' r='8.2' fill='none' stroke='%23111111' stroke-width='2.6'/><circle cx='20.5' cy='16' r='7.8' fill='%233f3b39'/></svg>">
+<style>
+  /* 報名名單：欄位多（姓名、單位、時間、來源、備註、註記、狀態），
+     不給最小寬度的話瀏覽器會把欄位壓扁、改成一個字一行，
+     「曾品傑」變直排、「棋士自行報名」拉成六行，整張表高得看不完。
+     給了最小寬度，放不下時外層改成橫向捲動，每列就只有一行高。 */
+  .roster-table { min-width: 820px; }
+  .roster-table th,
+  .roster-table td { padding: 8px 10px; font-size: .88rem; vertical-align: middle; }
+
+  /* 這幾欄本來就該一行。用 class 不用 nth-child：
+     「單位／國籍」那欄會整欄不顯示，位置是會變的。 */
+  .roster-table .c-name,
+  .roster-table .c-affil,
+  .roster-table .c-time,
+  .roster-table .c-src,
+  .roster-table .c-state { white-space: nowrap; }
+
+  /* 備註與秘書處註記是可長可短的文字，剩下的寬度給它們 */
+  .roster-table .c-note { min-width: 110px; }
+  .roster-table .c-admin { min-width: 130px; }
+</style>
 </head>
 <body style="background:var(--paper-2)">
 
@@ -21,7 +42,9 @@
   </div>
 </div>
 
-<main class="admin-wrap" style="max-width:900px">
+<!-- 980 不是 900：報名名單欄位多（姓名、時間、來源、備註、註記、狀態），
+     900 會差十幾 px 放不下，把最常按的「取消報名」擠到橫向捲軸外面。 -->
+<main class="admin-wrap" style="max-width:980px">
   <div class="section-head section-head--row">
     <div>
       <h1 style="font-size:1.5rem;margin-bottom:4px">賽事報名</h1>
@@ -303,32 +326,48 @@
       '</div></div>';
   }
 
+  /* 2026/12/15 09:58。toLocaleString 會給「2026/12/15 上午9:58:17」，
+     秒數沒有人會看，上午下午又讓這一欄忽寬忽窄。 */
+  function stamp(iso) {
+    var d = new Date(iso);
+    if (isNaN(d)) return '';
+    var p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '/' + p(d.getMonth() + 1) + '/' + p(d.getDate()) +
+      ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+
   function rosterHtml(list) {
     if (!list.length) {
       return '<p class="muted mb-0 mt-2" style="font-size:.9rem">目前沒有人報名。</p>' +
         guestFormHtml();
     }
-    return '<div class="mt-2" style="overflow-x:auto"><table class="table"><thead><tr>' +
-      '<th>#</th><th>姓名</th><th>單位／國籍</th><th>報名時間</th><th>來源</th><th>備註</th>' +
+    /* 全職業的賽事沒有人有單位，那一欄整列空白卻佔掉將近 90px，
+       把最常按的「取消報名」擠到橫向捲軸外面。有業餘或國外選手才顯示。 */
+    var hasAffil = list.some(function (e) { return (e.affiliation || '').trim(); });
+
+    return '<div class="mt-2" style="overflow-x:auto">' +
+      '<table class="table roster-table"><thead><tr>' +
+      '<th>#</th><th>姓名</th>' + (hasAffil ? '<th>單位／國籍</th>' : '') +
+      '<th>報名時間</th><th>來源</th><th>備註</th>' +
       '<th>秘書處註記</th><th>狀態</th>' +
       '</tr></thead><tbody>' +
       list.map(function (e, i) {
         return '<tr><td>' + (i + 1) + '</td>' +
-          '<td>' + esc(e.display_name) + '</td>' +
-          '<td>' + esc(e.affiliation || '') + '</td>' +
-          '<td>' + esc(new Date(e.created_at).toLocaleString('zh-TW')) + '</td>' +
-          '<td>' + (e.by_admin ? '秘書處代填' : '棋士自行報名') + '</td>' +
-          '<td>' + esc(e.note || '') + '</td>' +
+          '<td class="c-name">' + esc(e.display_name) + '</td>' +
+          (hasAffil ? '<td class="c-affil">' + esc(e.affiliation || '') + '</td>' : '') +
+          '<td class="c-time">' + esc(stamp(e.created_at)) + '</td>' +
+          '<td class="c-src">' + (e.by_admin ? '秘書處代填' : '棋士自行報名') + '</td>' +
+          '<td class="c-note">' + esc(e.note || '') + '</td>' +
           /* 直接在格子裡打字、離開欄位就存。再多一顆「儲存」按鈕的話，
              打完字直接關頁面就會不見，而且不會有任何提示。 */
-          '<td><input type="text" data-adminnote="' + e.id + '"' +
+          '<td class="c-admin"><input type="text" data-adminnote="' + e.id + '"' +
             ' value="' + esc(e.adminNote || '') + '"' +
-            ' placeholder="僅秘書處可見" style="width:100%;min-width:150px;' +
+            ' placeholder="僅秘書處可見" style="width:100%;' +
             'font-size:.88rem;padding:4px 6px"></td>' +
           /* 取消與恢復。棋士自己只取消得了有接上帳號的那筆，
              代填的、沒帳號的、業餘與國外選手全都沒有人能取消，
              臨時棄賽或加錯人就只能留在名單上。 */
-          '<td style="white-space:nowrap">' +
+          '<td class="c-state">' +
             (e.withdrawn
               ? '<span class="muted">已取消</span>　' +
                 '<button class="btn btn-ghost btn-sm" data-act="restore"' +
