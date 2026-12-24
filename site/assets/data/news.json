@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-23T19:00:24+00:00",
+ "generated": "2026-12-24T08:34:38+00:00",
  "source": "海峰棋院 最新消息",
  "source_url": "https://www.haifong.org/news",
  "count": 120,
@@ -426,6 +426,15 @@
    "cat": "notice",
    "title": "第2屆 龍星賽 簡章",
    "url": "https://www.haifong.org/news/content/CC6390A22902CF20ACA76BE3CDEDF236",
+   "local": true
+  },
+  {
+   "id": "97B64A4CCC986DC450FF45801EE5E376",
+   "date": "2026-10-24",
+   "catLabel": "比賽訊息",
+   "cat": "match",
+   "title": "第25屆海峰盃長青圍棋賽 主辦單位的話",
+   "url": "https://www.haifong.org/news/content/97B64A4CCC986DC450FF45801EE5E376",
    "local": true
   },
   {
@@ -1074,15 +1083,6 @@
    "cat": "match",
    "title": "【社會組 職棋甄選複賽 - 第二日成績】",
    "url": "https://www.haifong.org/news/content/156ABD5851EB49E4AB29357B916DC2B4",
-   "local": true
-  },
-  {
-   "id": "20CCDF07BF3A593E07A19104B43D555E",
-   "date": "2026-07-17",
-   "catLabel": "公告",
-   "cat": "notice",
-   "title": "第12屆 全羅南道 國手山脈 國際圍棋大會 大會規程",
-   "url": "https://www.haifong.org/news/content/20CCDF07BF3A593E07A19104B43D555E",
    "local": true
   }
  ]

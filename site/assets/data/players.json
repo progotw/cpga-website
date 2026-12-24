@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-23T11:29:04+00:00",
+ "generated": "2026-12-24T08:35:18+00:00",
  "source": "海峰棋院 職業棋士名錄",
  "source_url": "https://www.haifong.org/profession",
  "count": 146,
@@ -3838,7 +3838,7 @@
    "rank": "初段",
    "photo": "assets/img/players/49D6C8A4D62E0918E9CB8628417A5155.jpg",
    "history": [],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
@@ -3864,7 +3864,7 @@
    "rank": "初段",
    "photo": "assets/img/players/9A6C5B763F85D75AFCB337502A485757.jpg",
    "history": [],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
@@ -3890,7 +3890,7 @@
    "rank": "初段",
    "photo": "assets/img/players/465B233177CF9525D2CD7B642B932693.jpg",
    "history": [],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
@@ -3916,7 +3916,7 @@
    "rank": "初段",
    "photo": "assets/img/players/DBB39646C51ABED6B86C346731EA8C1E.jpg",
    "history": [],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
@@ -3942,7 +3942,7 @@
    "rank": "初段",
    "photo": "assets/img/players/D22D25EACDA34CD7C1E02C36CB6DD873.jpg",
    "history": [],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
@@ -3968,15 +3968,15 @@
    "rank": "初段",
    "photo": "assets/img/players/BB19A81D2A276320E28F25EFC92E0747.jpg",
    "history": [],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
-     "value": "11勝15負　勝率42.3%"
+     "value": "11勝16負 勝率40.7%"
     },
     {
      "label": "世界賽",
-     "value": "0勝0負　勝率0%"
+     "value": "0勝1負　勝率0%"
     }
    ],
    "body": "<p><strong>簡介</strong><br /><br />\n生日：2011年11月12日</p><br />\n<br />\n<p>2026年入段</p><br />\n</p>",
@@ -4067,7 +4067,7 @@
    "id": "1C6FAEB73621CACF9673D47672FD3B81",
    "name": "楊淞賁",
    "rank": "初段",
-   "photo": "",
+   "photo": "assets/img/players/1C6FAEB73621CACF9673D47672FD3B81.jpg",
    "history": [],
    "seasonLabel": "",
    "season": [],
@@ -4106,7 +4106,7 @@
    "id": "976F44379E0BE5ACE5A3DB28EC858B6F",
    "name": "蔡品倩",
    "rank": "初段",
-   "photo": "",
+   "photo": "assets/img/players/976F44379E0BE5ACE5A3DB28EC858B6F.jpg",
    "history": [],
    "seasonLabel": "",
    "season": [],
@@ -4119,7 +4119,7 @@
    "id": "BBB0E9B49083FA22B1EE7A94A42D94C0",
    "name": "林秉寬",
    "rank": "初段",
-   "photo": "",
+   "photo": "assets/img/players/BBB0E9B49083FA22B1EE7A94A42D94C0.jpg",
    "history": [],
    "seasonLabel": "",
    "season": [],
@@ -4132,7 +4132,7 @@
    "id": "FC516B03235C63EABB357B83E215D9FA",
    "name": "謝知勵",
    "rank": "初段",
-   "photo": "",
+   "photo": "assets/img/players/FC516B03235C63EABB357B83E215D9FA.jpg",
    "history": [],
    "seasonLabel": "",
    "season": [],
