@@ -325,7 +325,20 @@
             ' value="' + esc(e.adminNote || '') + '"' +
             ' placeholder="僅秘書處可見" style="width:100%;min-width:150px;' +
             'font-size:.88rem;padding:4px 6px"></td>' +
-          '<td>' + (e.withdrawn ? '已取消' : '報名中') + '</td></tr>';
+          /* 取消與恢復。棋士自己只取消得了有接上帳號的那筆，
+             代填的、沒帳號的、業餘與國外選手全都沒有人能取消，
+             臨時棄賽或加錯人就只能留在名單上。 */
+          '<td style="white-space:nowrap">' +
+            (e.withdrawn
+              ? '<span class="muted">已取消</span>　' +
+                '<button class="btn btn-ghost btn-sm" data-act="restore"' +
+                  ' data-eid="' + e.id + '" data-ename="' + esc(e.display_name) + '"' +
+                  ' type="button">恢復</button>'
+              : '報名中　' +
+                '<button class="btn btn-ghost btn-sm" data-act="withdraw"' +
+                  ' data-eid="' + e.id + '" data-ename="' + esc(e.display_name) + '"' +
+                  ' type="button">取消報名</button>') +
+          '</td></tr>';
       }).join('') +
       '</tbody></table>' +
       '<p class="muted mb-0 mt-1" style="font-size:.82rem">' +
@@ -785,6 +798,38 @@
       }).finally(function () {
         btn.disabled = false; btn.textContent = '加入名單';
       });
+
+    } else if (act === 'withdraw' || act === 'restore') {
+      /* 不刪除那一列，只改狀態（秘書處 2026-12-24 指定）。
+         留著才看得出這個人報過又退掉，出缺席爭議時這就是依據，
+         而且棋士自己若有帳號，他那邊看到的狀態也會跟著一致。 */
+      var box = card.querySelector('[data-roster]');
+      var eid = btn.getAttribute('data-eid');
+      var ename = btn.getAttribute('data-ename') || '這筆報名';
+      var off = act === 'withdraw';
+
+      if (off && !confirm('要取消「' + ename + '」的報名嗎？\n\n'
+          + '資料會留著，狀態改成「已取消」，之後可以按「恢復」改回來。')) {
+        return;
+      }
+
+      btn.disabled = true;
+      A.client.from('entries').update({ withdrawn: off }).eq('id', eid)
+        .then(function (res) {
+          if (res.error) throw res.error;
+          counts[id] = Math.max(0, (counts[id] || 0) + (off ? -1 : 1));
+          var rb = card.querySelector('button[data-act="roster"]');
+          if (rb) rb.textContent = '報名名單（' + counts[id] + '）';
+          return fetchRoster(id);
+        })
+        .then(function (list) {
+          box.innerHTML = rosterHtml(list);
+          say('', off ? '已取消 ' + ename + ' 的報名。' : '已恢復 ' + ename + ' 的報名。');
+        })
+        .catch(function (err) {
+          btn.disabled = false;
+          say('error', (off ? '取消' : '恢復') + '失敗：' + A.message(err));
+        });
 
     } else if (act === 'copy') {
       var ta = card.querySelector('[data-promo]');
