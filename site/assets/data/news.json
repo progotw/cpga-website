@@ -1,10 +1,19 @@
 {
  "schema_version": 1,
- "generated": "2026-12-24T18:45:33+00:00",
+ "generated": "2026-12-25T11:31:21+00:00",
  "source": "海峰棋院 最新消息",
  "source_url": "https://www.haifong.org/news",
  "count": 120,
  "items": [
+  {
+   "id": "98DBAB8FD56FE9F1423B69302B8E56C2",
+   "date": "2026-12-25",
+   "catLabel": "比賽訊息",
+   "cat": "match",
+   "title": "海峰盃長青圍棋賽耶誕登場 近300名長青棋手齊聚、百歲棋士葉其明吸睛",
+   "url": "https://www.haifong.org/news/content/98DBAB8FD56FE9F1423B69302B8E56C2",
+   "local": true
+  },
   {
    "id": "2998F0029E1222F6AA0C1F69C7842F0D",
    "date": "2026-12-24",
@@ -1074,15 +1083,6 @@
    "cat": "match",
    "title": "【社會組 職棋甄選複賽 - 第四日成績 / 蔡品倩晉升新科職棋】",
    "url": "https://www.haifong.org/news/content/BBA0EC09B7C87807B970177196D8415D",
-   "local": true
-  },
-  {
-   "id": "5959BF659C06878C654CD75E843EC6DB",
-   "date": "2026-07-20",
-   "catLabel": "比賽訊息",
-   "cat": "match",
-   "title": "【社會組 職棋甄選複賽 - 第三日成績】",
-   "url": "https://www.haifong.org/news/content/5959BF659C06878C654CD75E843EC6DB",
    "local": true
   }
  ]
