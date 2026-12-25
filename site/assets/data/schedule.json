@@ -1,33 +1,13 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-25T19:31:21+08:00",
+  "generated": "2026-12-26T02:43:58+08:00",
   "source": "海峰棋院公開行事曆",
   "range": {
-    "from": "2026-12-25",
-    "to": "2027-02-22"
+    "from": "2026-12-26",
+    "to": "2027-02-23"
   },
   "count": 22,
   "events": [
-    {
-      "date": "2026-12-25",
-      "weekday": 4,
-      "title": "北區長青賽(大直典華五樓合翼廳)",
-      "name": "北區長青賽(大直典華五樓合翼廳)",
-      "round": "",
-      "series": "北區長青賽(大直典華五樓合翼廳)",
-      "series_slot": 26,
-      "sessions": [],
-      "time": null,
-      "time_inferred": false,
-      "end_time": null,
-      "all_day": true,
-      "end_date": "2026-12-26",
-      "location": "",
-      "link": "https://www.google.com/calendar/event?eid=MGVnZHNmM2Q3dHI5bGgzbGVpZDkyNjB0Y2wgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
-      "calendars": [
-        "海峰棋院公開行事曆"
-      ]
-    },
     {
       "date": "2026-12-29",
       "weekday": 1,
@@ -490,6 +470,28 @@
       "end_date": "2027-02-23",
       "location": "",
       "link": "https://www.google.com/calendar/event?eid=NDc1ZTFoaGM4dWwxaDg0NzcydmpyNnJsanAgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
+      "calendars": [
+        "海峰棋院公開行事曆"
+      ]
+    },
+    {
+      "date": "2027-02-23",
+      "weekday": 1,
+      "title": "名人本賽16強",
+      "name": "名人",
+      "round": "本賽16強",
+      "series": "名人賽",
+      "series_slot": 6,
+      "sessions": [
+        "11:00"
+      ],
+      "time": "11:00",
+      "time_inferred": true,
+      "end_time": null,
+      "all_day": true,
+      "end_date": "2027-02-24",
+      "location": "",
+      "link": "https://www.google.com/calendar/event?eid=MWJhdTE5ZjFsNXYxNmx2NTdzY3BjcGk4ZGwgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
       "calendars": [
         "海峰棋院公開行事曆"
       ]
