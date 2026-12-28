@@ -193,6 +193,47 @@
    ]
   },
   {
+   "id": "9D9CE3D386D8B7E6177A2CAF682FB380",
+   "modes": [
+    "實體"
+   ],
+   "areas": [
+    "臺北市",
+    "新北市",
+    "高雄市"
+   ],
+   "languages": [
+    "中英都可"
+   ],
+   "levels": "業餘甲組至7段",
+   "fee": "私訊洽詢",
+   "availability": "平日網課，假日實體",
+   "intro": "比起單方面講課，我更喜歡跟孩子打成一片、一起討論與研究棋局，聽他們分享自己的想法。擅長指導高段位及對圍棋有上進心的學生，授課採「線上一對一」及「雙北實體個別指導」。教學著重培養正確的思考流程與計算能力，引導學生放慢節奏、改善急躁習慣；課後也會適時追蹤練習狀況，陪著有責任感的孩子踏實進步！",
+   "acceptForm": true,
+   "contacts": [
+    {
+     "type": "line",
+     "label": "LINE",
+     "value": "liyan1103"
+    },
+    {
+     "type": "fb",
+     "label": "Facebook",
+     "value": "https://www.facebook.com/share/19kcetRf33/"
+    },
+    {
+     "type": "email",
+     "label": "電子信箱",
+     "value": "s0900780475@gmail.com"
+    },
+    {
+     "type": "phone",
+     "label": "電話",
+     "value": "0900780475"
+    }
+   ]
+  },
+  {
    "id": "B26F65E303FB09F01C3DAF55AC233885",
    "modes": [
     "實體",
