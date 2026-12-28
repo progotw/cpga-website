@@ -1,10 +1,19 @@
 {
  "schema_version": 1,
- "generated": "2026-12-27T18:04:52+00:00",
+ "generated": "2026-12-28T09:04:29+00:00",
  "source": "海峰棋院 最新消息",
  "source_url": "https://www.haifong.org/news",
  "count": 120,
  "items": [
+  {
+   "id": "9063D2C8E67C244E9585A5AAFDC91032",
+   "date": "2026-12-28",
+   "catLabel": "公告",
+   "cat": "notice",
+   "title": "第19屆海峰盃職業圍棋賽賽程與抽籤日期公告",
+   "url": "https://www.haifong.org/news/content/9063D2C8E67C244E9585A5AAFDC91032",
+   "local": true
+  },
   {
    "id": "98DBAB8FD56FE9F1423B69302B8E56C2",
    "date": "2026-12-25",
@@ -1074,15 +1083,6 @@
    "cat": "match",
    "title": "【社會組 職棋甄選複賽 - 第五日成績】",
    "url": "https://www.haifong.org/news/content/2E9D4FA41CE7135E6F8BB51F26ED28CF",
-   "local": true
-  },
-  {
-   "id": "BBA0EC09B7C87807B970177196D8415D",
-   "date": "2026-07-21",
-   "catLabel": "比賽訊息",
-   "cat": "match",
-   "title": "【社會組 職棋甄選複賽 - 第四日成績 / 蔡品倩晉升新科職棋】",
-   "url": "https://www.haifong.org/news/content/BBA0EC09B7C87807B970177196D8415D",
    "local": true
   }
  ]
