@@ -35,14 +35,17 @@ UA = {'User-Agent': 'CPGA-site-builder/1.1 (+https://cpga.org.tw; CPGA official 
 # 解析不到任何對局就中止，不要用空資料覆蓋既有檔案
 MIN_PAIRS = 10
 
-DATE = re.compile(r'(\d{1,2})\s*/\s*(\d{1,2})')
-TIME = re.compile(r'(\d{1,2}):(\d{2})')
-VS = re.compile(r'^(.+?)\s*vs\.?\s*(.+)$', re.I)
-# 以「月/日(星期) 時:分」開頭的行，例如「1/18(一) 11:00｜左半區」
-DATED_HEAD = re.compile(
-    r'^\d{1,2}\s*/\s*\d{1,2}\s*[（(][一二三四五六日][）)]\s*\d{1,2}[:：]\d{2}')
+# 「1/8」「2027/01/08」「1月8日」「2027年1月8日」
+DATE = re.compile(
+    r'(?<!\d)(?:\d{4}\s*[/年]\s*)?(\d{1,2})\s*(?:/|月)\s*(\d{1,2})(?!\d)\s*日?')
+TIME = re.compile(r'(\d{1,2})[:：](\d{2})')
+VS = re.compile(r'^(.+?)\s*vs[.．]?\s*(.+)$', re.I)
 # 沒有日期的分段標題，例如「【第19屆海峰盃職業圍棋賽 64強對陣】」
 STAGE_HEAD = re.compile(r'^【.*?(\d+強)[^】]*對陣】$')
+# 有日期、又不超過這個長度的行就當成日期標題。再長的多半是說明文字，
+# 例如「…初賽將於2027年1月4日(一)11:00舉行，本屆參賽棋士共80名…」
+HEAD_MAX = 40
+NOT_GAME_DAY = re.compile(r'公告|報名|截止|抽籤(?:時間|日期|日|於)|(?:進行|舉行).{0,8}抽籤')
 
 
 def get(url, tries=3):
@@ -99,6 +102,71 @@ def resolve_year(month, day, announced):
     elif (month - announced.month) > 6:
         d = datetime.date(y - 1, month, day)
     return d
+
+
+def is_date_head(line, announced):
+    """這一行是不是「以下對局在哪一天」的標題。
+
+    不能只認「對陣」兩字，也不能規定要寫時間：公告是人打的，寫法每次不同。
+    漏認一個標題，底下的對局就會沿用上一個日期——第19屆海峰盃的 64 強寫成
+    「1/18(一) 11:00｜左半區」，32 盤因此全被標成初賽的 1/4
+    （2026-12-29 使用者回報）。
+    """
+    d = DATE.search(line)
+    if VS.match(line) or not d:
+        return False
+    if '對陣' in line:
+        return True
+    # 沒寫「對陣」的，要排除發布日期、抽籤時間、報名截止這些不是比賽日的行
+    if len(line) > HEAD_MAX or NOT_GAME_DAY.search(line):
+        return False
+    day = resolve_year(int(d.group(1)), int(d.group(2)), announced)
+    return bool(day and day > announced)
+
+
+def parse_pairs(lines, announced, match):
+    """從公告正文的每一行解析出對局。a、b 是兩邊的姓名，認不出來是 None。"""
+    out = []
+    cur_date, cur_time, cur_round, stage = None, '', '', ''
+    for line in lines:
+        sm = STAGE_HEAD.match(line)
+        if sm:
+            # 換了一段就不能沿用上一段的日期，等下一個日期標題再開始收
+            stage, cur_date = sm.group(1), None
+            continue
+
+        if is_date_head(line, announced):
+            d = DATE.search(line)
+            cur_date = resolve_year(int(d.group(1)), int(d.group(2)), announced)
+            tm = TIME.search(line)
+            cur_time = ('%02d:%s' % (int(tm.group(1)), tm.group(2))) if tm else ''
+            # 輪次：去掉日期、時間與標點後剩下的描述
+            r = DATE.sub('', line)
+            r = re.sub(r'\(?\d{1,2}[:：]\d{2}\)?', '', r)
+            r = re.sub(r'[（(][^）)]*[）)]', '', r)
+            r = re.sub(r'[【】]|開賽\s*$', '', r)
+            cur_round = re.sub(r'[：:對陣\s]+$', '', r).strip('：: 　｜|')
+            if stage and stage not in cur_round:
+                cur_round = '%s(%s)' % (stage, cur_round) if cur_round else stage
+            continue
+
+        if not cur_date:
+            continue
+        vm = VS.match(line)
+        if not vm:
+            continue
+        a, b = match(vm.group(1)), match(vm.group(2))
+        if not a and not b:
+            continue
+        out.append({
+            'date': cur_date.isoformat(),
+            'time': cur_time,
+            'round': cur_round,
+            'players': [x for x in (a, b) if x],
+            'pending_opponent': not (a and b),
+            'a': a, 'b': b,
+        })
+    return out
 
 
 def unwrap_feed(raw):
@@ -469,57 +537,15 @@ def main():
         except Exception:
             announced = datetime.date.today()
 
-        cur_date, cur_time, cur_round = None, '', ''
-        stage = ''
         found = 0
-        for line in body_lines(n['url']):
-            sm = STAGE_HEAD.match(line)
-            if sm:
-                # 換了一段就不能沿用上一段的日期，等下一個日期標題再開始收
-                stage = sm.group(1)
-                cur_date = None
-                continue
-
-            # 日期標題不一定有「對陣」兩字。第19屆海峰盃的 64 強寫成
-            # 「1/18(一) 11:00｜左半區」，只認「對陣」時這 32 盤全沿用了
-            # 上面初賽的 1/4（2026-12-29 使用者回報）。
-            if (DATE.search(line) and not VS.match(line)
-                    and ('對陣' in line or DATED_HEAD.match(line))):
-                d = DATE.search(line)
-                cur_date = resolve_year(int(d.group(1)), int(d.group(2)), announced)
-                tm = TIME.search(line)
-                cur_time = ('%02d:%s' % (int(tm.group(1)), tm.group(2))) if tm else ''
-                # 輪次：去掉日期、時間與標點後剩下的描述
-                r = re.sub(r'\d{1,2}\s*/\s*\d{1,2}', '', line)
-                r = re.sub(r'\(?\d{1,2}:\d{2}\)?', '', r)
-                r = re.sub(r'[（(][^）)]*[）)]', '', r)
-                cur_round = re.sub(r'[：:對陣\s]+$', '', r).strip('：: 　｜|')
-                if stage and stage not in cur_round:
-                    cur_round = '%s(%s)' % (stage, cur_round) if cur_round else stage
-                continue
-
-            if not cur_date:
-                continue
-            vm = VS.match(line)
-            if not vm:
-                continue
-
-            a, b = match(vm.group(1)), match(vm.group(2))
-            if not a and not b:
-                continue
-            key = (cur_date.isoformat(), cur_time, a or '', b or '')
+        for p in parse_pairs(body_lines(n['url']), announced, match):
+            key = (p['date'], p['time'], p.pop('a') or '', p.pop('b') or '')
             if key in seen:
                 continue
             seen.add(key)
-            pairs.append({
-                'date': cur_date.isoformat(),
-                'time': cur_time,
-                'event': n.get('title', ''),
-                'round': cur_round,
-                'players': [x for x in (a, b) if x],
-                'pending_opponent': not (a and b),
-                'source': n['url'],
-            })
+            p['event'] = n.get('title', '')
+            p['source'] = n['url']
+            pairs.append(p)
             found += 1
         print('  %-52s %d 組' % ((n.get('title') or '')[:52], found))
 
