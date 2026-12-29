@@ -240,12 +240,21 @@
       '<div class="admin-actions mt-3">' +
         '<button class="btn btn-accent btn-sm" data-act="save">儲存</button>' +
         '<button class="btn btn-ghost btn-sm" data-act="roster">報名名單（' + n + '）</button>' +
-        '<button class="btn btn-ghost btn-sm" data-act="csv" data-order="dan">匯出 CSV（依段位）</button>' +
-        '<button class="btn btn-ghost btn-sm" data-act="csv" data-order="fee">匯出 CSV（依去年對局費）</button>' +
         '<button class="btn btn-ghost btn-sm" data-act="missing">尚未報名</button>' +
         '<button class="btn btn-ghost btn-sm" data-act="promo">文宣格式</button>' +
         '<button class="btn btn-ghost btn-sm" data-act="del">刪除</button>' +
         '<span class="muted" style="font-size:.84rem" data-state></span>' +
+      '</div>' +
+      /* 下載名單。獎金用哪一種、哪一年都要選得到，也要看得到——
+         以前固定用「去年的實際總額」，名人賽設定的是 2026 採計，
+         下載出來卻是 2025 總額的名次（使用者 2026-12-29 回報）。 */
+      '<div class="admin-actions mt-2">' +
+        '<label style="font-size:.88rem">獎金類別 ' +
+          '<select data-feeboard style="width:auto">' + boardOptions('counted') + '</select></label>' +
+        '<label style="font-size:.88rem">年度 ' +
+          '<select data-feeyear style="width:auto">' + yearOptions(t.roster_fee_year) + '</select></label>' +
+        '<button class="btn btn-ghost btn-sm" data-act="csv" data-order="fee">下載 Excel（依獎金排名）</button>' +
+        '<button class="btn btn-ghost btn-sm" data-act="csv" data-order="dan">下載 Excel（依段位）</button>' +
       '</div>' +
       '<div data-roster></div>' +
       '<div data-extra></div>' +
@@ -410,13 +419,14 @@
       });
   }
 
-  function downloadCsv(title, list, order) {
+  function downloadCsv(title, list, order, board, year) {
+    var feeLabel = year + BOARDS[board];
     var head = ['序號', '姓名', '段位', '單位／國籍', '生日',
-                FEE_YEAR + '對局費', FEE_YEAR + '對局費排名',
+                feeLabel, feeLabel + '排名',
                 '報名時間', '來源', '備註', '秘書處註記', '棋士id'];
     var cell = function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; };
     var lines = [head.map(cell).join(',')];
-    sortRoster(joinRoster(list), order).forEach(function (e, i) {
+    sortRoster(joinRoster(list, board, year), order).forEach(function (e, i) {
       lines.push([i + 1, e.name, e.rank, e.affiliation || '', e.birthLabel,
         e.fee || '', e.feeRank || '',
         new Date(e.created_at).toLocaleString('zh-TW'),
@@ -429,40 +439,96 @@
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = title.replace(/[\\/:*?"<>|]/g, '') + '_報名名單_' +
-      (order === 'fee' ? '依去年對局費' : '依段位') + '.csv';
+      (order === 'fee' ? '依' + feeLabel + '排名' : '依段位') + '.csv';
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   }
 
   /* 報名者對應到名錄。優先用棋士 id，沒有才退回姓名——
      姓名比對正是原本試算表會靜默出錯的地方，能不用就不用。 */
-  /* ---- 生日與去年對局費 ----
+  /* ---- 生日與獎金 ----
      兩者都是個資，放在只有管理員讀得到的資料表，不進公開的 assets/data。
-     第一次用到才讀，之後沿用。讀不到（例如表還沒建）就當作沒有，
-     名單照樣能排，只是那兩欄空白。 */
-  var extras = null;
-  var FEE_YEAR = new Date().getFullYear() - 1;
+     第一次用到才讀，之後沿用。 */
+  var birthdays = null, feeByYear = {};
 
-  function loadExtras() {
-    if (extras) return Promise.resolve(extras);
-    return Promise.all([
-      A.client.from('player_birthdays').select('player_id,birth_year,birth_date'),
-      A.client.from('player_fees').select('player_id,total').eq('year', FEE_YEAR)
-    ]).then(function (r) {
-      var birth = {}, fee = {}, feeRank = {};
-      (r[0].data || []).forEach(function (b) { birth[b.player_id] = b; });
-      var fees = (r[1].data || []).filter(function (f) { return f.total > 0; });
-      fees.forEach(function (f) { fee[f.player_id] = f.total; });
-      /* 與 Excel 的 RANK 相同：同金額同名次，下一名跳號（1、2、2、4） */
-      fees.forEach(function (f) {
-        feeRank[f.player_id] = 1 + fees.filter(function (g) { return g.total > f.total; }).length;
+  /* 名稱與棋士專區「對局費」頁一致 */
+  var BOARDS = {
+    counted: '採計獎金',
+    total: '實際全額總計',
+    women: '女棋總計',
+    restricted: '限制賽總計'
+  };
+
+  function boardOptions(selected) {
+    return Object.keys(BOARDS).map(function (k) {
+      return '<option value="' + k + '"' + (k === selected ? ' selected' : '') + '>' +
+        BOARDS[k] + '</option>';
+    }).join('');
+  }
+
+  /* 預設用這場賽事設定的「獎金年度」，沒設才用去年。資料從 2025 年開始有。 */
+  function yearOptions(set) {
+    var now = new Date().getFullYear(), pick = Number(set) || now - 1, ys = [];
+    for (var y = now; y >= 2025; y--) ys.push(y);
+    if (ys.indexOf(pick) < 0) ys.push(pick);
+    return ys.map(function (y) {
+      return '<option value="' + y + '"' + (y === pick ? ' selected' : '') + '>' + y + '</option>';
+    }).join('');
+  }
+
+  /* 某一年四種獎金的金額與名次：{棋士id: {counted:{amount,rank}, …}}
+     名次直接用 fetch_fees.py 照院方完整榜單算好的 ranks，不自己重排——
+     院方榜單含業餘與外籍棋手，只拿名錄上的人排，名次會整個往前跑。
+     2025 是從試算表匯入的，沒有 ranks，才用明細自己加總（同額同名次）。 */
+  function buildFees(rows) {
+    var out = {};
+    var ready = rows.some(function (f) { return f.ranks && Object.keys(f.ranks).length; });
+    if (ready) {
+      rows.forEach(function (f) { out[f.player_id] = f.ranks || {}; });
+      return out;
+    }
+    var sums = rows.map(function (f) {
+      var g = { '採計': 0, '女子': 0, '限制': 0 }, women = false;
+      (f.events || []).forEach(function (e) {
+        if (e.group in g) g[e.group] += Number(e.subtotal) || 0;
+        if (e.group === '女子') women = true;
       });
-      extras = { birth: birth, fee: fee, feeRank: feeRank };
-      return extras;
-    }).catch(function () {
-      extras = { birth: {}, fee: {}, feeRank: {} };
-      return extras;
+      out[f.player_id] = {};
+      return { id: f.player_id, total: Number(f.total) || 0, counted: g['採計'],
+               women: women ? g['採計'] + g['女子'] : 0, restricted: g['限制'] };
     });
+    Object.keys(BOARDS).forEach(function (k) {
+      var on = sums.filter(function (s) { return s[k] > 0; });
+      on.forEach(function (s) {
+        out[s.id][k] = { amount: s[k],
+          rank: 1 + on.filter(function (o) { return o[k] > s[k]; }).length };
+      });
+    });
+    return out;
+  }
+
+  /* 生日讀不到，名單照樣能排；獎金讀不到就要報錯，
+     不然會下載到一份名次全空、看不出哪裡錯的名單。 */
+  function loadExtras(year) {
+    var b = birthdays ? Promise.resolve() :
+      A.client.from('player_birthdays').select('player_id,birth_year,birth_date')
+        .then(function (r) {
+          if (r.error) return;
+          birthdays = {};
+          (r.data || []).forEach(function (x) { birthdays[x.player_id] = x; });
+        }).catch(function () {});
+    var f = feeByYear[year] ? Promise.resolve() :
+      A.client.from('player_fees').select('player_id,total,events,ranks').eq('year', year)
+        .then(function (r) {
+          if (r.error) throw r.error;
+          if (r.data && r.data.length) feeByYear[year] = buildFees(r.data);
+        });
+    return Promise.all([b, f]);
+  }
+
+  function feeChoice(card) {
+    return { board: card.querySelector('[data-feeboard]').value,
+             year: Number(card.querySelector('[data-feeyear]').value) };
   }
 
   /* ---- 棋士 id → 帳號 id ----
@@ -484,14 +550,15 @@
       });
   }
 
-  function joinRoster(list) {
+  function joinRoster(list, board, year) {
     var byId = {}, byName = {};
     players.forEach(function (p) { byId[p.id] = p; byName[p.name] = p; });
-    var x = extras || { birth: {}, fee: {}, feeRank: {} };
+    var births = birthdays || {}, fees = feeByYear[year] || {};
     return list.filter(function (e) { return !e.withdrawn; }).map(function (e) {
       var p = (e.player_id && byId[e.player_id]) || byName[e.display_name] || null;
       var pid = p ? p.id : e.player_id;
-      var b = x.birth[pid];
+      var b = births[pid];
+      var money = (fees[pid] || {})[board] || {};
       /* 名錄裡沒有、也沒有棋士編號 → 業餘或國外選手。
          跟「名字打錯所以對不到名錄」要分開：後者有編號，是真的要修的錯。 */
       var guest = !p && !e.player_id;
@@ -506,8 +573,8 @@
         /* 排序用：只知道年份的排在該年最前面（0000 會比任何月日小） */
         birthKey: b ? (b.birth_date || b.birth_year + '-00-00') : '',
         birthLabel: b ? (b.birth_date ? b.birth_date.replace(/-/g, '/') : b.birth_year + '（僅年份）') : '',
-        fee: x.fee[pid] || 0,
-        feeRank: x.feeRank[pid] || 0,
+        fee: money.amount || 0,
+        feeRank: money.rank || 0,
         matched: !!p,
         by_admin: !!e.by_admin,
         note: e.note || '',
@@ -519,7 +586,7 @@
 
   /* 報名名單的排序，CSV 與文宣格式共用，兩邊才不會排得不一樣。
        dan  段位高到低；同段位年長在前；沒有生日的排在該段最後
-       fee  去年對局費排名；沒有對局費的排最後，再依段位、年紀
+       fee  所選年度與類別的獎金排名；沒上榜的排最後，再依段位、年紀
        time 報名先後 */
   function byBirth(a, b) {
     if (a.birthKey && b.birthKey) return a.birthKey < b.birthKey ? -1 : a.birthKey > b.birthKey ? 1 : 0;
@@ -602,8 +669,8 @@
     '</div>';
   }
 
-  function promoHtml(list, order) {
-    var arr = sortRoster(joinRoster(list), order);
+  function promoHtml(list, order, pick) {
+    var arr = sortRoster(joinRoster(list, pick.board, pick.year), order);
     /* 職業棋士接段位，業餘與國外選手接單位／國籍 */
     var parts = arr.map(function (x) {
       return x.guest
@@ -625,7 +692,7 @@
         '<label>排序</label>' +
         '<select data-promoorder>' +
           '<option value="dan"' + (order === 'dan' ? ' selected' : '') + '>段位（同段位年長在前）</option>' +
-          '<option value="fee"' + (order === 'fee' ? ' selected' : '') + '>' + FEE_YEAR + ' 對局費排名</option>' +
+          '<option value="fee"' + (order === 'fee' ? ' selected' : '') + '>' + pick.year + ' ' + BOARDS[pick.board] + '排名</option>' +
           '<option value="time"' + (order === 'time' ? ' selected' : '') + '>報名先後</option>' +
         '</select>' +
       '</div>' +
@@ -702,13 +769,18 @@
 
     } else if (act === 'csv') {
       state.textContent = '準備中…';
-      Promise.all([loadPlayers(), loadExtras(), fetchRoster(id)]).then(function (r) {
+      var pick = feeChoice(card);
+      Promise.all([loadPlayers(), loadExtras(pick.year), fetchRoster(id)]).then(function (r) {
         var list = r[2];
         state.textContent = '';
         if (!list.filter(function (x) { return !x.withdrawn; }).length) {
           say('error', '沒有可匯出的報名資料。'); return;
         }
-        downloadCsv(get('title').value.trim() || '賽事', list, btn.getAttribute('data-order'));
+        if (btn.getAttribute('data-order') === 'fee' && !feeByYear[pick.year]) {
+          say('error', pick.year + ' 年度還沒有獎金資料，請改選其他年度。'); return;
+        }
+        downloadCsv(get('title').value.trim() || '賽事', list,
+          btn.getAttribute('data-order'), pick.board, pick.year);
       }).catch(function (err) { state.textContent = ''; say('error', '匯出失敗：' + A.message(err)); });
 
     } else if (act === 'missing' || act === 'promo') {
@@ -717,9 +789,10 @@
         box.innerHTML = ''; box.removeAttribute('data-kind'); return;
       }
       state.textContent = '載入中…';
-      Promise.all([loadPlayers(), fetchRoster(id), loadExtras()]).then(function (r) {
+      var pick = feeChoice(card);
+      Promise.all([loadPlayers(), fetchRoster(id), loadExtras(pick.year)]).then(function (r) {
         box.setAttribute('data-kind', act);
-        box.innerHTML = act === 'missing' ? missingHtml(r[1], 0) : promoHtml(r[1], 'dan');
+        box.innerHTML = act === 'missing' ? missingHtml(r[1], 0) : promoHtml(r[1], 'dan', pick);
         box.setAttribute('data-tid', id);
         state.textContent = '';
         revealPanel(box);
@@ -937,14 +1010,25 @@
   });
 
   listEl.addEventListener('change', function (e) {
-    var sel = e.target.closest('[data-missmin], [data-promoorder]');
+    var sel = e.target.closest('[data-missmin], [data-promoorder], [data-feeboard], [data-feeyear]');
     if (!sel) return;
-    var box = sel.closest('[data-extra]');
+    var card = sel.closest('[data-id]');
+    var box = card.querySelector('[data-extra]');
+    /* 換了獎金類別或年度，已經打開的文宣格式要跟著重排 */
+    if (!sel.closest('[data-extra]')) {
+      sel = box.querySelector('[data-promoorder]');
+      if (!sel) return;
+    }
     var id = Number(box.getAttribute('data-tid'));
     var isMin = sel.hasAttribute('data-missmin');
     var v = sel.value;
-    fetchRoster(id).then(function (list) {
-      box.innerHTML = isMin ? missingHtml(list, Number(v)) : promoHtml(list, v);
+    var pick = feeChoice(card);
+    Promise.all([fetchRoster(id), loadExtras(pick.year)]).then(function (r) {
+      var list = r[0];
+      if (!isMin && v === 'fee' && !feeByYear[pick.year]) {
+        say('error', pick.year + ' 年度還沒有獎金資料，請改選其他年度。');
+      }
+      box.innerHTML = isMin ? missingHtml(list, Number(v)) : promoHtml(list, v, pick);
       box.setAttribute('data-tid', id);
     }).catch(function (err) { say('error', A.message(err)); });
   });
