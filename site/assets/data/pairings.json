@@ -2,7 +2,7 @@
  "_說明": "各輪對戰組合，抓自海峰的抽籤結果公告，供職業棋士專區顯示個人賽程。players 只列得以辨識的棋士；pending_opponent 為 true 表示對手尚未產生。",
  "schema_version": 1,
  "source": "海峰棋院 抽籤結果公告",
- "count": 340,
+ "count": 368,
  "pairings": [
   {
    "date": "2026-08-13",
@@ -4368,6 +4368,70 @@
    "id": "ann:d4d76e44d320"
   },
   {
+   "id": "manual:128",
+   "date": "2027-01-14",
+   "time": "11:00",
+   "event": "第26屆中環天元循環圈",
+   "round": "第1輪",
+   "players": [
+    "林君諺",
+    "陳祈睿"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "manual:129",
+   "date": "2027-01-14",
+   "time": "11:00",
+   "event": "第26屆中環天元循環圈",
+   "round": "第1輪",
+   "players": [
+    "簡靖庭",
+    "賴均輔"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "manual:130",
+   "date": "2027-01-14",
+   "time": "11:00",
+   "event": "第26屆中環天元循環圈",
+   "round": "第1輪",
+   "players": [
+    "徐靖恩",
+    "王元均"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "manual:131",
+   "date": "2027-01-14",
+   "time": "11:00",
+   "event": "第26屆中環天元循環圈",
+   "round": "第1輪",
+   "players": [
+    "林士勛",
+    "盧奕銓"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
    "date": "2027-01-18",
    "time": "11:00",
    "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
@@ -4568,6 +4632,70 @@
    "id": "ann:9030b055d16a"
   },
   {
+   "id": "manual:132",
+   "date": "2027-01-21",
+   "time": "11:00",
+   "event": "第26屆中環天元循環圈",
+   "round": "第2輪",
+   "players": [
+    "簡靖庭",
+    "陳祈睿"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "manual:133",
+   "date": "2027-01-21",
+   "time": "11:00",
+   "event": "第26屆中環天元循環圈",
+   "round": "第2輪",
+   "players": [
+    "徐靖恩",
+    "賴均輔"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "manual:134",
+   "date": "2027-01-21",
+   "time": "11:00",
+   "event": "第26屆中環天元循環圈",
+   "round": "第2輪",
+   "players": [
+    "王元均",
+    "盧奕銓"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "manual:135",
+   "date": "2027-01-21",
+   "time": "11:00",
+   "event": "第26屆中環天元循環圈",
+   "round": "第2輪",
+   "players": [
+    "林君諺",
+    "林士勛"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
    "date": "2027-01-25",
    "time": "11:00",
    "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
@@ -4766,6 +4894,326 @@
    "pending_opponent": false,
    "source": "announcement",
    "id": "ann:8381793b5ecd"
+  },
+  {
+   "id": "manual:136",
+   "date": "2027-01-28",
+   "time": "11:00",
+   "event": "第26屆中環天元循環圈",
+   "round": "第3輪",
+   "players": [
+    "徐靖恩",
+    "陳祈睿"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "manual:137",
+   "date": "2027-01-28",
+   "time": "11:00",
+   "event": "第26屆中環天元循環圈",
+   "round": "第3輪",
+   "players": [
+    "盧奕銓",
+    "賴均輔"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "manual:138",
+   "date": "2027-01-28",
+   "time": "11:00",
+   "event": "第26屆中環天元循環圈",
+   "round": "第3輪",
+   "players": [
+    "林士勛",
+    "王元均"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "manual:139",
+   "date": "2027-01-28",
+   "time": "11:00",
+   "event": "第26屆中環天元循環圈",
+   "round": "第3輪",
+   "players": [
+    "林君諺",
+    "簡靖庭"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "manual:140",
+   "date": "2027-02-11",
+   "time": "11:00",
+   "event": "第26屆中環天元循環圈",
+   "round": "第4輪",
+   "players": [
+    "盧奕銓",
+    "陳祈睿"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "manual:141",
+   "date": "2027-02-11",
+   "time": "11:00",
+   "event": "第26屆中環天元循環圈",
+   "round": "第4輪",
+   "players": [
+    "林士勛",
+    "賴均輔"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "manual:142",
+   "date": "2027-02-11",
+   "time": "11:00",
+   "event": "第26屆中環天元循環圈",
+   "round": "第4輪",
+   "players": [
+    "林君諺",
+    "王元均"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "manual:143",
+   "date": "2027-02-11",
+   "time": "11:00",
+   "event": "第26屆中環天元循環圈",
+   "round": "第4輪",
+   "players": [
+    "徐靖恩",
+    "簡靖庭"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "manual:144",
+   "date": "2027-02-18",
+   "time": "11:00",
+   "event": "第26屆中環天元循環圈",
+   "round": "第5輪",
+   "players": [
+    "林士勛",
+    "陳祈睿"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "manual:145",
+   "date": "2027-02-18",
+   "time": "11:00",
+   "event": "第26屆中環天元循環圈",
+   "round": "第5輪",
+   "players": [
+    "王元均",
+    "賴均輔"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "manual:146",
+   "date": "2027-02-18",
+   "time": "11:00",
+   "event": "第26屆中環天元循環圈",
+   "round": "第5輪",
+   "players": [
+    "盧奕銓",
+    "簡靖庭"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "manual:147",
+   "date": "2027-02-18",
+   "time": "11:00",
+   "event": "第26屆中環天元循環圈",
+   "round": "第5輪",
+   "players": [
+    "徐靖恩",
+    "林君諺"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "manual:148",
+   "date": "2027-02-25",
+   "time": "11:00",
+   "event": "第26屆中環天元循環圈",
+   "round": "第6輪",
+   "players": [
+    "王元均",
+    "陳祈睿"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "manual:149",
+   "date": "2027-02-25",
+   "time": "11:00",
+   "event": "第26屆中環天元循環圈",
+   "round": "第6輪",
+   "players": [
+    "林君諺",
+    "賴均輔"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "manual:150",
+   "date": "2027-02-25",
+   "time": "11:00",
+   "event": "第26屆中環天元循環圈",
+   "round": "第6輪",
+   "players": [
+    "林士勛",
+    "簡靖庭"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "manual:151",
+   "date": "2027-02-25",
+   "time": "11:00",
+   "event": "第26屆中環天元循環圈",
+   "round": "第6輪",
+   "players": [
+    "徐靖恩",
+    "盧奕銓"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "manual:152",
+   "date": "2027-03-04",
+   "time": "11:00",
+   "event": "第26屆中環天元循環圈",
+   "round": "第7輪",
+   "players": [
+    "賴均輔",
+    "陳祈睿"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "manual:153",
+   "date": "2027-03-04",
+   "time": "11:00",
+   "event": "第26屆中環天元循環圈",
+   "round": "第7輪",
+   "players": [
+    "王元均",
+    "簡靖庭"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "manual:154",
+   "date": "2027-03-04",
+   "time": "11:00",
+   "event": "第26屆中環天元循環圈",
+   "round": "第7輪",
+   "players": [
+    "徐靖恩",
+    "林士勛"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
+   "id": "manual:155",
+   "date": "2027-03-04",
+   "time": "11:00",
+   "event": "第26屆中環天元循環圈",
+   "round": "第7輪",
+   "players": [
+    "林君諺",
+    "盧奕銓"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
   }
  ],
  "conflicts": [],
