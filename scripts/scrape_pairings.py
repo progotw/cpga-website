@@ -70,17 +70,46 @@ def body_lines(url):
     return [re.sub(r'\s+', ' ', l).strip() for l in t.split('\n') if l.strip()]
 
 
-def make_matcher(players_path):
+# 業餘棋士在公告裡用阿拉伯數字寫段位（「賴宥丞7段」），職業棋士用國字（「林彥丞六段」）
+AMATEUR = re.compile(
+    r'(?:^|(?<=[、，,：:；;\s.。(（)）]))([\u4e00-\u9fff]{2,4})\s*[（(]?\s*(?:業餘)?\s*[1-9１-９]\s*段')
+
+
+def find_amateurs(lines):
+    """從公告正文找出業餘棋士的姓名（名單公告會列「業餘外卡3名：…」）。"""
+    out = set()
+    for line in lines:
+        out.update(n for n in AMATEUR.findall(line) if '業餘' not in n and '外卡' not in n)
+    return out
+
+
+def make_matcher(players_path, amateurs=()):
     names = sorted({p['name'] for p in json.load(
         io.open(players_path, encoding='utf-8'))['players']}, key=len, reverse=True)
+    roster = set(names)
+    extra = sorted(set(amateurs) - roster, key=len, reverse=True)
 
     def match(raw):
-        """切出棋士姓名。條件式對手「(A vs B)勝者」回傳 None，表示待定。"""
+        """切出棋士姓名。條件式對手「(A vs B)勝者」回傳 None，表示待定。
+
+        業餘棋士不在名錄裡，但對手要看得到名字，所以也認。
+        與職業棋士同名的業餘棋士（張庭維就有兩位）要加註「（業餘）」，
+        否則那盤棋會出現在同名職業棋士的個人賽程裡。
+        """
         s = raw.strip()
         if s.startswith('(') or s.startswith('（'):
             return None
         s = re.sub(r'^[（(]|[）)]\s*勝者$', '', s)
+        s = re.sub(r'^(?:業餘)?(?:外卡)?[：:\s]*', '', s)
+        m = AMATEUR.match(s)
+        if m and '業餘' not in m.group(1):
+            return m.group(1) + ('（業餘）' if m.group(1) in roster else '')
         for n in names:
+            if s.startswith(n):
+                if re.match(r'\s*[（(]?\s*業餘', s[len(n):]):
+                    return n + '（業餘）'
+                return n
+        for n in extra:
             if s.startswith(n):
                 return n
         return None
@@ -518,7 +547,6 @@ def main():
         if not os.path.exists(p):
             sys.exit('中止：找不到 %s，請先執行其他抓取程式。' % p)
 
-    match = make_matcher(players_path)
     news = json.load(io.open(news_path, encoding='utf-8'))
     items = news.get('items') or news.get('news') or []
 
@@ -528,9 +556,16 @@ def main():
     if not sources:
         sys.exit('中止：news.json 裡找不到抽籤公告，無法產生對戰資料。')
 
+    # 先把每則公告讀完再解析：業餘外卡的名單常寫在另一則公告裡
+    bodies = [body_lines(n['url']) for n in sources]
+    amateurs = set().union(*(find_amateurs(b) for b in bodies))
+    if amateurs:
+        print('公告中的業餘棋士：%s' % '、'.join(sorted(amateurs)))
+    match = make_matcher(players_path, amateurs)
+
     seen, pairs = set(), []
 
-    for n in sources:
+    for n, lines in zip(sources, bodies):
         announced = None
         try:
             announced = datetime.date.fromisoformat((n.get('date') or '')[:10])
@@ -538,7 +573,7 @@ def main():
             announced = datetime.date.today()
 
         found = 0
-        for p in parse_pairs(body_lines(n['url']), announced, match):
+        for p in parse_pairs(lines, announced, match):
             key = (p['date'], p['time'], p.pop('a') or '', p.pop('b') or '')
             if key in seen:
                 continue
