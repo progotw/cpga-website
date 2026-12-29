@@ -2,7 +2,7 @@
  "_說明": "各輪對戰組合，抓自海峰的抽籤結果公告，供職業棋士專區顯示個人賽程。players 只列得以辨識的棋士；pending_opponent 為 true 表示對手尚未產生。",
  "schema_version": 1,
  "source": "海峰棋院 抽籤結果公告",
- "count": 292,
+ "count": 340,
  "pairings": [
   {
    "date": "2026-08-13",
@@ -4156,6 +4156,614 @@
    "candidates": [],
    "winner": null,
    "source": "manual"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "劉建昌",
+    "蔡明叡"
+   ],
+   "pending_opponent": false,
+   "source": "announcement",
+   "id": "ann:0f031ed48bc1"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "彭鐏德",
+    "柯沛辰"
+   ],
+   "pending_opponent": false,
+   "source": "announcement",
+   "id": "ann:4a62901e0fc4"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "周可平",
+    "尤浩宇"
+   ],
+   "pending_opponent": false,
+   "source": "announcement",
+   "id": "ann:8fb043a76cc8"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "黃家胤",
+    "李奎漢"
+   ],
+   "pending_opponent": false,
+   "source": "announcement",
+   "id": "ann:2e29f82866c2"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "蘇聖芳",
+    "陳品樺"
+   ],
+   "pending_opponent": false,
+   "source": "announcement",
+   "id": "ann:b282d1d82d05"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "吳君成",
+    "楊淞賁"
+   ],
+   "pending_opponent": false,
+   "source": "announcement",
+   "id": "ann:426aafe1fda4"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "王湘傑",
+    "謝承翰"
+   ],
+   "pending_opponent": false,
+   "source": "announcement",
+   "id": "ann:1deb7bc88c79"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "詹宜典",
+    "蔡文河"
+   ],
+   "pending_opponent": false,
+   "source": "announcement",
+   "id": "ann:e9cbab30d629"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "戴嘉伸",
+    "張嘉桓"
+   ],
+   "pending_opponent": false,
+   "source": "announcement",
+   "id": "ann:489b3e3719c3"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "王智弘",
+    "張凱馨"
+   ],
+   "pending_opponent": false,
+   "source": "announcement",
+   "id": "ann:e9c98ce3549c"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "丁少傑",
+    "王惇楷"
+   ],
+   "pending_opponent": false,
+   "source": "announcement",
+   "id": "ann:b79b3023df1e"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "戴旭辰",
+    "林聖弈"
+   ],
+   "pending_opponent": false,
+   "source": "announcement",
+   "id": "ann:e8aa3469f8fd"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "孫偉勛",
+    "王柏勛"
+   ],
+   "pending_opponent": false,
+   "source": "announcement",
+   "id": "ann:629581692ccc"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "林佾緯",
+    "陳天宸"
+   ],
+   "pending_opponent": false,
+   "source": "announcement",
+   "id": "ann:08e551d8f44c"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "楊昕潔",
+    "劉一芳"
+   ],
+   "pending_opponent": false,
+   "source": "announcement",
+   "id": "ann:8ecfb5ef10b2"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "余承叡",
+    "陳國興"
+   ],
+   "pending_opponent": false,
+   "source": "announcement",
+   "id": "ann:d4d76e44d320"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "許皓鋐"
+   ],
+   "pending_opponent": true,
+   "source": "announcement",
+   "id": "ann:e6087a228144"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "陳威廷",
+    "盧鈺樺"
+   ],
+   "pending_opponent": false,
+   "source": "announcement",
+   "id": "ann:47ef31f12e0a"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "林書陽"
+   ],
+   "pending_opponent": true,
+   "source": "announcement",
+   "id": "ann:43dd6fc82f35"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "楊子萱",
+    "徐銘均"
+   ],
+   "pending_opponent": false,
+   "source": "announcement",
+   "id": "ann:59ec2b5d92c7"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "陳詩淵"
+   ],
+   "pending_opponent": true,
+   "source": "announcement",
+   "id": "ann:aeac261c56f2"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "張哲豪",
+    "黃袖圃"
+   ],
+   "pending_opponent": false,
+   "source": "announcement",
+   "id": "ann:dbf64be2e40b"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "蕭正浩"
+   ],
+   "pending_opponent": true,
+   "source": "announcement",
+   "id": "ann:61cbf6625cb2"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "鄭予皓",
+    "黃世元"
+   ],
+   "pending_opponent": false,
+   "source": "announcement",
+   "id": "ann:bb114ee97cbc"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "林君諺"
+   ],
+   "pending_opponent": true,
+   "source": "announcement",
+   "id": "ann:43b2f76e84ac"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "曾品傑",
+    "林鈺娗"
+   ],
+   "pending_opponent": false,
+   "source": "announcement",
+   "id": "ann:dcc945f5a163"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "林彥丞"
+   ],
+   "pending_opponent": true,
+   "source": "announcement",
+   "id": "ann:3e3c8aff1b0c"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "林新為",
+    "施景堯"
+   ],
+   "pending_opponent": false,
+   "source": "announcement",
+   "id": "ann:732741e4ab31"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "陳祈睿"
+   ],
+   "pending_opponent": true,
+   "source": "announcement",
+   "id": "ann:48845e41b4ca"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "孫立言",
+    "周尹南"
+   ],
+   "pending_opponent": false,
+   "source": "announcement",
+   "id": "ann:77a68de92ed1"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "林士勛"
+   ],
+   "pending_opponent": true,
+   "source": "announcement",
+   "id": "ann:d4f60d3df1c4"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "吳彥諶",
+    "李嘉馨"
+   ],
+   "pending_opponent": false,
+   "source": "announcement",
+   "id": "ann:01d64e28a92a"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "賴均輔"
+   ],
+   "pending_opponent": true,
+   "source": "announcement",
+   "id": "ann:cc8162067066"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "周俊勛",
+    "林世民"
+   ],
+   "pending_opponent": false,
+   "source": "announcement",
+   "id": "ann:428ce2666d6d"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "林立祥"
+   ],
+   "pending_opponent": true,
+   "source": "announcement",
+   "id": "ann:e0a90f30e64b"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "陳首廉",
+    "陳劭全"
+   ],
+   "pending_opponent": false,
+   "source": "announcement",
+   "id": "ann:6f44e16cec99"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "徐靖恩"
+   ],
+   "pending_opponent": true,
+   "source": "announcement",
+   "id": "ann:36fbbde4b716"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "陳映嘉",
+    "劉耀文"
+   ],
+   "pending_opponent": false,
+   "source": "announcement",
+   "id": "ann:ecdfb8023d40"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "簡靖庭"
+   ],
+   "pending_opponent": true,
+   "source": "announcement",
+   "id": "ann:83ea9a4d2499"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "牛詩特",
+    "白昕卉"
+   ],
+   "pending_opponent": false,
+   "source": "announcement",
+   "id": "ann:6cea06f9a8f1"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "王元均"
+   ],
+   "pending_opponent": true,
+   "source": "announcement",
+   "id": "ann:298efaa7e0e9"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "林瀚彰",
+    "周平強"
+   ],
+   "pending_opponent": false,
+   "source": "announcement",
+   "id": "ann:4c7c84607d7b"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "楊博崴"
+   ],
+   "pending_opponent": true,
+   "source": "announcement",
+   "id": "ann:c5ca68427f08"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "蔡丞韋",
+    "黃偉"
+   ],
+   "pending_opponent": false,
+   "source": "announcement",
+   "id": "ann:7532e96be943"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "盧奕銓"
+   ],
+   "pending_opponent": true,
+   "source": "announcement",
+   "id": "ann:49cae863aef1"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "沈逸恩",
+    "黃柏人"
+   ],
+   "pending_opponent": false,
+   "source": "announcement",
+   "id": "ann:273c72180acd"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "李維"
+   ],
+   "pending_opponent": true,
+   "source": "announcement",
+   "id": "ann:ba1beb9ea8f4"
+  },
+  {
+   "date": "2027-01-04",
+   "time": "11:00",
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "round": "初賽",
+   "players": [
+    "許育祺",
+    "林宇翔"
+   ],
+   "pending_opponent": false,
+   "source": "announcement",
+   "id": "ann:adee52f8e016"
   }
  ],
  "conflicts": [],
