@@ -38,6 +38,11 @@ MIN_PAIRS = 10
 DATE = re.compile(r'(\d{1,2})\s*/\s*(\d{1,2})')
 TIME = re.compile(r'(\d{1,2}):(\d{2})')
 VS = re.compile(r'^(.+?)\s*vs\.?\s*(.+)$', re.I)
+# 以「月/日(星期) 時:分」開頭的行，例如「1/18(一) 11:00｜左半區」
+DATED_HEAD = re.compile(
+    r'^\d{1,2}\s*/\s*\d{1,2}\s*[（(][一二三四五六日][）)]\s*\d{1,2}[:：]\d{2}')
+# 沒有日期的分段標題，例如「【第19屆海峰盃職業圍棋賽 64強對陣】」
+STAGE_HEAD = re.compile(r'^【.*?(\d+強)[^】]*對陣】$')
 
 
 def get(url, tries=3):
@@ -465,9 +470,21 @@ def main():
             announced = datetime.date.today()
 
         cur_date, cur_time, cur_round = None, '', ''
+        stage = ''
         found = 0
         for line in body_lines(n['url']):
-            if '對陣' in line and DATE.search(line):
+            sm = STAGE_HEAD.match(line)
+            if sm:
+                # 換了一段就不能沿用上一段的日期，等下一個日期標題再開始收
+                stage = sm.group(1)
+                cur_date = None
+                continue
+
+            # 日期標題不一定有「對陣」兩字。第19屆海峰盃的 64 強寫成
+            # 「1/18(一) 11:00｜左半區」，只認「對陣」時這 32 盤全沿用了
+            # 上面初賽的 1/4（2026-12-29 使用者回報）。
+            if (DATE.search(line) and not VS.match(line)
+                    and ('對陣' in line or DATED_HEAD.match(line))):
                 d = DATE.search(line)
                 cur_date = resolve_year(int(d.group(1)), int(d.group(2)), announced)
                 tm = TIME.search(line)
@@ -476,7 +493,9 @@ def main():
                 r = re.sub(r'\d{1,2}\s*/\s*\d{1,2}', '', line)
                 r = re.sub(r'\(?\d{1,2}:\d{2}\)?', '', r)
                 r = re.sub(r'[（(][^）)]*[）)]', '', r)
-                cur_round = re.sub(r'[：:對陣\s]+$', '', r).strip('：: 　')
+                cur_round = re.sub(r'[：:對陣\s]+$', '', r).strip('：: 　｜|')
+                if stage and stage not in cur_round:
+                    cur_round = '%s(%s)' % (stage, cur_round) if cur_round else stage
                 continue
 
             if not cur_date:

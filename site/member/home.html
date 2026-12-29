@@ -559,7 +559,7 @@
               : '<span class="tag">若晉級</span>　對手未定') + '</span><br>' +
             /* 賽名在前、階段在後：先知道是哪個棋戰，再看打到第幾輪 */
             '<span class="muted" style="font-size:.84rem">' +
-              esc((p.event || '').replace(/抽籤結果公告$/, '').trim()) +
+              esc((p.event || '').replace(/(賽程與)?抽籤結果公告$/, '').trim()) +
               (p.round && p.event ? '・' : '') + esc(p.round || '') +
               (p.rescheduled_from
                 ? '　·　原訂 ' + esc(String(p.rescheduled_from).slice(5).replace('-', '/'))
