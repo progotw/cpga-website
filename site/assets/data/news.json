@@ -1,10 +1,19 @@
 {
  "schema_version": 1,
- "generated": "2026-12-29T05:55:20+00:00",
+ "generated": "2026-12-29T05:59:51+00:00",
  "source": "海峰棋院 最新消息",
  "source_url": "https://www.haifong.org/news",
  "count": 120,
  "items": [
+  {
+   "id": "882AAA23B3D08063E07ACF7BD9290C69",
+   "date": "2026-12-29",
+   "catLabel": "公告",
+   "cat": "notice",
+   "title": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
+   "url": "https://www.haifong.org/news/content/882AAA23B3D08063E07ACF7BD9290C69",
+   "local": true
+  },
   {
    "id": "9063D2C8E67C244E9585A5AAFDC91032",
    "date": "2026-12-28",
@@ -1074,15 +1083,6 @@
    "cat": "notice",
    "title": "第12屆全羅南道國手山脈國際圍棋大會 世界職業最強戰 台灣代表選拔辦法",
    "url": "https://www.haifong.org/news/content/A1DE8030A7BD77EE0F67383BE344E515",
-   "local": true
-  },
-  {
-   "id": "2E9D4FA41CE7135E6F8BB51F26ED28CF",
-   "date": "2026-07-22",
-   "catLabel": "比賽訊息",
-   "cat": "match",
-   "title": "【社會組 職棋甄選複賽 - 第五日成績】",
-   "url": "https://www.haifong.org/news/content/2E9D4FA41CE7135E6F8BB51F26ED28CF",
    "local": true
   }
  ]
