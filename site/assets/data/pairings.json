@@ -2,2172 +2,2222 @@
  "_說明": "各輪對戰組合，抓自海峰的抽籤結果公告，供職業棋士專區顯示個人賽程。players 只列得以辨識的棋士；pending_opponent 為 true 表示對手尚未產生。",
  "schema_version": 1,
  "source": "海峰棋院 抽籤結果公告",
- "count": 368,
+ "count": 373,
  "pairings": [
+  {
+   "date": "2026-08-12",
+   "time": "10:00",
+   "round": "初選1回",
+   "players": [
+    "陳品樺",
+    "白昕卉"
+   ],
+   "pending_opponent": false,
+   "event": "IBK企業銀行盃 女子圍棋世界大師賽臺灣代表選拔抽籤結果公告",
+   "source": "announcement",
+   "id": "ann:dbf103a3c70a"
+  },
+  {
+   "date": "2026-08-12",
+   "time": "10:00",
+   "round": "初選1回",
+   "players": [
+    "俞俐均",
+    "蘇聖芳"
+   ],
+   "pending_opponent": false,
+   "event": "IBK企業銀行盃 女子圍棋世界大師賽臺灣代表選拔抽籤結果公告",
+   "source": "announcement",
+   "id": "ann:b059f55ff259"
+  },
+  {
+   "date": "2026-08-12",
+   "time": "14:00",
+   "round": "初選2回",
+   "players": [
+    "林怡廷"
+   ],
+   "pending_opponent": true,
+   "event": "IBK企業銀行盃 女子圍棋世界大師賽臺灣代表選拔抽籤結果公告",
+   "source": "announcement",
+   "id": "ann:8eee02bb1178"
+  },
+  {
+   "date": "2026-08-12",
+   "time": "14:00",
+   "round": "初選2回",
+   "players": [
+    "李嘉馨"
+   ],
+   "pending_opponent": true,
+   "event": "IBK企業銀行盃 女子圍棋世界大師賽臺灣代表選拔抽籤結果公告",
+   "source": "announcement",
+   "id": "ann:10bea7b6a45a"
+  },
   {
    "date": "2026-08-13",
    "time": "10:00",
-   "event": "第12屆全羅南道「國手山脈國際圍棋大會」 世界職業最強戰 台灣代表選拔抽籤結果公告",
    "round": "上午",
    "players": [
     "陳品樺",
     "黃袖圃"
    ],
    "pending_opponent": false,
+   "event": "第12屆全羅南道「國手山脈國際圍棋大會」 世界職業最強戰 台灣代表選拔抽籤結果公告",
    "source": "announcement",
    "id": "ann:2fe0e84a7f92"
   },
   {
    "date": "2026-08-13",
    "time": "10:00",
-   "event": "第12屆全羅南道「國手山脈國際圍棋大會」 世界職業最強戰 台灣代表選拔抽籤結果公告",
    "round": "上午",
    "players": [
     "陳祈睿",
     "鄭予皓"
    ],
    "pending_opponent": false,
+   "event": "第12屆全羅南道「國手山脈國際圍棋大會」 世界職業最強戰 台灣代表選拔抽籤結果公告",
    "source": "announcement",
    "id": "ann:048aa7415fba"
   },
   {
    "date": "2026-08-13",
    "time": "10:00",
-   "event": "第12屆全羅南道「國手山脈國際圍棋大會」 世界職業最強戰 台灣代表選拔抽籤結果公告",
    "round": "上午",
    "players": [
     "吳彥諶",
     "陳映嘉"
    ],
    "pending_opponent": false,
+   "event": "第12屆全羅南道「國手山脈國際圍棋大會」 世界職業最強戰 台灣代表選拔抽籤結果公告",
    "source": "announcement",
    "id": "ann:429248c6b23c"
   },
   {
    "date": "2026-08-13",
    "time": "10:00",
-   "event": "第12屆全羅南道「國手山脈國際圍棋大會」 世界職業最強戰 台灣代表選拔抽籤結果公告",
    "round": "上午",
    "players": [
     "黃柏人",
     "林士勛"
    ],
    "pending_opponent": false,
+   "event": "第12屆全羅南道「國手山脈國際圍棋大會」 世界職業最強戰 台灣代表選拔抽籤結果公告",
    "source": "announcement",
    "id": "ann:4f25a50ed69c"
   },
   {
    "date": "2026-08-13",
    "time": "10:00",
-   "event": "第12屆全羅南道「國手山脈國際圍棋大會」 世界職業最強戰 台灣代表選拔抽籤結果公告",
    "round": "上午",
    "players": [
     "牛詩特",
     "簡靖庭"
    ],
    "pending_opponent": false,
+   "event": "第12屆全羅南道「國手山脈國際圍棋大會」 世界職業最強戰 台灣代表選拔抽籤結果公告",
    "source": "announcement",
    "id": "ann:3d06e774a7a8"
   },
   {
    "date": "2026-08-13",
    "time": "10:00",
-   "event": "第12屆全羅南道「國手山脈國際圍棋大會」 世界職業最強戰 台灣代表選拔抽籤結果公告",
    "round": "上午",
    "players": [
     "吳君成",
     "白昕卉"
    ],
    "pending_opponent": false,
+   "event": "第12屆全羅南道「國手山脈國際圍棋大會」 世界職業最強戰 台灣代表選拔抽籤結果公告",
    "source": "announcement",
    "id": "ann:3ab923e39f97"
   },
   {
    "date": "2026-09-03",
    "time": "10:00",
-   "event": "第1屆玄樂盃 抽籤結果公告",
    "round": "上午：初賽1回",
    "players": [
     "柯沛辰",
     "劉耀文"
    ],
    "pending_opponent": false,
+   "event": "第1屆玄樂盃 抽籤結果公告",
    "source": "announcement",
    "id": "ann:e6e4a310630c"
   },
   {
    "date": "2026-09-03",
    "time": "10:00",
-   "event": "第1屆玄樂盃 抽籤結果公告",
    "round": "上午：初賽1回",
    "players": [
     "蔡文河",
     "蘇聖芳"
    ],
    "pending_opponent": false,
+   "event": "第1屆玄樂盃 抽籤結果公告",
    "source": "announcement",
    "id": "ann:158dcd0aad2d"
   },
   {
    "date": "2026-09-03",
    "time": "10:00",
-   "event": "第1屆玄樂盃 抽籤結果公告",
    "round": "上午：初賽1回",
    "players": [
     "丁少傑",
     "徐銘均"
    ],
    "pending_opponent": false,
+   "event": "第1屆玄樂盃 抽籤結果公告",
    "source": "announcement",
    "id": "ann:d8a3792475b6"
   },
   {
    "date": "2026-09-03",
    "time": "10:00",
-   "event": "第1屆玄樂盃 抽籤結果公告",
    "round": "上午：初賽1回",
    "players": [
     "張凱馨",
     "劉一芳"
    ],
    "pending_opponent": false,
+   "event": "第1屆玄樂盃 抽籤結果公告",
    "source": "announcement",
    "id": "ann:fcbfbd45233d"
   },
   {
    "date": "2026-09-03",
    "time": "10:00",
-   "event": "第1屆玄樂盃 抽籤結果公告",
    "round": "上午：初賽1回",
    "players": [
     "吳彥諶",
     "林杰漢"
    ],
    "pending_opponent": false,
+   "event": "第1屆玄樂盃 抽籤結果公告",
    "source": "announcement",
    "id": "ann:8dda5ec37846"
   },
   {
    "date": "2026-09-03",
    "time": "10:00",
-   "event": "第1屆玄樂盃 抽籤結果公告",
    "round": "上午：初賽1回",
    "players": [
     "彭景華",
     "黃偉"
    ],
    "pending_opponent": false,
+   "event": "第1屆玄樂盃 抽籤結果公告",
    "source": "announcement",
    "id": "ann:5ad93d2e7dbe"
   },
   {
    "date": "2026-09-03",
    "time": "10:00",
-   "event": "第1屆玄樂盃 抽籤結果公告",
    "round": "上午：初賽1回",
    "players": [
     "陳品樺",
     "王柏勛"
    ],
    "pending_opponent": false,
+   "event": "第1屆玄樂盃 抽籤結果公告",
    "source": "announcement",
    "id": "ann:b6faad111f6b"
   },
   {
    "date": "2026-09-03",
    "time": "10:00",
-   "event": "第1屆玄樂盃 抽籤結果公告",
    "round": "上午：初賽1回",
    "players": [
     "黃世元",
     "陳映嘉"
    ],
    "pending_opponent": false,
+   "event": "第1屆玄樂盃 抽籤結果公告",
    "source": "announcement",
    "id": "ann:ac5800c76fb8"
   },
   {
    "date": "2026-09-03",
    "time": "10:00",
-   "event": "第1屆玄樂盃 抽籤結果公告",
    "round": "上午：初賽1回",
    "players": [
     "詹宜典",
     "施景堯"
    ],
    "pending_opponent": false,
+   "event": "第1屆玄樂盃 抽籤結果公告",
    "source": "announcement",
    "id": "ann:6554b143b449"
   },
   {
    "date": "2026-09-03",
    "time": "10:00",
-   "event": "第1屆玄樂盃 抽籤結果公告",
    "round": "上午：初賽1回",
    "players": [
     "李奎漢",
     "戴旭辰"
    ],
    "pending_opponent": false,
+   "event": "第1屆玄樂盃 抽籤結果公告",
    "source": "announcement",
    "id": "ann:f63389c56674"
   },
   {
    "date": "2026-09-03",
    "time": "10:00",
-   "event": "第1屆玄樂盃 抽籤結果公告",
    "round": "上午：初賽1回",
    "players": [
     "陳國興",
     "曾品傑"
    ],
    "pending_opponent": false,
+   "event": "第1屆玄樂盃 抽籤結果公告",
    "source": "announcement",
    "id": "ann:6d1beda0de31"
   },
   {
    "date": "2026-09-03",
    "time": "10:00",
-   "event": "第1屆玄樂盃 抽籤結果公告",
    "round": "上午：初賽1回",
    "players": [
     "戴嘉伸",
     "余承叡"
    ],
    "pending_opponent": false,
+   "event": "第1屆玄樂盃 抽籤結果公告",
    "source": "announcement",
    "id": "ann:824fbac99965"
   },
   {
    "date": "2026-09-03",
    "time": "10:00",
-   "event": "第1屆玄樂盃 抽籤結果公告",
    "round": "上午：初賽1回",
    "players": [
     "黃家胤",
     "蔡明叡"
    ],
    "pending_opponent": false,
+   "event": "第1屆玄樂盃 抽籤結果公告",
    "source": "announcement",
    "id": "ann:96577be781ba"
   },
   {
    "date": "2026-09-03",
    "time": "10:00",
-   "event": "第1屆玄樂盃 抽籤結果公告",
    "round": "上午：初賽1回",
    "players": [
     "周可平",
     "黃柏人"
    ],
    "pending_opponent": false,
+   "event": "第1屆玄樂盃 抽籤結果公告",
    "source": "announcement",
    "id": "ann:f2f51798b2c9"
   },
   {
    "date": "2026-09-03",
    "time": "10:00",
-   "event": "第1屆玄樂盃 抽籤結果公告",
    "round": "上午：初賽1回",
    "players": [
     "陳劭全",
     "王智弘"
    ],
    "pending_opponent": false,
+   "event": "第1屆玄樂盃 抽籤結果公告",
    "source": "announcement",
    "id": "ann:201848ef89b5"
   },
   {
    "date": "2026-09-03",
    "time": "10:00",
-   "event": "第1屆玄樂盃 抽籤結果公告",
    "round": "上午：初賽1回",
    "players": [
     "陳威廷",
     "周尹南"
    ],
    "pending_opponent": false,
+   "event": "第1屆玄樂盃 抽籤結果公告",
    "source": "announcement",
    "id": "ann:f8f42d5c53f0"
   },
   {
    "date": "2026-09-03",
    "time": "10:00",
-   "event": "第1屆玄樂盃 抽籤結果公告",
    "round": "上午：初賽1回",
    "players": [
     "黃袖圃",
     "白昕卉"
    ],
    "pending_opponent": false,
+   "event": "第1屆玄樂盃 抽籤結果公告",
    "source": "announcement",
    "id": "ann:872284df2d3b"
   },
   {
    "date": "2026-09-03",
    "time": "10:00",
-   "event": "第1屆玄樂盃 抽籤結果公告",
    "round": "上午：初賽1回",
    "players": [
     "俞俐均",
     "周平強"
    ],
    "pending_opponent": false,
+   "event": "第1屆玄樂盃 抽籤結果公告",
    "source": "announcement",
    "id": "ann:9530908fc192"
   },
   {
    "date": "2026-09-03",
    "time": "10:00",
-   "event": "第1屆玄樂盃 抽籤結果公告",
    "round": "上午：初賽1回",
    "players": [
     "林鈺娗",
     "孫偉勛"
    ],
    "pending_opponent": false,
+   "event": "第1屆玄樂盃 抽籤結果公告",
    "source": "announcement",
    "id": "ann:4fabb96013fa"
   },
   {
    "date": "2026-09-03",
    "time": "10:00",
-   "event": "第1屆玄樂盃 抽籤結果公告",
    "round": "上午：初賽1回",
    "players": [
     "林瀚彰",
     "謝承翰"
    ],
    "pending_opponent": false,
+   "event": "第1屆玄樂盃 抽籤結果公告",
    "source": "announcement",
    "id": "ann:46c66f5f7cce"
   },
   {
    "date": "2026-09-03",
    "time": "10:00",
-   "event": "第1屆玄樂盃 抽籤結果公告",
    "round": "上午：初賽1回",
    "players": [
     "林聖弈",
     "李嘉馨"
    ],
    "pending_opponent": false,
+   "event": "第1屆玄樂盃 抽籤結果公告",
    "source": "announcement",
    "id": "ann:6e6100bd14f9"
   },
   {
    "date": "2026-09-03",
    "time": "10:00",
-   "event": "第1屆玄樂盃 抽籤結果公告",
    "round": "上午：初賽1回",
    "players": [
     "蕭睿杉",
     "劉建昌"
    ],
    "pending_opponent": false,
+   "event": "第1屆玄樂盃 抽籤結果公告",
    "source": "announcement",
    "id": "ann:6cfeb252a967"
   },
   {
    "date": "2026-09-03",
    "time": "10:00",
-   "event": "第1屆玄樂盃 抽籤結果公告",
    "round": "上午：初賽1回",
    "players": [
     "林書陽",
     "鄭予皓"
    ],
    "pending_opponent": false,
+   "event": "第1屆玄樂盃 抽籤結果公告",
    "source": "announcement",
    "id": "ann:3df2bf8c3c94"
   },
   {
    "date": "2026-09-03",
    "time": "10:00",
-   "event": "第1屆玄樂盃 抽籤結果公告",
    "round": "上午：初賽1回",
    "players": [
     "吳君成",
     "林世民"
    ],
    "pending_opponent": false,
+   "event": "第1屆玄樂盃 抽籤結果公告",
    "source": "announcement",
    "id": "ann:7f7dee57bbd3"
   },
   {
    "date": "2026-09-03",
    "time": "14:00",
-   "event": "第1屆玄樂盃 抽籤結果公告",
    "round": "下午：初賽2回",
    "players": [
     "劉耀文"
    ],
    "pending_opponent": true,
+   "event": "第1屆玄樂盃 抽籤結果公告",
    "source": "announcement",
    "id": "ann:e7512fbaa147"
   },
   {
    "date": "2026-09-03",
    "time": "14:00",
-   "event": "第1屆玄樂盃 抽籤結果公告",
    "round": "下午：初賽2回",
    "players": [
     "蘇聖芳"
    ],
    "pending_opponent": true,
+   "event": "第1屆玄樂盃 抽籤結果公告",
    "source": "announcement",
    "id": "ann:8504dae3e134"
   },
   {
    "date": "2026-09-03",
    "time": "14:00",
-   "event": "第1屆玄樂盃 抽籤結果公告",
    "round": "下午：初賽2回",
    "players": [
     "徐銘均"
    ],
    "pending_opponent": true,
+   "event": "第1屆玄樂盃 抽籤結果公告",
    "source": "announcement",
    "id": "ann:ad61c1345f5f"
   },
   {
    "date": "2026-09-04",
    "time": "",
-   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "round": "本賽一回戰",
    "players": [
     "林瀚彰",
     "戴嘉伸"
    ],
    "pending_opponent": false,
+   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:49a4059907fe"
   },
   {
    "date": "2026-09-04",
    "time": "",
-   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "round": "本賽一回戰",
    "players": [
     "白昕卉",
     "牛詩特"
    ],
    "pending_opponent": false,
+   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:c2300d3f008b"
   },
   {
    "date": "2026-09-04",
    "time": "",
-   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "round": "本賽一回戰",
    "players": [
     "李嘉馨",
     "楊子萱"
    ],
    "pending_opponent": false,
+   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:b635b33e90ff"
   },
   {
    "date": "2026-09-04",
    "time": "",
-   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "round": "本賽一回戰",
    "players": [
     "丁少傑",
     "劉耀文"
    ],
    "pending_opponent": false,
+   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:4e81ff4a0111"
   },
   {
    "date": "2026-09-04",
    "time": "",
-   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "round": "本賽一回戰",
    "players": [
     "彭鐏德",
     "戴旭辰"
    ],
    "pending_opponent": false,
+   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:29a7bd364f9b"
   },
   {
    "date": "2026-09-04",
    "time": "",
-   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "round": "本賽一回戰",
    "players": [
     "蔡明叡",
     "吳彥諶"
    ],
    "pending_opponent": false,
+   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:280e52babfd6"
   },
   {
    "date": "2026-09-04",
    "time": "",
-   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "round": "本賽一回戰",
    "players": [
     "孫立言",
     "張凱馨"
    ],
    "pending_opponent": false,
+   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:4002b1ca695d"
   },
   {
    "date": "2026-09-04",
    "time": "",
-   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "round": "本賽一回戰",
    "players": [
     "劉一芳",
     "陳品樺"
    ],
    "pending_opponent": false,
+   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:a9eea269a3f3"
   },
   {
    "date": "2026-09-04",
    "time": "",
-   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "round": "本賽一回戰",
    "players": [
     "林宇翔",
     "陳劭全"
    ],
    "pending_opponent": false,
+   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:7e6639eeeb1c"
   },
   {
    "date": "2026-09-04",
    "time": "",
-   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "round": "本賽一回戰",
    "players": [
     "施景堯",
     "黃偉"
    ],
    "pending_opponent": false,
+   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:72ce62a10670"
   },
   {
    "date": "2026-09-04",
    "time": "",
-   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "round": "本賽一回戰",
    "players": [
     "周尹南",
     "尤浩宇"
    ],
    "pending_opponent": false,
+   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:0cc269768acc"
   },
   {
    "date": "2026-09-04",
    "time": "",
-   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "round": "本賽一回戰",
    "players": [
     "孫偉勛",
     "俞俐均"
    ],
    "pending_opponent": false,
+   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:f964b08feaac"
   },
   {
    "date": "2026-09-04",
    "time": "",
-   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "round": "本賽一回戰",
    "players": [
     "楊博崴",
     "周可平"
    ],
    "pending_opponent": false,
+   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:e8e546785cb6"
   },
   {
    "date": "2026-09-04",
    "time": "",
-   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "round": "本賽一回戰",
    "players": [
     "林立祥",
     "黃家胤"
    ],
    "pending_opponent": false,
+   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:1d58ed9610ed"
   },
   {
    "date": "2026-09-04",
    "time": "",
-   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "round": "本賽一回戰",
    "players": [
     "陳映嘉",
     "蘇聖芳"
    ],
    "pending_opponent": false,
+   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:3986a9e02dbb"
   },
   {
    "date": "2026-09-04",
    "time": "",
-   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "round": "本賽一回戰",
    "players": [
     "陳威廷",
     "黃袖圃"
    ],
    "pending_opponent": false,
+   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:fd0e55409e7e"
   },
   {
    "date": "2026-09-04",
    "time": "",
-   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "round": "本賽一回戰",
    "players": [
     "謝承翰",
     "黃柏人"
    ],
    "pending_opponent": false,
+   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:baef20382be2"
   },
   {
    "date": "2026-09-04",
    "time": "",
-   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "round": "本賽一回戰",
    "players": [
     "張哲豪",
     "陳首廉"
    ],
    "pending_opponent": false,
+   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:c97936497ec0"
   },
   {
    "date": "2026-09-04",
    "time": "",
-   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "round": "本賽一回戰",
    "players": [
     "周平強",
     "盧奕銓"
    ],
    "pending_opponent": false,
+   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:a1bfcb553f34"
   },
   {
    "date": "2026-09-04",
    "time": "",
-   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "round": "本賽一回戰",
    "players": [
     "王智弘",
     "林世民"
    ],
    "pending_opponent": false,
+   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:f2e68d48a8df"
   },
   {
    "date": "2026-09-04",
    "time": "",
-   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "round": "本賽一回戰",
    "players": [
     "余承叡",
     "吳君成"
    ],
    "pending_opponent": false,
+   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:065067dda7de"
   },
   {
    "date": "2026-09-07",
    "time": "",
-   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "round": "1回賽",
    "players": [
     "陳劭全",
     "蔡丞韋"
    ],
    "pending_opponent": false,
+   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:58cc8b65c359"
   },
   {
    "date": "2026-09-07",
    "time": "",
-   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "round": "1回賽",
    "players": [
     "吳彥諶",
     "李嘉馨"
    ],
    "pending_opponent": false,
+   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:b82b87273f4b"
   },
   {
    "date": "2026-09-07",
    "time": "",
-   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "round": "1回賽",
    "players": [
     "陳品樺",
     "孫立言"
    ],
    "pending_opponent": false,
+   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:43bc3a115266"
   },
   {
    "date": "2026-09-07",
    "time": "",
-   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "round": "1回賽",
    "players": [
     "劉一芳",
     "彭鐏德"
    ],
    "pending_opponent": false,
+   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:7439ef4ab038"
   },
   {
    "date": "2026-09-07",
    "time": "",
-   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "round": "1回賽",
    "players": [
     "蔡文河",
     "黃世元"
    ],
    "pending_opponent": false,
+   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:0f8ec682a212"
   },
   {
    "date": "2026-09-07",
    "time": "",
-   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "round": "1回賽",
    "players": [
     "林宇翔",
     "周可平"
    ],
    "pending_opponent": false,
+   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:92eb0d0fe5a1"
   },
   {
    "date": "2026-09-07",
    "time": "",
-   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "round": "1回賽",
    "players": [
     "黃柏人",
     "余承叡"
    ],
    "pending_opponent": false,
+   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:d7acfd8bc788"
   },
   {
    "date": "2026-09-07",
    "time": "",
-   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "round": "1回賽",
    "players": [
     "林瀚彰",
     "彭景華"
    ],
    "pending_opponent": false,
+   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:0e315e53bb5d"
   },
   {
    "date": "2026-09-07",
    "time": "",
-   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "round": "1回賽",
    "players": [
     "沈逸恩",
     "陳威廷"
    ],
    "pending_opponent": false,
+   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:f275759e543f"
   },
   {
    "date": "2026-09-07",
    "time": "",
-   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "round": "1回賽",
    "players": [
     "鄭予皓",
     "徐銘均"
    ],
    "pending_opponent": false,
+   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:38f9d49ed67b"
   },
   {
    "date": "2026-09-07",
    "time": "",
-   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "round": "1回賽",
    "players": [
     "施景堯",
     "柯沛辰"
    ],
    "pending_opponent": false,
+   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:4a0cae02afc2"
   },
   {
    "date": "2026-09-07",
    "time": "",
-   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "round": "1回賽",
    "players": [
     "盧奕銓",
     "林立祥"
    ],
    "pending_opponent": false,
+   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:639fe0767524"
   },
   {
    "date": "2026-09-07",
    "time": "",
-   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "round": "1回賽",
    "players": [
     "林佾緯",
     "孫偉勛"
    ],
    "pending_opponent": false,
+   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:2ce43f441ac3"
   },
   {
    "date": "2026-09-07",
    "time": "",
-   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "round": "1回賽",
    "players": [
     "楊博崴",
     "林彥丞"
    ],
    "pending_opponent": false,
+   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:36b72e6df665"
   },
   {
    "date": "2026-09-07",
    "time": "",
-   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "round": "1回賽",
    "players": [
     "陳首廉",
     "戴嘉伸"
    ],
    "pending_opponent": false,
+   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:775884f421da"
   },
   {
    "date": "2026-09-07",
    "time": "",
-   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "round": "1回賽",
    "players": [
     "周尹南",
     "戴旭辰"
    ],
    "pending_opponent": false,
+   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:4b181385a349"
   },
   {
    "date": "2026-09-07",
    "time": "",
-   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "round": "1回賽",
    "players": [
     "丁少傑",
     "周平強"
    ],
    "pending_opponent": false,
+   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:bfef34c26d57"
   },
   {
    "date": "2026-09-07",
    "time": "",
-   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "round": "1回賽",
    "players": [
     "劉耀文",
     "謝承翰"
    ],
    "pending_opponent": false,
+   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:a2b319faaceb"
   },
   {
    "date": "2026-09-07",
    "time": "",
-   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "round": "1回賽",
    "players": [
     "曾品傑",
     "蔡明叡"
    ],
    "pending_opponent": false,
+   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:9bae1b8a9bf8"
   },
   {
    "date": "2026-09-07",
    "time": "",
-   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "round": "1回賽",
    "players": [
     "張凱馨",
     "林世民"
    ],
    "pending_opponent": false,
+   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:911750c7d2bb"
   },
   {
    "date": "2026-09-07",
    "time": "",
-   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "round": "1回賽",
    "players": [
     "牛詩特",
     "林士勛"
    ],
    "pending_opponent": false,
+   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:848473163def"
   },
   {
    "date": "2026-09-07",
    "time": "",
-   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "round": "1回賽",
    "players": [
     "黃彥誠",
     "白昕卉"
    ],
    "pending_opponent": false,
+   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:bd1cf443544a"
   },
   {
    "date": "2026-09-11",
    "time": "",
-   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "round": "本賽二回戰",
    "players": [
     "賴均輔",
     "曾品傑"
    ],
    "pending_opponent": false,
+   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:fc15d6239f34"
   },
   {
    "date": "2026-09-11",
    "time": "",
-   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "round": "本賽二回戰",
    "players": [
     "彭景華"
    ],
    "pending_opponent": true,
+   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:7df9cd1d8b18"
   },
   {
    "date": "2026-09-11",
    "time": "",
-   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "round": "本賽二回戰",
    "players": [
     "李維",
     "李奎漢"
    ],
    "pending_opponent": false,
+   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:15fda6546cce"
   },
   {
    "date": "2026-09-11",
    "time": "",
-   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "round": "本賽二回戰",
    "players": [
     "林佾緯",
     "黃彥誠"
    ],
    "pending_opponent": false,
+   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:1bc18fd33680"
   },
   {
    "date": "2026-09-11",
    "time": "",
-   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "round": "本賽二回戰",
    "players": [
     "林君諺",
     "陳國興"
    ],
    "pending_opponent": false,
+   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:9b00e9a95f90"
   },
   {
    "date": "2026-09-11",
    "time": "",
-   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "round": "本賽二回戰",
    "players": [
     "許育祺"
    ],
    "pending_opponent": true,
+   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:0c38dba6322e"
   },
   {
    "date": "2026-09-11",
    "time": "",
-   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "round": "本賽二回戰",
    "players": [
     "陳祈睿",
     "盧鈺樺"
    ],
    "pending_opponent": false,
+   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:24efcb5e9410"
   },
   {
    "date": "2026-09-11",
    "time": "",
-   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "round": "本賽二回戰",
    "players": [
     "蔡文河",
     "王惇楷"
    ],
    "pending_opponent": false,
+   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:ae5a13dbebfd"
   },
   {
    "date": "2026-09-11",
    "time": "",
-   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "round": "本賽二回戰",
    "players": [
     "王元均",
     "徐銘均"
    ],
    "pending_opponent": false,
+   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:51ce75884381"
   },
   {
    "date": "2026-09-11",
    "time": "",
-   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "round": "本賽二回戰",
    "players": [
     "蔡丞韋"
    ],
    "pending_opponent": true,
+   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:413a56268d4e"
   },
   {
    "date": "2026-09-11",
    "time": "",
-   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "round": "本賽二回戰",
    "players": [
     "徐靖恩",
     "沈逸恩"
    ],
    "pending_opponent": false,
+   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:bce268b90e78"
   },
   {
    "date": "2026-09-11",
    "time": "",
-   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "round": "本賽二回戰",
    "players": [
     "林杰漢"
    ],
    "pending_opponent": true,
+   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:c5b0da6956ad"
   },
   {
    "date": "2026-09-11",
    "time": "",
-   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "round": "本賽二回戰",
    "players": [
     "簡靖庭",
     "林士勛"
    ],
    "pending_opponent": false,
+   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:ddd13017f305"
   },
   {
    "date": "2026-09-11",
    "time": "",
-   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "round": "本賽二回戰",
    "players": [
     "鄭予皓"
    ],
    "pending_opponent": true,
+   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:41767737da00"
   },
   {
    "date": "2026-09-11",
    "time": "",
-   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "round": "本賽二回戰",
    "players": [
     "林彥丞",
     "黃世元"
    ],
    "pending_opponent": false,
+   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:c38cf7133af7"
   },
   {
    "date": "2026-09-11",
    "time": "",
-   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "round": "本賽二回戰",
    "players": [
     "林書陽",
     "林新為"
    ],
    "pending_opponent": false,
+   "event": "第14屆中環碁聖賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:10ec1a586bc5"
   },
   {
    "date": "2026-09-14",
    "time": "",
-   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "round": "2回賽",
    "players": [
     "陳祈睿",
     "盧鈺樺"
    ],
    "pending_opponent": false,
+   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:e290a45391d9"
   },
   {
    "date": "2026-09-14",
    "time": "",
-   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "round": "2回賽",
    "players": [
     "俞俐均"
    ],
    "pending_opponent": true,
+   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:0e00e550f630"
   },
   {
    "date": "2026-09-14",
    "time": "",
-   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "round": "2回賽",
    "players": [
     "王元均",
     "許育祺"
    ],
    "pending_opponent": false,
+   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:1e082559d772"
   },
   {
    "date": "2026-09-14",
    "time": "",
-   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "round": "2回賽",
    "players": [
     "黃偉"
    ],
    "pending_opponent": true,
+   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:aa129b4bae7c"
   },
   {
    "date": "2026-09-14",
    "time": "",
-   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "round": "2回賽",
    "players": [
     "林新為",
     "蘇聖芳"
    ],
    "pending_opponent": false,
+   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:8b7d1b97d727"
   },
   {
    "date": "2026-09-14",
    "time": "",
-   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "round": "2回賽",
    "players": [
     "尤浩宇"
    ],
    "pending_opponent": true,
+   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:36e86e268f6b"
   },
   {
    "date": "2026-09-14",
    "time": "",
-   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "round": "2回賽",
    "players": [
     "簡靖庭",
     "陳國興"
    ],
    "pending_opponent": false,
+   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:92f69ac53929"
   },
   {
    "date": "2026-09-14",
    "time": "",
-   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "round": "2回賽",
    "players": [
     "林杰漢",
     "王智弘"
    ],
    "pending_opponent": false,
+   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:d0f95c2272f9"
   },
   {
    "date": "2026-09-14",
    "time": "",
-   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "round": "2回賽",
    "players": [
     "賴均輔",
     "蕭睿杉"
    ],
    "pending_opponent": false,
+   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:5f59fc4324f8"
   },
   {
    "date": "2026-09-14",
    "time": "",
-   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "round": "2回賽",
    "players": [
     "陳映嘉"
    ],
    "pending_opponent": true,
+   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:d4b957edef9a"
   },
   {
    "date": "2026-09-14",
    "time": "",
-   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "round": "2回賽",
    "players": [
     "林君諺",
     "林書陽"
    ],
    "pending_opponent": false,
+   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:548058bf8295"
   },
   {
    "date": "2026-09-14",
    "time": "",
-   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "round": "2回賽",
    "players": [
     "吳君成"
    ],
    "pending_opponent": true,
+   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:4c76672a6ee8"
   },
   {
    "date": "2026-09-14",
    "time": "",
-   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "round": "2回賽",
    "players": [
     "李維",
     "林鈺娗"
    ],
    "pending_opponent": false,
+   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:d1ae5b552af5"
   },
   {
    "date": "2026-09-14",
    "time": "",
-   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "round": "2回賽",
    "players": [
     "林聖弈"
    ],
    "pending_opponent": true,
+   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:f20db09fd1c1"
   },
   {
    "date": "2026-09-14",
    "time": "",
-   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "round": "2回賽",
    "players": [
     "徐靖恩",
     "張哲豪"
    ],
    "pending_opponent": false,
+   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:70c52badbad8"
   },
   {
    "date": "2026-09-14",
    "time": "",
-   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "round": "2回賽",
    "players": [
     "李奎漢",
     "楊子萱"
    ],
    "pending_opponent": false,
+   "event": "第22屆「中環國手賽」本賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:a7394995482a"
   },
   {
    "date": "2026-09-22",
    "time": "10:00",
-   "event": "第20屆棋王資格賽、初賽抽籤結果公告",
    "round": "資格賽",
    "players": [
     "徐銘均",
     "林聖弈"
    ],
    "pending_opponent": false,
+   "event": "第20屆棋王資格賽、初賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:b5aea235da20"
   },
   {
    "date": "2026-09-22",
    "time": "10:00",
-   "event": "第20屆棋王資格賽、初賽抽籤結果公告",
    "round": "資格賽",
    "players": [
     "林杰漢",
     "吳君成"
    ],
    "pending_opponent": false,
+   "event": "第20屆棋王資格賽、初賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:fd765952cefc"
   },
   {
    "date": "2026-09-22",
    "time": "10:00",
-   "event": "第20屆棋王資格賽、初賽抽籤結果公告",
    "round": "資格賽",
    "players": [
     "黃柏人",
     "柯沛辰"
    ],
    "pending_opponent": false,
+   "event": "第20屆棋王資格賽、初賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:20ccc990fb68"
   },
   {
    "date": "2026-09-22",
    "time": "10:00",
-   "event": "第20屆棋王資格賽、初賽抽籤結果公告",
    "round": "資格賽",
    "players": [
     "楊孟允",
     "蔡明叡"
    ],
    "pending_opponent": false,
+   "event": "第20屆棋王資格賽、初賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:4f24d67d733b"
   },
   {
    "date": "2026-09-22",
    "time": "10:00",
-   "event": "第20屆棋王資格賽、初賽抽籤結果公告",
    "round": "資格賽",
    "players": [
     "黃家胤",
     "戴旭辰"
    ],
    "pending_opponent": false,
+   "event": "第20屆棋王資格賽、初賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:7a2e5efc877d"
   },
   {
    "date": "2026-09-22",
    "time": "10:00",
-   "event": "第20屆棋王資格賽、初賽抽籤結果公告",
    "round": "資格賽",
    "players": [
     "蕭睿杉",
     "謝承翰"
    ],
    "pending_opponent": false,
+   "event": "第20屆棋王資格賽、初賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:1635a14d3726"
   },
   {
    "date": "2026-09-29",
    "time": "10:00",
-   "event": "第20屆棋王資格賽、初賽抽籤結果公告",
    "round": "初賽1回",
    "players": [
     "盧奕銓",
     "林宇翔"
    ],
    "pending_opponent": false,
+   "event": "第20屆棋王資格賽、初賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:f1284d0ebf07"
   },
   {
    "date": "2026-09-29",
    "time": "10:00",
-   "event": "第20屆棋王資格賽、初賽抽籤結果公告",
    "round": "初賽1回",
    "players": [
     "周平強",
     "余承叡"
    ],
    "pending_opponent": false,
+   "event": "第20屆棋王資格賽、初賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:47d2ac18285e"
   },
   {
    "date": "2026-09-29",
    "time": "10:00",
-   "event": "第20屆棋王資格賽、初賽抽籤結果公告",
    "round": "初賽1回",
    "players": [
     "林士勛",
     "陳劭全"
    ],
    "pending_opponent": false,
+   "event": "第20屆棋王資格賽、初賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:7ef69c1212a5"
   },
   {
    "date": "2026-09-29",
    "time": "10:00",
-   "event": "第20屆棋王資格賽、初賽抽籤結果公告",
    "round": "初賽1回",
    "players": [
     "楊子萱",
     "牛詩特"
    ],
    "pending_opponent": false,
+   "event": "第20屆棋王資格賽、初賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:458ecb27120a"
   },
   {
    "date": "2026-09-29",
    "time": "10:00",
-   "event": "第20屆棋王資格賽、初賽抽籤結果公告",
    "round": "初賽1回",
    "players": [
     "白昕卉",
     "許育祺"
    ],
    "pending_opponent": false,
+   "event": "第20屆棋王資格賽、初賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:01252d7fabf6"
   },
   {
    "date": "2026-09-29",
    "time": "10:00",
-   "event": "第20屆棋王資格賽、初賽抽籤結果公告",
    "round": "初賽1回",
    "players": [
     "李奎漢",
     "林瀚彰"
    ],
    "pending_opponent": false,
+   "event": "第20屆棋王資格賽、初賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:51c9682d9b01"
   },
   {
    "date": "2026-09-29",
    "time": "10:00",
-   "event": "第20屆棋王資格賽、初賽抽籤結果公告",
    "round": "初賽1回",
    "players": [
     "孫偉勛",
     "張哲豪"
    ],
    "pending_opponent": false,
+   "event": "第20屆棋王資格賽、初賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:f5e3786d7a35"
   },
   {
    "date": "2026-09-29",
    "time": "10:00",
-   "event": "第20屆棋王資格賽、初賽抽籤結果公告",
    "round": "初賽1回",
    "players": [
     "林彥丞"
    ],
    "pending_opponent": true,
+   "event": "第20屆棋王資格賽、初賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:b9a033302310"
   },
   {
    "date": "2026-09-29",
    "time": "10:00",
-   "event": "第20屆棋王資格賽、初賽抽籤結果公告",
    "round": "初賽1回",
    "players": [
     "陳映嘉"
    ],
    "pending_opponent": true,
+   "event": "第20屆棋王資格賽、初賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:1854c8a1d84a"
   },
   {
    "date": "2026-09-29",
    "time": "10:00",
-   "event": "第20屆棋王資格賽、初賽抽籤結果公告",
    "round": "初賽1回",
    "players": [
     "陳品樺",
     "戴嘉伸"
    ],
    "pending_opponent": false,
+   "event": "第20屆棋王資格賽、初賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:2b9540aa2876"
   },
   {
    "date": "2026-09-29",
    "time": "10:00",
-   "event": "第20屆棋王資格賽、初賽抽籤結果公告",
    "round": "初賽1回",
    "players": [
     "林世民",
     "蔡文河"
    ],
    "pending_opponent": false,
+   "event": "第20屆棋王資格賽、初賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:1c3f2ee42f28"
   },
   {
    "date": "2026-09-29",
    "time": "10:00",
-   "event": "第20屆棋王資格賽、初賽抽籤結果公告",
    "round": "初賽1回",
    "players": [
     "劉建昌",
     "施景堯"
    ],
    "pending_opponent": false,
+   "event": "第20屆棋王資格賽、初賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:cb103485fa73"
   },
   {
    "date": "2026-09-29",
    "time": "10:00",
-   "event": "第20屆棋王資格賽、初賽抽籤結果公告",
    "round": "初賽1回",
    "players": [
     "孫立言"
    ],
    "pending_opponent": true,
+   "event": "第20屆棋王資格賽、初賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:210622692981"
   },
   {
    "date": "2026-09-29",
    "time": "10:00",
-   "event": "第20屆棋王資格賽、初賽抽籤結果公告",
    "round": "初賽1回",
    "players": [
     "林修平",
     "丁少傑"
    ],
    "pending_opponent": false,
+   "event": "第20屆棋王資格賽、初賽抽籤結果公告",
    "source": "announcement",
    "id": "ann:d3c9ccd0a5bc"
   },
   {
    "date": "2026-10-27",
    "time": "10:00",
-   "event": "第2屆新韓銀行「世界棋仙戰」台灣代表選拔抽籤結果公告",
    "round": "上午",
    "players": [
     "王元均",
     "黃柏人"
    ],
    "pending_opponent": false,
+   "event": "第2屆新韓銀行「世界棋仙戰」台灣代表選拔抽籤結果公告",
    "source": "announcement",
    "id": "ann:69429275cb65"
   },
   {
    "date": "2026-10-27",
    "time": "10:00",
-   "event": "第2屆新韓銀行「世界棋仙戰」台灣代表選拔抽籤結果公告",
    "round": "上午",
    "players": [
     "孫立言",
     "許育祺"
    ],
    "pending_opponent": false,
+   "event": "第2屆新韓銀行「世界棋仙戰」台灣代表選拔抽籤結果公告",
    "source": "announcement",
    "id": "ann:9b7f2fdb7ea4"
   },
   {
    "date": "2026-10-27",
    "time": "10:00",
-   "event": "第2屆新韓銀行「世界棋仙戰」台灣代表選拔抽籤結果公告",
    "round": "上午",
    "players": [
     "盧奕銓",
     "牛詩特"
    ],
    "pending_opponent": false,
+   "event": "第2屆新韓銀行「世界棋仙戰」台灣代表選拔抽籤結果公告",
    "source": "announcement",
    "id": "ann:94cdd6f4ea74"
   },
   {
    "date": "2026-10-27",
    "time": "10:00",
-   "event": "第2屆新韓銀行「世界棋仙戰」台灣代表選拔抽籤結果公告",
    "round": "上午",
    "players": [
     "吳彥諶",
     "白昕卉"
    ],
    "pending_opponent": false,
+   "event": "第2屆新韓銀行「世界棋仙戰」台灣代表選拔抽籤結果公告",
    "source": "announcement",
    "id": "ann:20b4e0c6a4a2"
   },
   {
    "date": "2026-10-27",
    "time": "10:00",
-   "event": "第2屆新韓銀行「世界棋仙戰」台灣代表選拔抽籤結果公告",
    "round": "上午",
    "players": [
     "陳祈睿",
     "李嘉馨"
    ],
    "pending_opponent": false,
+   "event": "第2屆新韓銀行「世界棋仙戰」台灣代表選拔抽籤結果公告",
    "source": "announcement",
    "id": "ann:9ed3e980cf1c"
   },
   {
    "date": "2026-10-27",
    "time": "10:00",
-   "event": "第2屆新韓銀行「世界棋仙戰」台灣代表選拔抽籤結果公告",
    "round": "上午",
    "players": [
     "林立祥",
     "陳品樺"
    ],
    "pending_opponent": false,
+   "event": "第2屆新韓銀行「世界棋仙戰」台灣代表選拔抽籤結果公告",
    "source": "announcement",
    "id": "ann:224dcb73a8f4"
   },
   {
    "date": "2026-10-27",
    "time": "10:00",
-   "event": "第2屆新韓銀行「世界棋仙戰」台灣代表選拔抽籤結果公告",
    "round": "上午",
    "players": [
     "林彥丞",
     "鄭予皓"
    ],
    "pending_opponent": false,
+   "event": "第2屆新韓銀行「世界棋仙戰」台灣代表選拔抽籤結果公告",
    "source": "announcement",
    "id": "ann:9d04216706b0"
   },
   {
    "date": "2026-10-27",
    "time": "10:00",
-   "event": "第2屆新韓銀行「世界棋仙戰」台灣代表選拔抽籤結果公告",
    "round": "上午",
    "players": [
     "陳映嘉",
     "沈逸恩"
    ],
    "pending_opponent": false,
+   "event": "第2屆新韓銀行「世界棋仙戰」台灣代表選拔抽籤結果公告",
    "source": "announcement",
    "id": "ann:7f893cfa4d64"
   },
   {
    "date": "2026-11-03",
    "time": "",
-   "event": "第20屆棋王賽複賽 抽籤結果公告",
    "round": "複賽勝部1回",
    "players": [
     "陳詩淵",
     "林新為"
    ],
    "pending_opponent": false,
+   "event": "第20屆棋王賽複賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:0d74ebe45542"
   },
   {
    "date": "2026-11-03",
    "time": "",
-   "event": "第20屆棋王賽複賽 抽籤結果公告",
    "round": "複賽勝部1回",
    "players": [
     "周尹南",
     "林士勛"
    ],
    "pending_opponent": false,
+   "event": "第20屆棋王賽複賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:1fcf5acc1430"
   },
   {
    "date": "2026-11-03",
    "time": "",
-   "event": "第20屆棋王賽複賽 抽籤結果公告",
    "round": "複賽勝部1回",
    "players": [
     "沈逸恩",
     "楊子萱"
    ],
    "pending_opponent": false,
+   "event": "第20屆棋王賽複賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:6cdd1f3458eb"
   },
   {
    "date": "2026-11-03",
    "time": "",
-   "event": "第20屆棋王賽複賽 抽籤結果公告",
    "round": "複賽勝部1回",
    "players": [
     "鄭予皓",
     "陳首廉"
    ],
    "pending_opponent": false,
+   "event": "第20屆棋王賽複賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:6e2c347ac5b3"
   },
   {
    "date": "2026-11-03",
    "time": "",
-   "event": "第20屆棋王賽複賽 抽籤結果公告",
    "round": "複賽勝部1回",
    "players": [
     "簡靖庭",
     "白昕卉"
    ],
    "pending_opponent": false,
+   "event": "第20屆棋王賽複賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:429d30769048"
   },
   {
    "date": "2026-11-03",
    "time": "",
-   "event": "第20屆棋王賽複賽 抽籤結果公告",
    "round": "複賽勝部1回",
    "players": [
     "盧奕銓",
     "林立祥"
    ],
    "pending_opponent": false,
+   "event": "第20屆棋王賽複賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:3755daac94cc"
   },
   {
    "date": "2026-11-03",
    "time": "",
-   "event": "第20屆棋王賽複賽 抽籤結果公告",
    "round": "複賽勝部1回",
    "players": [
     "林修平",
     "詹宜典"
    ],
    "pending_opponent": false,
+   "event": "第20屆棋王賽複賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:2da883d0ff8b"
   },
   {
    "date": "2026-11-03",
    "time": "",
-   "event": "第20屆棋王賽複賽 抽籤結果公告",
    "round": "複賽勝部1回",
    "players": [
     "吳彥諶",
     "徐銘均"
    ],
    "pending_opponent": false,
+   "event": "第20屆棋王賽複賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:9f0c80243c71"
   },
   {
    "date": "2026-11-03",
    "time": "",
-   "event": "第20屆棋王賽複賽 抽籤結果公告",
    "round": "複賽勝部1回",
    "players": [
     "林君諺",
     "陳威廷"
    ],
    "pending_opponent": false,
+   "event": "第20屆棋王賽複賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:9d26998578d4"
   },
   {
    "date": "2026-11-03",
    "time": "",
-   "event": "第20屆棋王賽複賽 抽籤結果公告",
    "round": "複賽勝部1回",
    "players": [
     "林鈺娗",
     "林書陽"
    ],
    "pending_opponent": false,
+   "event": "第20屆棋王賽複賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:b5888020d626"
   },
   {
    "date": "2026-11-03",
    "time": "",
-   "event": "第20屆棋王賽複賽 抽籤結果公告",
    "round": "複賽勝部1回",
    "players": [
     "林宇翔",
     "徐靖恩"
    ],
    "pending_opponent": false,
+   "event": "第20屆棋王賽複賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:03cdcba1668e"
   },
   {
    "date": "2026-11-03",
    "time": "",
-   "event": "第20屆棋王賽複賽 抽籤結果公告",
    "round": "複賽勝部1回",
    "players": [
     "劉建昌",
     "蔡丞韋"
    ],
    "pending_opponent": false,
+   "event": "第20屆棋王賽複賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:b64e4d8e7890"
   },
   {
    "date": "2026-11-03",
    "time": "",
-   "event": "第20屆棋王賽複賽 抽籤結果公告",
    "round": "複賽勝部1回",
    "players": [
     "楊博崴",
     "林彥丞"
    ],
    "pending_opponent": false,
+   "event": "第20屆棋王賽複賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:4c916b87243c"
   },
   {
    "date": "2026-11-03",
    "time": "",
-   "event": "第20屆棋王賽複賽 抽籤結果公告",
    "round": "複賽勝部1回",
    "players": [
     "陳映嘉",
     "林世民"
    ],
    "pending_opponent": false,
+   "event": "第20屆棋王賽複賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:1e5aa3b57bcd"
   },
   {
    "date": "2026-11-03",
    "time": "",
-   "event": "第20屆棋王賽複賽 抽籤結果公告",
    "round": "複賽勝部1回",
    "players": [
     "黃柏人",
     "孫立言"
    ],
    "pending_opponent": false,
+   "event": "第20屆棋王賽複賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:7a05bce99473"
   },
   {
    "date": "2026-11-03",
    "time": "",
-   "event": "第20屆棋王賽複賽 抽籤結果公告",
    "round": "複賽勝部1回",
    "players": [
     "盧鈺樺",
     "林瀚彰"
    ],
    "pending_opponent": false,
+   "event": "第20屆棋王賽複賽 抽籤結果公告",
    "source": "announcement",
    "id": "ann:53e7fc3624a6"
   },
   {
    "date": "2026-11-11",
    "time": "10:00",
-   "event": "第2屆「龍星賽」抽籤結果公告",
    "round": "32強",
    "players": [
     "盧奕銓",
     "黃世元"
    ],
    "pending_opponent": false,
+   "event": "第2屆「龍星賽」抽籤結果公告",
    "source": "announcement",
    "id": "ann:6ced1cac1307"
   },
   {
    "date": "2026-11-11",
    "time": "10:00",
-   "event": "第2屆「龍星賽」抽籤結果公告",
    "round": "32強",
    "players": [
     "尤浩宇",
     "蘇聖芳"
    ],
    "pending_opponent": false,
+   "event": "第2屆「龍星賽」抽籤結果公告",
    "source": "announcement",
    "id": "ann:b609ba38df69"
   },
   {
    "date": "2026-11-11",
    "time": "10:00",
-   "event": "第2屆「龍星賽」抽籤結果公告",
    "round": "32強",
    "players": [
     "陳威廷",
     "曾品傑"
    ],
    "pending_opponent": false,
+   "event": "第2屆「龍星賽」抽籤結果公告",
    "source": "announcement",
    "id": "ann:7e073510b6af"
   },
   {
    "date": "2026-11-11",
    "time": "10:00",
-   "event": "第2屆「龍星賽」抽籤結果公告",
    "round": "32強",
    "players": [
     "王智弘",
     "盧鈺樺"
    ],
    "pending_opponent": false,
+   "event": "第2屆「龍星賽」抽籤結果公告",
    "source": "announcement",
    "id": "ann:79861a6b430e"
   },
   {
    "date": "2026-11-11",
    "time": "10:00",
-   "event": "第2屆「龍星賽」抽籤結果公告",
    "round": "32強",
    "players": [
     "林彥丞",
     "詹宜典"
    ],
    "pending_opponent": false,
+   "event": "第2屆「龍星賽」抽籤結果公告",
    "source": "announcement",
    "id": "ann:4514e486dac4"
   },
   {
    "date": "2026-11-11",
    "time": "10:00",
-   "event": "第2屆「龍星賽」抽籤結果公告",
    "round": "32強",
    "players": [
     "李嘉馨",
     "周尹南"
    ],
    "pending_opponent": false,
+   "event": "第2屆「龍星賽」抽籤結果公告",
    "source": "announcement",
    "id": "ann:49d101d2c54e"
   },
   {
    "date": "2026-11-11",
    "time": "10:00",
-   "event": "第2屆「龍星賽」抽籤結果公告",
    "round": "32強",
    "players": [
     "沈逸恩",
     "林宇翔"
    ],
    "pending_opponent": false,
+   "event": "第2屆「龍星賽」抽籤結果公告",
    "source": "announcement",
    "id": "ann:cc9207f2e6bd"
   },
   {
    "date": "2026-11-11",
    "time": "10:00",
-   "event": "第2屆「龍星賽」抽籤結果公告",
    "round": "32強",
    "players": [
     "鄭予皓",
     "林新為"
    ],
    "pending_opponent": false,
+   "event": "第2屆「龍星賽」抽籤結果公告",
    "source": "announcement",
    "id": "ann:071cf9b38c61"
   },
   {
    "date": "2026-11-11",
    "time": "10:00",
-   "event": "第2屆「龍星賽」抽籤結果公告",
    "round": "32強",
    "players": [
     "陳祈睿",
     "許育祺"
    ],
    "pending_opponent": false,
+   "event": "第2屆「龍星賽」抽籤結果公告",
    "source": "announcement",
    "id": "ann:b1d986fdd7ac"
   },
   {
    "date": "2026-11-11",
    "time": "10:00",
-   "event": "第2屆「龍星賽」抽籤結果公告",
    "round": "32強",
    "players": [
     "劉耀文",
     "黃偉"
    ],
    "pending_opponent": false,
+   "event": "第2屆「龍星賽」抽籤結果公告",
    "source": "announcement",
    "id": "ann:9f7fd72458b9"
   },
   {
    "date": "2026-11-11",
    "time": "10:00",
-   "event": "第2屆「龍星賽」抽籤結果公告",
    "round": "32強",
    "players": [
     "楊子萱",
     "張哲豪"
    ],
    "pending_opponent": false,
+   "event": "第2屆「龍星賽」抽籤結果公告",
    "source": "announcement",
    "id": "ann:20edfc647724"
   },
   {
    "date": "2026-11-11",
    "time": "10:00",
-   "event": "第2屆「龍星賽」抽籤結果公告",
    "round": "32強",
    "players": [
     "林世民",
     "牛詩特"
    ],
    "pending_opponent": false,
+   "event": "第2屆「龍星賽」抽籤結果公告",
    "source": "announcement",
    "id": "ann:4bb36b287c86"
   },
   {
    "date": "2026-11-11",
    "time": "10:00",
-   "event": "第2屆「龍星賽」抽籤結果公告",
    "round": "32強",
    "players": [
     "蔡丞韋",
     "吳彥諶"
    ],
    "pending_opponent": false,
+   "event": "第2屆「龍星賽」抽籤結果公告",
    "source": "announcement",
    "id": "ann:a4d64c849ed9"
   },
   {
    "date": "2026-11-11",
    "time": "10:00",
-   "event": "第2屆「龍星賽」抽籤結果公告",
    "round": "32強",
    "players": [
     "林瀚彰",
     "孫偉勛"
    ],
    "pending_opponent": false,
+   "event": "第2屆「龍星賽」抽籤結果公告",
    "source": "announcement",
    "id": "ann:1d46172eba5b"
   },
   {
    "date": "2026-11-11",
    "time": "10:00",
-   "event": "第2屆「龍星賽」抽籤結果公告",
    "round": "32強",
    "players": [
     "施景堯",
     "陳映嘉"
    ],
    "pending_opponent": false,
+   "event": "第2屆「龍星賽」抽籤結果公告",
    "source": "announcement",
    "id": "ann:148a849f3a36"
   },
   {
    "date": "2026-11-11",
    "time": "10:00",
-   "event": "第2屆「龍星賽」抽籤結果公告",
    "round": "32強",
    "players": [
     "白昕卉",
     "簡靖庭"
    ],
    "pending_opponent": false,
+   "event": "第2屆「龍星賽」抽籤結果公告",
    "source": "announcement",
    "id": "ann:b608129a036e"
   },
@@ -4160,210 +4210,226 @@
    "source": "manual"
   },
   {
+   "id": "manual:156",
+   "date": "2026-12-30",
+   "time": "10:00",
+   "event": "第3屆霸王賽（非公式戰）",
+   "round": "決賽",
+   "players": [
+    "吳彥諶",
+    "沈逸恩"
+   ],
+   "pending_opponent": false,
+   "status": "drawn",
+   "candidates": [],
+   "winner": null,
+   "source": "manual"
+  },
+  {
    "date": "2027-01-04",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "初賽",
    "players": [
     "劉建昌",
     "蔡明叡"
    ],
    "pending_opponent": false,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:0f031ed48bc1"
   },
   {
    "date": "2027-01-04",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "初賽",
    "players": [
     "彭鐏德",
     "柯沛辰"
    ],
    "pending_opponent": false,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:4a62901e0fc4"
   },
   {
    "date": "2027-01-04",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "初賽",
    "players": [
     "周可平",
     "尤浩宇"
    ],
    "pending_opponent": false,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:8fb043a76cc8"
   },
   {
    "date": "2027-01-04",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "初賽",
    "players": [
     "黃家胤",
     "李奎漢"
    ],
    "pending_opponent": false,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:2e29f82866c2"
   },
   {
    "date": "2027-01-04",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "初賽",
    "players": [
     "蘇聖芳",
     "陳品樺"
    ],
    "pending_opponent": false,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:b282d1d82d05"
   },
   {
    "date": "2027-01-04",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "初賽",
    "players": [
     "吳君成",
     "楊淞賁"
    ],
    "pending_opponent": false,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:426aafe1fda4"
   },
   {
    "date": "2027-01-04",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "初賽",
    "players": [
     "王湘傑",
     "謝承翰"
    ],
    "pending_opponent": false,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:1deb7bc88c79"
   },
   {
    "date": "2027-01-04",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "初賽",
    "players": [
     "詹宜典",
     "蔡文河"
    ],
    "pending_opponent": false,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:e9cbab30d629"
   },
   {
    "date": "2027-01-04",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "初賽",
    "players": [
     "戴嘉伸",
     "張嘉桓"
    ],
    "pending_opponent": false,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:489b3e3719c3"
   },
   {
    "date": "2027-01-04",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "初賽",
    "players": [
     "王智弘",
     "張凱馨"
    ],
    "pending_opponent": false,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:e9c98ce3549c"
   },
   {
    "date": "2027-01-04",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "初賽",
    "players": [
     "丁少傑",
     "王惇楷"
    ],
    "pending_opponent": false,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:b79b3023df1e"
   },
   {
    "date": "2027-01-04",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "初賽",
    "players": [
     "戴旭辰",
     "林聖弈"
    ],
    "pending_opponent": false,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:e8aa3469f8fd"
   },
   {
    "date": "2027-01-04",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "初賽",
    "players": [
     "孫偉勛",
     "王柏勛"
    ],
    "pending_opponent": false,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:629581692ccc"
   },
   {
    "date": "2027-01-04",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "初賽",
    "players": [
     "林佾緯",
     "陳天宸"
    ],
    "pending_opponent": false,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:08e551d8f44c"
   },
   {
    "date": "2027-01-04",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "初賽",
    "players": [
     "楊昕潔",
     "劉一芳"
    ],
    "pending_opponent": false,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:8ecfb5ef10b2"
   },
   {
    "date": "2027-01-04",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "初賽",
    "players": [
     "余承叡",
     "陳國興"
    ],
    "pending_opponent": false,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:d4d76e44d320"
   },
@@ -4434,200 +4500,200 @@
   {
    "date": "2027-01-18",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "64強(左半區)",
    "players": [
     "許皓鋐"
    ],
    "pending_opponent": true,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:6f39956e9e9c"
   },
   {
    "date": "2027-01-18",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "64強(左半區)",
    "players": [
     "陳威廷",
     "盧鈺樺"
    ],
    "pending_opponent": false,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:0b40df68d983"
   },
   {
    "date": "2027-01-18",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "64強(左半區)",
    "players": [
     "林書陽"
    ],
    "pending_opponent": true,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:f45481643536"
   },
   {
    "date": "2027-01-18",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "64強(左半區)",
    "players": [
     "楊子萱",
     "徐銘均"
    ],
    "pending_opponent": false,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:feb9ca6a6dfc"
   },
   {
    "date": "2027-01-18",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "64強(左半區)",
    "players": [
     "陳詩淵"
    ],
    "pending_opponent": true,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:cf226d76f627"
   },
   {
    "date": "2027-01-18",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "64強(左半區)",
    "players": [
     "張哲豪",
     "黃袖圃"
    ],
    "pending_opponent": false,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:71637537fa1d"
   },
   {
    "date": "2027-01-18",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "64強(左半區)",
    "players": [
     "蕭正浩"
    ],
    "pending_opponent": true,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:825544e836c0"
   },
   {
    "date": "2027-01-18",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "64強(左半區)",
    "players": [
     "鄭予皓",
     "黃世元"
    ],
    "pending_opponent": false,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:43bb99decf47"
   },
   {
    "date": "2027-01-18",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "64強(左半區)",
    "players": [
     "林君諺"
    ],
    "pending_opponent": true,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:d3716a0fff84"
   },
   {
    "date": "2027-01-18",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "64強(左半區)",
    "players": [
     "曾品傑",
     "林鈺娗"
    ],
    "pending_opponent": false,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:8f8392197766"
   },
   {
    "date": "2027-01-18",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "64強(左半區)",
    "players": [
     "林彥丞"
    ],
    "pending_opponent": true,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:7bd6f270c58c"
   },
   {
    "date": "2027-01-18",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "64強(左半區)",
    "players": [
     "林新為",
     "施景堯"
    ],
    "pending_opponent": false,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:d1f3b1d5000d"
   },
   {
    "date": "2027-01-18",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "64強(左半區)",
    "players": [
     "陳祈睿"
    ],
    "pending_opponent": true,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:5fd000349f5f"
   },
   {
    "date": "2027-01-18",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "64強(左半區)",
    "players": [
     "孫立言",
     "周尹南"
    ],
    "pending_opponent": false,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:d24c9f107b28"
   },
   {
    "date": "2027-01-18",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "64強(左半區)",
    "players": [
     "林士勛"
    ],
    "pending_opponent": true,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:5b206f036cb1"
   },
   {
    "date": "2027-01-18",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "64強(左半區)",
    "players": [
     "吳彥諶",
     "李嘉馨"
    ],
    "pending_opponent": false,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:9030b055d16a"
   },
@@ -4698,200 +4764,200 @@
   {
    "date": "2027-01-25",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "64強(右半區)",
    "players": [
     "賴均輔"
    ],
    "pending_opponent": true,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:253d55ec3c3f"
   },
   {
    "date": "2027-01-25",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "64強(右半區)",
    "players": [
     "周俊勛",
     "林世民"
    ],
    "pending_opponent": false,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:ea92c85e04b4"
   },
   {
    "date": "2027-01-25",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "64強(右半區)",
    "players": [
     "林立祥"
    ],
    "pending_opponent": true,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:07441e7611f3"
   },
   {
    "date": "2027-01-25",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "64強(右半區)",
    "players": [
     "陳首廉",
     "陳劭全"
    ],
    "pending_opponent": false,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:c30d0aa63785"
   },
   {
    "date": "2027-01-25",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "64強(右半區)",
    "players": [
     "徐靖恩"
    ],
    "pending_opponent": true,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:37ea550231ff"
   },
   {
    "date": "2027-01-25",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "64強(右半區)",
    "players": [
     "陳映嘉",
     "劉耀文"
    ],
    "pending_opponent": false,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:58ae67d9b3af"
   },
   {
    "date": "2027-01-25",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "64強(右半區)",
    "players": [
     "簡靖庭"
    ],
    "pending_opponent": true,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:6509b83df58e"
   },
   {
    "date": "2027-01-25",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "64強(右半區)",
    "players": [
     "牛詩特",
     "白昕卉"
    ],
    "pending_opponent": false,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:08acdb9b0ff7"
   },
   {
    "date": "2027-01-25",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "64強(右半區)",
    "players": [
     "王元均"
    ],
    "pending_opponent": true,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:1ba7a2f6f3ff"
   },
   {
    "date": "2027-01-25",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "64強(右半區)",
    "players": [
     "林瀚彰",
     "周平強"
    ],
    "pending_opponent": false,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:f570d7ff67de"
   },
   {
    "date": "2027-01-25",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "64強(右半區)",
    "players": [
     "楊博崴"
    ],
    "pending_opponent": true,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:c78f91a46823"
   },
   {
    "date": "2027-01-25",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "64強(右半區)",
    "players": [
     "蔡丞韋",
     "黃偉"
    ],
    "pending_opponent": false,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:0d0a7d690284"
   },
   {
    "date": "2027-01-25",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "64強(右半區)",
    "players": [
     "盧奕銓"
    ],
    "pending_opponent": true,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:d5dd1580d5dd"
   },
   {
    "date": "2027-01-25",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "64強(右半區)",
    "players": [
     "沈逸恩",
     "黃柏人"
    ],
    "pending_opponent": false,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:1a3468859d36"
   },
   {
    "date": "2027-01-25",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "64強(右半區)",
    "players": [
     "李維"
    ],
    "pending_opponent": true,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:d74288fd4e8b"
   },
   {
    "date": "2027-01-25",
    "time": "11:00",
-   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "round": "64強(右半區)",
    "players": [
     "許育祺",
     "林宇翔"
    ],
    "pending_opponent": false,
+   "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:8381793b5ecd"
   },
