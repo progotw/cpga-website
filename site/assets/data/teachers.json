@@ -303,6 +303,36 @@
    "availability": "平日晚間",
    "intro": "主要上課方式以覆盤或對奕後覆盤",
    "acceptForm": true
+  },
+  {
+   "id": "C53A54B63C282F8FAF2FA3D078B51178",
+   "modes": [
+    "實體",
+    "線上"
+   ],
+   "areas": [
+    "桃園市"
+   ],
+   "languages": [
+    "中文"
+   ],
+   "levels": "晉段～6段",
+   "fee": "依程度收費，可面議",
+   "availability": "平日",
+   "intro": "個別及團體課的教學經驗十年以上，目前任教於桃園黑嘉嘉八德分校及大成國中圍棋專班，會用淺顯易懂且輕鬆有趣的教學方式讓學生明白棋理進而提升棋力，針對衝刺棋力及考取專班或院生為目標的學生可做客製化的安排。",
+   "acceptForm": true,
+   "contacts": [
+    {
+     "type": "line",
+     "label": "LINE",
+     "value": "goterrygod"
+    },
+    {
+     "type": "email",
+     "label": "電子信箱",
+     "value": "cupboardrich@gmail.com"
+    }
+   ]
   }
  ]
 }
