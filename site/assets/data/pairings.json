@@ -4477,12 +4477,13 @@
    "time": "11:00",
    "round": "資格賽",
    "players": [
-    "蔡明叡"
+    "蔡明叡",
+    "黃偉"
    ],
-   "pending_opponent": true,
+   "pending_opponent": false,
    "event": "第8屆名人賽 資格賽、初賽 抽籤結果公告",
    "source": "announcement",
-   "id": "ann:8d6ea5db5a0f"
+   "id": "ann:a14d61a95cde"
   },
   {
    "date": "2027-01-05",
