@@ -1,35 +1,13 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-30T19:52:44+08:00",
+  "generated": "2026-12-31T03:34:38+08:00",
   "source": "海峰棋院公開行事曆",
   "range": {
-    "from": "2026-12-30",
-    "to": "2027-02-27"
+    "from": "2026-12-31",
+    "to": "2027-02-28"
   },
-  "count": 22,
+  "count": 21,
   "events": [
-    {
-      "date": "2026-12-30",
-      "weekday": 2,
-      "title": "霸王賽決賽(上午)公證：夏大銘",
-      "name": "霸王賽",
-      "round": "決賽",
-      "series": "霸王賽",
-      "series_slot": 15,
-      "sessions": [
-        "10:00"
-      ],
-      "time": "10:00",
-      "time_inferred": true,
-      "end_time": null,
-      "all_day": true,
-      "end_date": "2026-12-31",
-      "location": "",
-      "link": "https://www.google.com/calendar/event?eid=NDlkN2gwMjFzMG9hdWZ2OTllYXVqcGptb3UgNmY5MzgzYzcyYmNmNDI2NGY4ZTVjZTRjMmZkY2NkMjk3NDlmMjg4MTc2ZDVmOGRlZTFkNDEyYTI5OTBkNjY2NkBn",
-      "calendars": [
-        "海峰棋院公開行事曆"
-      ]
-    },
     {
       "date": "2027-01-04",
       "weekday": 0,
