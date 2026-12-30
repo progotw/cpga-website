@@ -1,10 +1,19 @@
 {
  "schema_version": 1,
- "generated": "2026-12-29T19:59:07+00:00",
+ "generated": "2026-12-30T08:13:40+00:00",
  "source": "海峰棋院 最新消息",
  "source_url": "https://www.haifong.org/news",
  "count": 120,
  "items": [
+  {
+   "id": "B0FD9AF5501870EC90DE87BFE2A5DF0A",
+   "date": "2026-12-30",
+   "catLabel": "公告",
+   "cat": "notice",
+   "title": "第8屆名人賽 資格賽、初賽 抽籤結果公告",
+   "url": "https://www.haifong.org/news/content/B0FD9AF5501870EC90DE87BFE2A5DF0A",
+   "local": true
+  },
   {
    "id": "882AAA23B3D08063E07ACF7BD9290C69",
    "date": "2026-12-29",
@@ -1074,15 +1083,6 @@
    "cat": "match",
    "title": "【社會組 職棋甄選決賽 - 第一日成績】",
    "url": "https://www.haifong.org/news/content/6D3D1EEC00E5FCC90CA6E0A2FBA4C537",
-   "local": true
-  },
-  {
-   "id": "AE9141919A4F1991B81814795374987F",
-   "date": "2026-07-23",
-   "catLabel": "比賽訊息",
-   "cat": "match",
-   "title": "【社會組 職棋甄選複賽 - 總成績】",
-   "url": "https://www.haifong.org/news/content/AE9141919A4F1991B81814795374987F",
    "local": true
   }
  ]

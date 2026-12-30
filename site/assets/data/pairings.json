@@ -2,7 +2,7 @@
  "_說明": "各輪對戰組合，抓自海峰的抽籤結果公告，供職業棋士專區顯示個人賽程。players 只列得以辨識的棋士；pending_opponent 為 true 表示對手尚未產生。",
  "schema_version": 1,
  "source": "海峰棋院 抽籤結果公告",
- "count": 373,
+ "count": 387,
  "pairings": [
   {
    "date": "2026-08-12",
@@ -4432,6 +4432,187 @@
    "event": "第19屆海峰盃職業圍棋賽賽程與抽籤結果公告",
    "source": "announcement",
    "id": "ann:d4d76e44d320"
+  },
+  {
+   "date": "2027-01-05",
+   "time": "11:00",
+   "round": "資格賽",
+   "players": [
+    "林佾緯",
+    "林聖弈"
+   ],
+   "pending_opponent": false,
+   "event": "第8屆名人賽 資格賽、初賽 抽籤結果公告",
+   "source": "announcement",
+   "id": "ann:ec4c8cfae42f"
+  },
+  {
+   "date": "2027-01-05",
+   "time": "11:00",
+   "round": "資格賽",
+   "players": [
+    "彭鐏德",
+    "王柏勛"
+   ],
+   "pending_opponent": false,
+   "event": "第8屆名人賽 資格賽、初賽 抽籤結果公告",
+   "source": "announcement",
+   "id": "ann:ae865e3f0ba7"
+  },
+  {
+   "date": "2027-01-05",
+   "time": "11:00",
+   "round": "資格賽",
+   "players": [
+    "李嘉馨",
+    "尤浩宇"
+   ],
+   "pending_opponent": false,
+   "event": "第8屆名人賽 資格賽、初賽 抽籤結果公告",
+   "source": "announcement",
+   "id": "ann:be957ab84f3c"
+  },
+  {
+   "date": "2027-01-05",
+   "time": "11:00",
+   "round": "資格賽",
+   "players": [
+    "蔡明叡"
+   ],
+   "pending_opponent": true,
+   "event": "第8屆名人賽 資格賽、初賽 抽籤結果公告",
+   "source": "announcement",
+   "id": "ann:8d6ea5db5a0f"
+  },
+  {
+   "date": "2027-01-05",
+   "time": "11:00",
+   "round": "資格賽",
+   "players": [
+    "施景堯",
+    "張嘉桓"
+   ],
+   "pending_opponent": false,
+   "event": "第8屆名人賽 資格賽、初賽 抽籤結果公告",
+   "source": "announcement",
+   "id": "ann:68c8840355c6"
+  },
+  {
+   "date": "2027-01-05",
+   "time": "11:00",
+   "round": "資格賽",
+   "players": [
+    "丁少傑",
+    "劉建昌"
+   ],
+   "pending_opponent": false,
+   "event": "第8屆名人賽 資格賽、初賽 抽籤結果公告",
+   "source": "announcement",
+   "id": "ann:cb1c4a2e10f0"
+  },
+  {
+   "date": "2027-01-05",
+   "time": "11:00",
+   "round": "資格賽",
+   "players": [
+    "孫偉勛",
+    "陳品樺"
+   ],
+   "pending_opponent": false,
+   "event": "第8屆名人賽 資格賽、初賽 抽籤結果公告",
+   "source": "announcement",
+   "id": "ann:539d06205263"
+  },
+  {
+   "date": "2027-01-05",
+   "time": "11:00",
+   "round": "資格賽",
+   "players": [
+    "陳國興",
+    "劉一芳"
+   ],
+   "pending_opponent": false,
+   "event": "第8屆名人賽 資格賽、初賽 抽籤結果公告",
+   "source": "announcement",
+   "id": "ann:2b8f184bcb41"
+  },
+  {
+   "date": "2027-01-05",
+   "time": "11:00",
+   "round": "資格賽",
+   "players": [
+    "黃家胤",
+    "黃彥誠"
+   ],
+   "pending_opponent": false,
+   "event": "第8屆名人賽 資格賽、初賽 抽籤結果公告",
+   "source": "announcement",
+   "id": "ann:f3c2ed77cb58"
+  },
+  {
+   "date": "2027-01-05",
+   "time": "11:00",
+   "round": "資格賽",
+   "players": [
+    "李奎漢",
+    "蘇聖芳"
+   ],
+   "pending_opponent": false,
+   "event": "第8屆名人賽 資格賽、初賽 抽籤結果公告",
+   "source": "announcement",
+   "id": "ann:a508b2f39357"
+  },
+  {
+   "date": "2027-01-05",
+   "time": "11:00",
+   "round": "資格賽",
+   "players": [
+    "陳劭全",
+    "楊淞賁"
+   ],
+   "pending_opponent": false,
+   "event": "第8屆名人賽 資格賽、初賽 抽籤結果公告",
+   "source": "announcement",
+   "id": "ann:36cea826f107"
+  },
+  {
+   "date": "2027-01-05",
+   "time": "11:00",
+   "round": "資格賽",
+   "players": [
+    "詹宜典",
+    "楊昕潔"
+   ],
+   "pending_opponent": false,
+   "event": "第8屆名人賽 資格賽、初賽 抽籤結果公告",
+   "source": "announcement",
+   "id": "ann:95e875874e97"
+  },
+  {
+   "date": "2027-01-05",
+   "time": "11:00",
+   "round": "資格賽",
+   "players": [
+    "陳天宸",
+    "徐銘均"
+   ],
+   "pending_opponent": false,
+   "event": "第8屆名人賽 資格賽、初賽 抽籤結果公告",
+   "source": "announcement",
+   "id": "ann:4f4550c498f9"
+  },
+  {
+   "date": "2027-01-05",
+   "time": "11:00",
+   "round": "資格賽",
+   "players": [
+    "吳君成",
+    "王惇楷"
+   ],
+   "pending_opponent": false,
+   "event": "第8屆名人賽 資格賽、初賽 抽籤結果公告",
+   "source": "announcement",
+   "id": "ann:7870c000dce0"
   },
   {
    "id": "manual:128",
