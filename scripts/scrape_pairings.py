@@ -75,11 +75,19 @@ AMATEUR = re.compile(
     r'(?:^|(?<=[、，,：:；;\s.。(（)）]))([\u4e00-\u9fff]{2,4})\s*[（(]?\s*(?:業餘)?\s*[1-9１-９]\s*段')
 
 
+# 兩字姓名常為了對齊寫成「黃 偉」「黃　偉」，單獨一個字後面的空白要拿掉才認得出來
+SPACED_NAME = re.compile(r'(?<![\u4e00-\u9fff])([\u4e00-\u9fff])[ \t\u00a0\u3000]+(?=[\u4e00-\u9fff])')
+
+
+def close_name(text):
+    return SPACED_NAME.sub(r'\1', text)
+
+
 def find_amateurs(lines):
     """從公告正文找出業餘棋士的姓名（名單公告會列「業餘外卡3名：…」）。"""
     out = set()
     for line in lines:
-        out.update(n for n in AMATEUR.findall(line) if '業餘' not in n and '外卡' not in n)
+        out.update(n for n in AMATEUR.findall(close_name(line)) if '業餘' not in n and '外卡' not in n)
     return out
 
 
@@ -96,7 +104,7 @@ def make_matcher(players_path, amateurs=()):
         與職業棋士同名的業餘棋士（張庭維就有兩位）要加註「（業餘）」，
         否則那盤棋會出現在同名職業棋士的個人賽程裡。
         """
-        s = raw.strip()
+        s = close_name(raw.strip())
         if s.startswith('(') or s.startswith('（'):
             return None
         s = re.sub(r'^[（(]|[）)]\s*勝者$', '', s)
