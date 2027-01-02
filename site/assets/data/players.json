@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-25T11:31:51+00:00",
+ "generated": "2027-01-02T11:33:35+00:00",
  "source": "海峰棋院 職業棋士名錄",
  "source_url": "https://www.haifong.org/profession",
  "count": 146,
@@ -1871,11 +1871,11 @@
    "rank": "四段",
    "photo": "assets/img/players/CD870F50F947A140848F9F4E75842EED.jpg",
    "history": [],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
-     "value": "11勝10負　勝率52.4%"
+     "value": "16勝13負 勝率55.2%"
     },
     {
      "label": "世界賽",
@@ -1897,11 +1897,11 @@
    "rank": "四段",
    "photo": "assets/img/players/CDF70610323C8ED99F7262A73CAF89B5.jpg",
    "history": [],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
-     "value": "2勝5負　勝率28.6%"
+     "value": "3勝8負 勝率27.3%"
     },
     {
      "label": "世界賽",
@@ -1923,7 +1923,7 @@
    "rank": "三段",
    "photo": "assets/img/players/3299C78D82B897AD55C0D0C3E7420002.jpg",
    "history": [],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
@@ -1954,7 +1954,7 @@
      "value": "冠軍數:1冠"
     }
    ],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
@@ -1980,7 +1980,7 @@
    "rank": "三段",
    "photo": "assets/img/players/1E1D56B68405F91D63929F9FFDA0B1AC.jpg",
    "history": [],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
@@ -2006,7 +2006,7 @@
    "rank": "三段",
    "photo": "assets/img/players/6E223B36BE5A435F135E8C813D105283.jpg",
    "history": [],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
@@ -2032,7 +2032,7 @@
    "rank": "三段",
    "photo": "assets/img/players/9591BEE9466684C1AFD8B656A66F14A7.jpg",
    "history": [],
-   "seasonLabel": "2026年度成績 (11/1更新)",
+   "seasonLabel": "2026年度成績 (12/1更新)",
    "season": [
     {
      "label": "台灣職業賽",
